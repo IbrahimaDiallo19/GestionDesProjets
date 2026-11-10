@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mes feuilles de temps — LAG Projets</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="../css/style.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ===================== GABARIT COMMUN ===================== -->
+  <aside class="sidebar offcanvas-lg offcanvas-start d-flex flex-column px-3" tabindex="-1" id="sidebar">
+    <a href="mes-taches.html" class="sidebar-brand d-flex align-items-center gap-2 px-2">
+      <span class="logo-mark">L</span>
+      <div><strong>LAG</strong> Projets<small>Gestion &amp; temps</small></div>
+    </a>
+
+    <p class="nav-title mb-0">Espace employé</p>
+    <nav class="nav flex-column">
+      <a class="nav-link" href="mes-taches.html"><i class="bi bi-card-checklist"></i>Mes tâches<span class="nav-count">5</span></a>
+      <a class="nav-link" href="saisie-temps.html"><i class="bi bi-clock"></i>Saisie du temps</a>
+      <a class="nav-link active" href="feuilles-temps.html"><i class="bi bi-file-earmark-text"></i>Mes feuilles de temps</a>
+      <a class="nav-link" href="historique.html"><i class="bi bi-clock-history"></i>Historique des feuilles</a>
+    </nav>
+
+    <div class="sidebar-note d-flex align-items-center gap-2 mt-auto">
+      <i class="bi bi-lock"></i>
+      <div>
+        <strong>Espace sécurisé</strong>
+        <span>Vos données sont protégées</span>
+      </div>
+    </div>
+    <p class="sidebar-version text-center py-3 mb-0">LAG Projets · v1.4.0</p>
+  </aside>
+
+  <div class="workspace">
+    <header class="topbar d-flex align-items-center justify-content-between gap-3 px-3 px-md-4">
+      <div class="d-flex align-items-center gap-2">
+        <button class="btn btn-light d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-label="Ouvrir le menu">
+          <i class="bi bi-list"></i>
+        </button>
+        <div>
+          <span class="topbar-label">Espace de travail</span>
+          <strong class="small">Portail employé</strong>
+        </div>
+      </div>
+
+      <div class="d-flex align-items-center gap-3">
+        <span class="avatar avatar-3">JL</span>
+        <div class="d-none d-sm-block">
+          <strong class="d-block small">Jean-François Lavoie</strong>
+          <span class="badge badge-employe">Employé</span>
+        </div>
+        <a href="connexion.html" class="btn btn-logout"><i class="bi bi-box-arrow-right me-1"></i><span class="d-none d-md-inline">Déconnexion</span></a>
+      </div>
+    </header>
+
+    <!-- ===================== CONTENU DE LA PAGE ===================== -->
+    <main class="page-content mx-auto">
+
+      <div class="page-title d-flex flex-wrap align-items-end justify-content-between gap-3 mb-4">
+        <div>
+          <h1 class="mb-1">Mes feuilles de temps</h1>
+          <p class="text-muted mb-0">Consultez et gérez vos heures par semaine et par projet.</p>
+        </div>
+        <div class="d-flex flex-wrap gap-2"></div>
+      </div>
+      <div class="card">
+        <div class="card-head d-flex flex-wrap align-items-center justify-content-between gap-3">
+          <div>
+            <h2 class="d-flex align-items-center gap-2">Feuille hebdomadaire <span class="badge badge-brouillon badge-dot">Brouillon</span></h2>
+            <p>Jean-François Lavoie · Employé</p>
+          </div>
+          <div class="d-flex flex-wrap align-items-center gap-2">
+            <select class="form-select w-auto"><option>PRJ-0042 — Migration ERP</option><option>PRJ-0038 — Refonte portail client</option></select>
+            <div class="week-nav d-flex align-items-center">
+              <button aria-label="Semaine précédente"><i class="bi bi-chevron-left"></i></button>
+              <div class="week-label"><small>Semaine du</small>11 — 17 mai 2026</div>
+              <button aria-label="Semaine suivante"><i class="bi bi-chevron-right"></i></button>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-responsive">
+          <table class="table table-lag timesheet">
+            <thead><tr><th>Tâche</th><th>Lun.<span class="day-date">11 mai</span></th><th>Mar.<span class="day-date">12 mai</span></th><th>Mer.<span class="day-date">13 mai</span></th><th>Jeu.<span class="day-date">14 mai</span></th><th>Ven.<span class="day-date">15 mai</span></th><th>Sam.<span class="day-date">16 mai</span></th><th>Dim.<span class="day-date">17 mai</span></th><th>Total</th></tr></thead>
+            <tbody>
+                  <tr><td><span class="cell-title d-block">Cartographie des données clients</span><span class="project-code">PRJ-0042</span></td><td><input class="form-control form-control-sm hours" inputmode="decimal" value="7,5" placeholder="—" aria-label="Cartographie des données clients"></td><td><input class="form-control form-control-sm hours" inputmode="decimal" value="7,5" placeholder="—" aria-label="Cartographie des données clients"></td><td><input class="form-control form-control-sm hours" inputmode="decimal" value="4" placeholder="—" aria-label="Cartographie des données clients"></td><td><input class="form-control form-control-sm hours" inputmode="decimal" value="6" placeholder="—" aria-label="Cartographie des données clients"></td><td><input class="form-control form-control-sm hours" inputmode="decimal" value="5" placeholder="—" aria-label="Cartographie des données clients"></td><td><input class="form-control form-control-sm hours" inputmode="decimal" value="" placeholder="—" aria-label="Cartographie des données clients"></td><td><input class="form-control form-control-sm hours" inputmode="decimal" value="" placeholder="—" aria-label="Cartographie des données clients"></td><td class="fw-bold row-total">0 h</td></tr>
+                  <tr><td><span class="cell-title d-block">Validation des règles comptables</span><span class="project-code">PRJ-0042</span></td><td><input class="form-control form-control-sm hours" inputmode="decimal" value="" placeholder="—" aria-label="Validation des règles comptables"></td><td><input class="form-control form-control-sm hours" inputmode="decimal" value="" placeholder="—" aria-label="Validation des règles comptables"></td><td><input class="form-control form-control-sm hours" inputmode="decimal" value="3,5" placeholder="—" aria-label="Validation des règles comptables"></td><td><input class="form-control form-control-sm hours" inputmode="decimal" value="2" placeholder="—" aria-label="Validation des règles comptables"></td><td><input class="form-control form-control-sm hours" inputmode="decimal" value="4" placeholder="—" aria-label="Validation des règles comptables"></td><td><input class="form-control form-control-sm hours" inputmode="decimal" value="" placeholder="—" aria-label="Validation des règles comptables"></td><td><input class="form-control form-control-sm hours" inputmode="decimal" value="" placeholder="—" aria-label="Validation des règles comptables"></td><td class="fw-bold row-total">0 h</td></tr>
+                  <tr><td><span class="cell-title d-block">Réunions de projet</span><span class="project-code">PRJ-0042</span></td><td><input class="form-control form-control-sm hours" inputmode="decimal" value="1" placeholder="—" aria-label="Réunions de projet"></td><td><input class="form-control form-control-sm hours" inputmode="decimal" value="" placeholder="—" aria-label="Réunions de projet"></td><td><input class="form-control form-control-sm hours" inputmode="decimal" value="1" placeholder="—" aria-label="Réunions de projet"></td><td><input class="form-control form-control-sm hours" inputmode="decimal" value="" placeholder="—" aria-label="Réunions de projet"></td><td><input class="form-control form-control-sm hours" inputmode="decimal" value="1" placeholder="—" aria-label="Réunions de projet"></td><td><input class="form-control form-control-sm hours" inputmode="decimal" value="" placeholder="—" aria-label="Réunions de projet"></td><td><input class="form-control form-control-sm hours" inputmode="decimal" value="" placeholder="—" aria-label="Réunions de projet"></td><td class="fw-bold row-total">0 h</td></tr>
+            </tbody>
+            <tfoot><tr><td>Total par jour</td><td class="day-total">0 h</td><td class="day-total">0 h</td><td class="day-total">0 h</td><td class="day-total">0 h</td><td class="day-total">0 h</td><td class="day-total">0 h</td><td class="day-total">0 h</td><td class="grand-total">0 h</td></tr></tfoot>
+          </table>
+        </div>
+
+        <div class="d-flex justify-content-end gap-5 px-4 py-3 border-top bg-light-subtle">
+          <div class="sheet-total"><span class="info-label">Total du projet</span><strong data-week-total>0 h</strong></div>
+          <div class="sheet-total"><span class="info-label">Total de la semaine</span><strong data-week-total>0 h</strong><small class="d-block text-muted">sur une cible de 40 h</small></div>
+        </div>
+
+        <div class="card-footer-note d-flex flex-wrap justify-content-between align-items-center gap-2">
+          <span>Dernière modification : aujourd'hui à 9:42</span>
+          <div class="d-flex gap-2">
+            <button class="btn btn-outline-lag" data-toast="Brouillon enregistré.">Enregistrer le brouillon</button>
+            <button class="btn btn-primary" data-toast="Feuille soumise à votre gestionnaire."><i class="bi bi-file-earmark-check me-1"></i>Soumettre la feuille</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Message de confirmation (toast) -->
+  <div class="toast-container position-fixed bottom-0 start-50 translate-middle-x p-3">
+    <div id="appToast" class="toast align-items-center text-bg-dark border-0" role="status">
+      <div class="d-flex">
+        <div class="toast-body">Action effectuée.</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Fermer"></button>
+      </div>
+    </div>
+  </div>
+
+  <button class="help-btn" aria-label="Aide">?</button>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

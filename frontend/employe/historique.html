@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Historique des feuilles — LAG Projets</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="../css/style.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ===================== GABARIT COMMUN ===================== -->
+  <aside class="sidebar offcanvas-lg offcanvas-start d-flex flex-column px-3" tabindex="-1" id="sidebar">
+    <a href="mes-taches.html" class="sidebar-brand d-flex align-items-center gap-2 px-2">
+      <span class="logo-mark">L</span>
+      <div><strong>LAG</strong> Projets<small>Gestion &amp; temps</small></div>
+    </a>
+
+    <p class="nav-title mb-0">Espace employé</p>
+    <nav class="nav flex-column">
+      <a class="nav-link" href="mes-taches.html"><i class="bi bi-card-checklist"></i>Mes tâches<span class="nav-count">5</span></a>
+      <a class="nav-link" href="saisie-temps.html"><i class="bi bi-clock"></i>Saisie du temps</a>
+      <a class="nav-link" href="feuilles-temps.html"><i class="bi bi-file-earmark-text"></i>Mes feuilles de temps</a>
+      <a class="nav-link active" href="historique.html"><i class="bi bi-clock-history"></i>Historique des feuilles</a>
+    </nav>
+
+    <div class="sidebar-note d-flex align-items-center gap-2 mt-auto">
+      <i class="bi bi-lock"></i>
+      <div>
+        <strong>Espace sécurisé</strong>
+        <span>Vos données sont protégées</span>
+      </div>
+    </div>
+    <p class="sidebar-version text-center py-3 mb-0">LAG Projets · v1.4.0</p>
+  </aside>
+
+  <div class="workspace">
+    <header class="topbar d-flex align-items-center justify-content-between gap-3 px-3 px-md-4">
+      <div class="d-flex align-items-center gap-2">
+        <button class="btn btn-light d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-label="Ouvrir le menu">
+          <i class="bi bi-list"></i>
+        </button>
+        <div>
+          <span class="topbar-label">Espace de travail</span>
+          <strong class="small">Portail employé</strong>
+        </div>
+      </div>
+
+      <div class="d-flex align-items-center gap-3">
+        <span class="avatar avatar-3">JL</span>
+        <div class="d-none d-sm-block">
+          <strong class="d-block small">Jean-François Lavoie</strong>
+          <span class="badge badge-employe">Employé</span>
+        </div>
+        <a href="connexion.html" class="btn btn-logout"><i class="bi bi-box-arrow-right me-1"></i><span class="d-none d-md-inline">Déconnexion</span></a>
+      </div>
+    </header>
+
+    <!-- ===================== CONTENU DE LA PAGE ===================== -->
+    <main class="page-content mx-auto">
+
+      <div class="page-title d-flex flex-wrap align-items-end justify-content-between gap-3 mb-4">
+        <div>
+          <h1 class="mb-1">Historique des feuilles</h1>
+          <p class="text-muted mb-0">Retrouvez toutes vos feuilles de temps précédentes.</p>
+        </div>
+        <div class="d-flex flex-wrap gap-2"></div>
+      </div>
+      <div class="card">
+        <div class="filter-bar">
+          <div class="row g-2 align-items-center">
+            <div class="col-md-4">
+              <div class="search-field">
+                <i class="bi bi-search"></i>
+                <input type="search" class="form-control" placeholder="Rechercher par projet..." data-search="#historyTable">
+              </div>
+            </div>
+            <div class="col-6 col-md-3"><select class="form-select"><option>Toutes les périodes</option><option>Mai 2026</option><option>Avril 2026</option></select></div>
+            <div class="col-6 col-md-2"><select class="form-select"><option>Tous les statuts</option><option>Brouillon</option><option>Approuvée</option><option>Rejetée</option></select></div>
+            <div class="col-md-3 text-md-end result-count">6 feuilles</div>
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-lag table-hover" id="historyTable">
+            <thead><tr><th>Semaine</th><th>Projet</th><th>Total d'heures</th><th>Statut</th><th>Date d'approbation</th><th></th></tr></thead>
+            <tbody>
+              <tr><td class="cell-title text-nowrap">11 — 17 mai 2026</td><td><span class="project-code">PRJ-0042</span><small class="text-muted">Migration ERP</small></td><td class="fw-bold">42,5 h</td><td><span class="badge badge-brouillon badge-dot">Brouillon</span></td><td class="text-nowrap">—</td><td class="text-end"><a href="feuilles-temps.html" class="link-arrow text-nowrap">Ouvrir <i class="bi bi-chevron-right"></i></a></td></tr>
+              <tr><td class="cell-title text-nowrap">4 — 10 mai 2026</td><td><span class="project-code">PRJ-0042</span><small class="text-muted">Migration ERP</small></td><td class="fw-bold">39 h</td><td><span class="badge badge-approuvee"><i class="bi bi-lock me-1"></i>Approuvée</span></td><td class="text-nowrap">12 mai 2026</td><td class="text-end"><a href="feuilles-temps.html" class="link-arrow text-nowrap">Ouvrir <i class="bi bi-chevron-right"></i></a></td></tr>
+              <tr><td class="cell-title text-nowrap">4 — 10 mai 2026</td><td><span class="project-code">PRJ-0038</span><small class="text-muted">Refonte portail client</small></td><td class="fw-bold">6 h</td><td><span class="badge badge-approuvee"><i class="bi bi-lock me-1"></i>Approuvée</span></td><td class="text-nowrap">12 mai 2026</td><td class="text-end"><a href="feuilles-temps.html" class="link-arrow text-nowrap">Ouvrir <i class="bi bi-chevron-right"></i></a></td></tr>
+              <tr><td class="cell-title text-nowrap">27 avr. — 3 mai 2026</td><td><span class="project-code">PRJ-0042</span><small class="text-muted">Migration ERP</small></td><td class="fw-bold">38,5 h</td><td><span class="badge badge-approuvee"><i class="bi bi-lock me-1"></i>Approuvée</span></td><td class="text-nowrap">5 mai 2026</td><td class="text-end"><a href="feuilles-temps.html" class="link-arrow text-nowrap">Ouvrir <i class="bi bi-chevron-right"></i></a></td></tr>
+              <tr><td class="cell-title text-nowrap">20 — 26 avr. 2026</td><td><span class="project-code">PRJ-0038</span><small class="text-muted">Refonte portail client</small></td><td class="fw-bold">40 h</td><td><span class="badge badge-rejetee badge-dot">Rejetée</span></td><td class="text-nowrap">—</td><td class="text-end"><a href="feuilles-temps.html" class="link-arrow text-nowrap">Ouvrir <i class="bi bi-chevron-right"></i></a></td></tr>
+              <tr><td class="cell-title text-nowrap">13 — 19 avr. 2026</td><td><span class="project-code">PRJ-0051</span><small class="text-muted">Application de facturation</small></td><td class="fw-bold">37,5 h</td><td><span class="badge badge-approuvee"><i class="bi bi-lock me-1"></i>Approuvée</span></td><td class="text-nowrap">21 avr. 2026</td><td class="text-end"><a href="feuilles-temps.html" class="link-arrow text-nowrap">Ouvrir <i class="bi bi-chevron-right"></i></a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card-footer-note">Affichage de 1 à 6 sur 6 feuilles</div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Message de confirmation (toast) -->
+  <div class="toast-container position-fixed bottom-0 start-50 translate-middle-x p-3">
+    <div id="appToast" class="toast align-items-center text-bg-dark border-0" role="status">
+      <div class="d-flex">
+        <div class="toast-body">Action effectuée.</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Fermer"></button>
+      </div>
+    </div>
+  </div>
+
+  <button class="help-btn" aria-label="Aide">?</button>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>
