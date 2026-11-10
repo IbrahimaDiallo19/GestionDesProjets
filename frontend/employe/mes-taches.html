@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mes tâches — LAG Projets</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="../css/style.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ===================== GABARIT COMMUN ===================== -->
+  <aside class="sidebar offcanvas-lg offcanvas-start d-flex flex-column px-3" tabindex="-1" id="sidebar">
+    <a href="mes-taches.html" class="sidebar-brand d-flex align-items-center gap-2 px-2">
+      <span class="logo-mark">L</span>
+      <div><strong>LAG</strong> Projets<small>Gestion &amp; temps</small></div>
+    </a>
+
+    <p class="nav-title mb-0">Espace employé</p>
+    <nav class="nav flex-column">
+      <a class="nav-link active" href="mes-taches.html"><i class="bi bi-card-checklist"></i>Mes tâches<span class="nav-count">5</span></a>
+      <a class="nav-link" href="saisie-temps.html"><i class="bi bi-clock"></i>Saisie du temps</a>
+      <a class="nav-link" href="feuilles-temps.html"><i class="bi bi-file-earmark-text"></i>Mes feuilles de temps</a>
+      <a class="nav-link" href="historique.html"><i class="bi bi-clock-history"></i>Historique des feuilles</a>
+    </nav>
+
+    <div class="sidebar-note d-flex align-items-center gap-2 mt-auto">
+      <i class="bi bi-lock"></i>
+      <div>
+        <strong>Espace sécurisé</strong>
+        <span>Vos données sont protégées</span>
+      </div>
+    </div>
+    <p class="sidebar-version text-center py-3 mb-0">LAG Projets · v1.4.0</p>
+  </aside>
+
+  <div class="workspace">
+    <header class="topbar d-flex align-items-center justify-content-between gap-3 px-3 px-md-4">
+      <div class="d-flex align-items-center gap-2">
+        <button class="btn btn-light d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-label="Ouvrir le menu">
+          <i class="bi bi-list"></i>
+        </button>
+        <div>
+          <span class="topbar-label">Espace de travail</span>
+          <strong class="small">Portail employé</strong>
+        </div>
+      </div>
+
+      <div class="d-flex align-items-center gap-3">
+        <span class="avatar avatar-3">JL</span>
+        <div class="d-none d-sm-block">
+          <strong class="d-block small">Jean-François Lavoie</strong>
+          <span class="badge badge-employe">Employé</span>
+        </div>
+        <a href="connexion.html" class="btn btn-logout"><i class="bi bi-box-arrow-right me-1"></i><span class="d-none d-md-inline">Déconnexion</span></a>
+      </div>
+    </header>
+
+    <!-- ===================== CONTENU DE LA PAGE ===================== -->
+    <main class="page-content mx-auto">
+
+      <div class="page-title d-flex flex-wrap align-items-end justify-content-between gap-3 mb-4">
+        <div>
+          <h1 class="mb-1">Mes tâches</h1>
+          <p class="text-muted mb-0">Consultez et gérez les tâches qui vous sont affectées.</p>
+        </div>
+        <div class="d-flex flex-wrap gap-2"><a href="saisie-temps.html" class="btn btn-primary"><i class="bi bi-clock me-1"></i>Saisir du temps</a></div>
+      </div>
+      <div class="row row-cols-1 row-cols-md-3 g-3 mb-3">
+        
+        <div class="col">
+          <div class="card h-100 p-3 d-flex flex-row align-items-center gap-3">
+            <span class="stat-icon blue"><i class="bi bi-card-checklist"></i></span>
+            <div>
+              <div class="stat-label">Tâches actives</div>
+              <div class="stat-value">3</div>
+              <div class="stat-hint">sur 5 tâches affectées</div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col">
+          <div class="card h-100 p-3 d-flex flex-row align-items-center gap-3">
+            <span class="stat-icon red"><i class="bi bi-exclamation-triangle"></i></span>
+            <div>
+              <div class="stat-label">Tâches en retard</div>
+              <div class="stat-value">1</div>
+              <div class="stat-hint">Action requise</div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="col">
+          <div class="card h-100 p-3 d-flex flex-row align-items-center gap-3">
+            <span class="stat-icon green"><i class="bi bi-stopwatch"></i></span>
+            <div>
+              <div class="stat-label">Heures cette semaine</div>
+              <div class="stat-value">32,5 h</div>
+              <div class="stat-hint"><span class="text-success fw-semibold">81 %</span> de votre cible de 40 h</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="filter-bar">
+          <div class="row g-2 align-items-center">
+            <div class="col-md-4">
+              <div class="search-field">
+                <i class="bi bi-search"></i>
+                <input type="search" class="form-control" placeholder="Rechercher une tâche..." data-search="#tasksTable">
+              </div>
+            </div>
+            <div class="col-6 col-md-3"><select class="form-select"><option>Tous les projets</option><option>Migration ERP</option><option>Refonte portail client</option><option>Application de facturation</option></select></div>
+            <div class="col-6 col-md-2"><select class="form-select"><option>Tous les statuts</option><option>Active</option><option>En attente</option><option>En révision</option><option>En retard</option></select></div>
+            <div class="col-md-3 text-md-end result-count">5 tâches</div>
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-lag table-hover" id="tasksTable">
+            <thead><tr><th>Tâche</th><th>Projet</th><th>Statut</th><th>Échéance</th><th>Est.</th><th>Heures effectuées</th><th></th></tr></thead>
+            <tbody>
+              <tr>
+                <td><a href="detail-tache.html" class="cell-title">Validation des règles comptables</a></td>
+                <td><span class="project-code">PRJ-0042</span><small class="text-muted">Migration ERP</small></td>
+                <td><span class="badge badge-en-retard badge-dot">En retard</span></td>
+                <td class="text-nowrap"><span class="text-danger fw-semibold">7 mai 2026</span><small class="d-block text-danger"><i class="bi bi-exclamation-triangle"></i> En retard</small></td>
+                <td class="text-nowrap">16 h</td>
+                <td style="min-width: 150px"><div class="small mb-1"><strong>18 h</strong> <span class="text-muted">/ 16 h</span></div><div class="d-flex align-items-center gap-2"><div class="progress flex-grow-1" style="min-width: 80px"><div class="progress-bar" style="width: 100%"></div></div><span class="progress-value">100 %</span></div></td>
+                <td class="text-end"><a href="saisie-temps.html" class="btn btn-sm btn-outline-lag text-nowrap">Saisir du temps</a></td>
+              </tr>
+              <tr>
+                <td><a href="detail-tache.html" class="cell-title">Cartographie des données clients</a></td>
+                <td><span class="project-code">PRJ-0042</span><small class="text-muted">Migration ERP</small></td>
+                <td><span class="badge badge-en-revision badge-dot">En révision</span></td>
+                <td class="text-nowrap">16 mai 2026</td>
+                <td class="text-nowrap">32 h</td>
+                <td style="min-width: 150px"><div class="small mb-1"><strong>27,5 h</strong> <span class="text-muted">/ 32 h</span></div><div class="d-flex align-items-center gap-2"><div class="progress flex-grow-1" style="min-width: 80px"><div class="progress-bar" style="width: 86%"></div></div><span class="progress-value">86 %</span></div></td>
+                <td class="text-end"><a href="saisie-temps.html" class="btn btn-sm btn-outline-lag text-nowrap">Saisir du temps</a></td>
+              </tr>
+              <tr>
+                <td><a href="detail-tache.html" class="cell-title">Intégration du module des finances</a></td>
+                <td><span class="project-code">PRJ-0042</span><small class="text-muted">Migration ERP</small></td>
+                <td><span class="badge badge-active badge-dot">Active</span></td>
+                <td class="text-nowrap">24 mai 2026</td>
+                <td class="text-nowrap">40 h</td>
+                <td style="min-width: 150px"><div class="small mb-1"><strong>21 h</strong> <span class="text-muted">/ 40 h</span></div><div class="d-flex align-items-center gap-2"><div class="progress flex-grow-1" style="min-width: 80px"><div class="progress-bar" style="width: 53%"></div></div><span class="progress-value">53 %</span></div></td>
+                <td class="text-end"><a href="saisie-temps.html" class="btn btn-sm btn-outline-lag text-nowrap">Saisir du temps</a></td>
+              </tr>
+              <tr>
+                <td><a href="detail-tache.html" class="cell-title">Maquettes du tableau de bord</a></td>
+                <td><span class="project-code">PRJ-0038</span><small class="text-muted">Refonte portail client</small></td>
+                <td><span class="badge badge-active badge-dot">Active</span></td>
+                <td class="text-nowrap">28 mai 2026</td>
+                <td class="text-nowrap">24 h</td>
+                <td style="min-width: 150px"><div class="small mb-1"><strong>12 h</strong> <span class="text-muted">/ 24 h</span></div><div class="d-flex align-items-center gap-2"><div class="progress flex-grow-1" style="min-width: 80px"><div class="progress-bar" style="width: 50%"></div></div><span class="progress-value">50 %</span></div></td>
+                <td class="text-end"><a href="saisie-temps.html" class="btn btn-sm btn-outline-lag text-nowrap">Saisir du temps</a></td>
+              </tr>
+              <tr>
+                <td><a href="detail-tache.html" class="cell-title">Documentation de l'API de paiement</a></td>
+                <td><span class="project-code">PRJ-0051</span><small class="text-muted">Application de facturation</small></td>
+                <td><span class="badge badge-en-attente badge-dot">En attente</span></td>
+                <td class="text-nowrap">5 juin 2026</td>
+                <td class="text-nowrap">18 h</td>
+                <td style="min-width: 150px"><div class="small mb-1"><strong>3 h</strong> <span class="text-muted">/ 18 h</span></div><div class="d-flex align-items-center gap-2"><div class="progress flex-grow-1" style="min-width: 80px"><div class="progress-bar" style="width: 17%"></div></div><span class="progress-value">17 %</span></div></td>
+                <td class="text-end"><a href="saisie-temps.html" class="btn btn-sm btn-outline-lag text-nowrap">Saisir du temps</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card-footer-note d-flex justify-content-between align-items-center">
+          <span>Affichage de 1 à 5 sur 5 tâches</span>
+          <nav aria-label="Pagination"><ul class="pagination pagination-sm mb-0">
+            <li class="page-item disabled"><a class="page-link" href="#"><i class="bi bi-chevron-left"></i></a></li>
+            <li class="page-item active"><a class="page-link" href="#">1</a></li>
+            <li class="page-item disabled"><a class="page-link" href="#"><i class="bi bi-chevron-right"></i></a></li>
+          </ul></nav>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Message de confirmation (toast) -->
+  <div class="toast-container position-fixed bottom-0 start-50 translate-middle-x p-3">
+    <div id="appToast" class="toast align-items-center text-bg-dark border-0" role="status">
+      <div class="d-flex">
+        <div class="toast-body">Action effectuée.</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Fermer"></button>
+      </div>
+    </div>
+  </div>
+
+  <button class="help-btn" aria-label="Aide">?</button>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

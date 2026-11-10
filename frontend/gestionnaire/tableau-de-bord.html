@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tableau de bord — LAG Projets</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="../css/style.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- =====================================================
+       GABARIT COMMUN — à copier dans chaque page gestionnaire
+       (seul le lien « active » du menu change)
+       ===================================================== -->
+
+  <!-- Barre latérale : fixe sur ordinateur, menu coulissant sur mobile -->
+  <aside class="sidebar offcanvas-lg offcanvas-start d-flex flex-column px-3" tabindex="-1" id="sidebar">
+    <a href="tableau-de-bord.html" class="sidebar-brand d-flex align-items-center gap-2 px-2">
+      <span class="logo-mark">L</span>
+      <div><strong>LAG</strong> Projets<small>Gestionnaire</small></div>
+    </a>
+
+    <p class="nav-title mb-0">Gestion de projets</p>
+    <nav class="nav flex-column">
+      <a class="nav-link active" href="tableau-de-bord.html"><i class="bi bi-grid"></i>Tableau de bord</a>
+      <a class="nav-link" href="projets.html"><i class="bi bi-briefcase"></i>Projets</a>
+      <a class="nav-link" href="kanban.html"><i class="bi bi-kanban"></i>Kanban</a>
+      <a class="nav-link" href="modeles.html"><i class="bi bi-folder"></i>Modèles</a>
+      <a class="nav-link" href="equipes.html"><i class="bi bi-people"></i>Équipes</a>
+      <a class="nav-link" href="approbation.html"><i class="bi bi-clock"></i>Approbation des feuilles<span class="nav-count">3</span></a>
+    </nav>
+
+    <div class="sidebar-note d-flex align-items-center gap-2 mt-auto">
+      <i class="bi bi-people"></i>
+      <div>
+        <strong>Espace gestionnaire</strong>
+        <span>Suivi des équipes et approbations</span>
+      </div>
+    </div>
+    <p class="sidebar-version text-center py-3 mb-0">LAG Projets · v1.4.0</p>
+  </aside>
+
+  <div class="workspace">
+    <!-- En-tête -->
+    <header class="topbar d-flex align-items-center justify-content-between gap-3 px-3 px-md-4">
+      <div class="d-flex align-items-center gap-2">
+        <!-- Bouton menu : visible seulement sur mobile -->
+        <button class="btn btn-light d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-label="Ouvrir le menu">
+          <i class="bi bi-list"></i>
+        </button>
+        <div>
+          <span class="topbar-label">Espace de travail</span>
+          <strong class="small">Portefeuille de Marie-Claude</strong>
+        </div>
+      </div>
+
+      <div class="d-flex align-items-center gap-3">
+        <div class="role-switch d-none d-md-block">
+          <label for="roleSwitch" class="d-block">Aperçu du rôle</label>
+          <select id="roleSwitch" class="form-select form-select-sm">
+            <option selected>Gestionnaire</option>
+            <option>Employé</option>
+            <option>Administrateur</option>
+          </select>
+        </div>
+        <span class="avatar avatar-2">MG</span>
+        <div class="d-none d-sm-block">
+          <strong class="d-block small">Marie-Claude Gagnon</strong>
+          <span class="badge badge-gestionnaire">Gestionnaire</span>
+        </div>
+        <a href="connexion.html" class="btn btn-logout"><i class="bi bi-box-arrow-right me-1"></i><span class="d-none d-md-inline">Déconnexion</span></a>
+      </div>
+    </header>
+
+    <!-- =====================================================
+         CONTENU PROPRE À LA PAGE
+         ===================================================== -->
+    <main class="page-content mx-auto">
+
+      <!-- Titre -->
+      <div class="page-title d-flex flex-wrap align-items-end justify-content-between gap-3 mb-4">
+        <div>
+          <h1 class="mb-1">Bonjour, Marie-Claude</h1>
+          <p class="text-muted mb-0">Voici un aperçu de vos projets et des éléments qui demandent votre attention.</p>
+        </div>
+        <a href="projets.html" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i>Nouveau projet</a>
+      </div>
+
+      <!-- Cartes statistiques -->
+      <div class="row row-cols-1 row-cols-sm-2 row-cols-xl-4 g-3 mb-3">
+        <div class="col">
+          <div class="card h-100 p-3 d-flex flex-row align-items-center gap-3">
+            <span class="stat-icon blue"><i class="bi bi-briefcase"></i></span>
+            <div>
+              <div class="stat-label">Projets actifs</div>
+              <div class="stat-value">3</div>
+              <div class="stat-hint">2 échéances ce mois</div>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card h-100 p-3 d-flex flex-row align-items-center gap-3">
+            <span class="stat-icon green"><i class="bi bi-check2"></i></span>
+            <div>
+              <div class="stat-label">Progression moyenne</div>
+              <div class="stat-value">58 %</div>
+              <div class="stat-hint">+6 % depuis avril</div>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card h-100 p-3 d-flex flex-row align-items-center gap-3">
+            <span class="stat-icon amber"><i class="bi bi-clock"></i></span>
+            <div>
+              <div class="stat-label">Heures de l'équipe</div>
+              <div class="stat-value">1 986 h</div>
+              <div class="stat-hint">sur 2 720 h estimées</div>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card h-100 p-3 d-flex flex-row align-items-center gap-3">
+            <span class="stat-icon red"><i class="bi bi-exclamation-triangle"></i></span>
+            <div>
+              <div class="stat-label">Tâches en retard</div>
+              <div class="stat-value">5</div>
+              <div class="stat-hint">Action requise</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row g-3">
+        <!-- Colonne gauche : projets actifs -->
+        <div class="col-xl-8">
+          <div class="card">
+            <div class="card-head d-flex align-items-center justify-content-between">
+              <div>
+                <h2>Mes projets actifs</h2>
+                <p>Progression et heures réalisées par votre équipe</p>
+              </div>
+              <a href="projets.html" class="link-arrow text-nowrap">Voir tous <i class="bi bi-chevron-right"></i></a>
+            </div>
+
+            <!-- Projet 1 -->
+            <a href="projets.html" class="project-row d-flex flex-wrap align-items-center gap-3">
+              <span class="project-symbol tone-0">ME</span>
+              <div class="flex-grow-1">
+                <span class="project-code">PRJ-0042</span>
+                <strong class="d-block small mb-2">Migration ERP</strong>
+                <div class="d-flex align-items-center gap-2">
+                  <div class="progress w-100" style="max-width: 200px"><div class="progress-bar" style="width: 68%"></div></div>
+                  <span class="progress-value">68 %</span>
+                </div>
+              </div>
+              <div class="mini-bars d-none d-md-flex align-items-end gap-4">
+                <div class="d-flex align-items-end gap-2">
+                  <div class="mini-bar"><i style="height: 70%"></i></div>
+                  <div><small>Estimées</small><b>1 240 h</b></div>
+                </div>
+                <div class="d-flex align-items-end gap-2">
+                  <div class="mini-bar"><i class="actual" style="height: 48%"></i></div>
+                  <div><small>Réelles</small><b>842 h</b></div>
+                </div>
+              </div>
+              <span class="badge badge-actif">−398 h</span>
+            </a>
+
+            <!-- Projet 2 -->
+            <a href="projets.html" class="project-row d-flex flex-wrap align-items-center gap-3">
+              <span class="project-symbol tone-1">Rp</span>
+              <div class="flex-grow-1">
+                <span class="project-code">PRJ-0038</span>
+                <strong class="d-block small mb-2">Refonte portail client</strong>
+                <div class="d-flex align-items-center gap-2">
+                  <div class="progress w-100" style="max-width: 200px"><div class="progress-bar" style="width: 52%"></div></div>
+                  <span class="progress-value">52 %</span>
+                </div>
+              </div>
+              <div class="mini-bars d-none d-md-flex align-items-end gap-4">
+                <div class="d-flex align-items-end gap-2">
+                  <div class="mini-bar"><i style="height: 62%"></i></div>
+                  <div><small>Estimées</small><b>860 h</b></div>
+                </div>
+                <div class="d-flex align-items-end gap-2">
+                  <div class="mini-bar"><i class="actual" style="height: 60%"></i></div>
+                  <div><small>Réelles</small><b>496 h</b></div>
+                </div>
+              </div>
+              <span class="badge badge-actif">−364 h</span>
+            </a>
+
+            <!-- Projet 3 -->
+            <a href="projets.html" class="project-row d-flex flex-wrap align-items-center gap-3">
+              <span class="project-symbol tone-2">Cd</span>
+              <div class="flex-grow-1">
+                <span class="project-code">PRJ-0047</span>
+                <strong class="d-block small mb-2">Consolidation des données RH</strong>
+                <div class="d-flex align-items-center gap-2">
+                  <div class="progress w-100" style="max-width: 200px"><div class="progress-bar" style="width: 35%"></div></div>
+                  <span class="progress-value">35 %</span>
+                </div>
+              </div>
+              <div class="mini-bars d-none d-md-flex align-items-end gap-4">
+                <div class="d-flex align-items-end gap-2">
+                  <div class="mini-bar"><i style="height: 54%"></i></div>
+                  <div><small>Estimées</small><b>620 h</b></div>
+                </div>
+                <div class="d-flex align-items-end gap-2">
+                  <div class="mini-bar"><i class="actual" style="height: 72%"></i></div>
+                  <div><small>Réelles</small><b>648 h</b></div>
+                </div>
+              </div>
+              <span class="badge badge-en-retard">+28 h</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Colonne droite -->
+        <div class="col-xl-4 d-flex flex-column gap-3">
+          <!-- Tâches en retard -->
+          <div class="card">
+            <div class="card-head d-flex align-items-center justify-content-between">
+              <div>
+                <h2>Tâches en retard</h2>
+                <p>5 tâches nécessitent votre attention</p>
+              </div>
+              <span class="badge badge-en-retard">5</span>
+            </div>
+            <a href="#" class="overdue-item d-flex align-items-center gap-2">
+              <span class="alert-dot">!</span>
+              <div class="flex-grow-1">
+                <strong>Validation des règles comptables</strong>
+                <span class="due">Migration ERP · Échéance 7 mai</span>
+              </div>
+              <span class="avatar avatar-sm avatar-1">JL</span>
+            </a>
+            <a href="#" class="overdue-item d-flex align-items-center gap-2">
+              <span class="alert-dot">!</span>
+              <div class="flex-grow-1">
+                <strong>Maquettes du tableau de bord</strong>
+                <span class="due">Refonte portail client · Échéance 6 mai</span>
+              </div>
+              <span class="avatar avatar-sm avatar-2">ÉR</span>
+            </a>
+            <a href="#" class="overdue-item d-flex align-items-center gap-2">
+              <span class="alert-dot">!</span>
+              <div class="flex-grow-1">
+                <strong>Tests de charge API</strong>
+                <span class="due">Migration ERP · Échéance 4 mai</span>
+              </div>
+              <span class="avatar avatar-sm avatar-3">SB</span>
+            </a>
+          </div>
+
+          <!-- Feuilles à approuver -->
+          <div class="card approval-callout p-3 d-flex flex-row align-items-center gap-3">
+            <span class="approval-number">3</span>
+            <div>
+              <h2 class="mb-1">Feuilles à approuver</h2>
+              <p class="mb-2">Des feuilles soumises par votre équipe attendent votre vérification.</p>
+              <a href="approbation.html" class="link-arrow">Ouvrir les approbations <i class="bi bi-chevron-right"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <button class="help-btn" aria-label="Aide">?</button>
+
+  <!-- JavaScript de Bootstrap (nécessaire pour le menu mobile) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

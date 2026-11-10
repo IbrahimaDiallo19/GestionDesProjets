@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestion des rôles — LAG Projets</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="../css/style.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ===================== GABARIT COMMUN ===================== -->
+  <aside class="sidebar offcanvas-lg offcanvas-start d-flex flex-column px-3" tabindex="-1" id="sidebar">
+    <a href="tableau-de-bord.html" class="sidebar-brand d-flex align-items-center gap-2 px-2">
+      <span class="logo-mark">L</span>
+      <div><strong>LAG</strong> Projets<small>Administration</small></div>
+    </a>
+
+    <p class="nav-title mb-0">Gestion</p>
+    <nav class="nav flex-column">
+      <a class="nav-link" href="tableau-de-bord.html"><i class="bi bi-grid"></i>Tableau de bord</a>
+      <a class="nav-link" href="utilisateurs.html"><i class="bi bi-person-plus"></i>Utilisateurs<span class="nav-count">20</span></a>
+      <a class="nav-link active" href="roles.html"><i class="bi bi-shield-check"></i>Rôles</a>
+      <a class="nav-link" href="projets.html"><i class="bi bi-briefcase"></i>Tous les projets</a>
+    </nav>
+
+    <div class="sidebar-note d-flex align-items-center gap-2 mt-auto">
+      <i class="bi bi-lock"></i>
+      <div>
+        <strong>Espace administrateur</strong>
+        <span>Accès complet et sécurisé</span>
+      </div>
+    </div>
+    <p class="sidebar-version text-center py-3 mb-0">LAG Projets · v1.4.0</p>
+  </aside>
+
+  <div class="workspace">
+    <header class="topbar d-flex align-items-center justify-content-between gap-3 px-3 px-md-4">
+      <div class="d-flex align-items-center gap-2">
+        <button class="btn btn-light d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-label="Ouvrir le menu">
+          <i class="bi bi-list"></i>
+        </button>
+        <div>
+          <span class="topbar-label">Espace de travail</span>
+          <strong class="small">Administration générale</strong>
+        </div>
+      </div>
+
+      <div class="d-flex align-items-center gap-3">
+        <span class="avatar avatar-0">ST</span>
+        <div class="d-none d-sm-block">
+          <strong class="d-block small">Sophie Tremblay</strong>
+          <span class="badge badge-administrateur">Administrateur</span>
+        </div>
+        <a href="connexion.html" class="btn btn-logout"><i class="bi bi-box-arrow-right me-1"></i><span class="d-none d-md-inline">Déconnexion</span></a>
+      </div>
+    </header>
+
+    <!-- ===================== CONTENU DE LA PAGE ===================== -->
+    <main class="page-content mx-auto">
+
+      <div class="page-title d-flex flex-wrap align-items-end justify-content-between gap-3 mb-4">
+        <div>
+          <h1 class="mb-1">Gestion des rôles</h1>
+          <p class="text-muted mb-0">Consultez les droits et ajustez rapidement le rôle des utilisateurs.</p>
+        </div>
+        <div class="d-flex flex-wrap gap-2"></div>
+      </div>
+      <div class="card mb-3">
+        <div class="card-head"><h2>Matrice des permissions</h2><p>Les droits sont appliqués automatiquement selon le rôle attribué.</p></div>
+        <div class="table-responsive">
+          <table class="table table-lag table-hover">
+            <thead><tr><th>Fonctionnalité</th><th class="text-center"><span class="badge badge-administrateur">Administrateur</span></th><th class="text-center"><span class="badge badge-gestionnaire">Gestionnaire</span></th><th class="text-center"><span class="badge badge-employe">Employé</span></th></tr></thead>
+            <tbody>
+              <tr><td class="cell-title">Gérer les comptes utilisateurs</td><td class="text-center"><span class="check-ok"><i class="bi bi-check2"></i></span></td><td class="text-center"><span class="check-no">—</span></td><td class="text-center"><span class="check-no">—</span></td></tr>
+              <tr><td class="cell-title">Attribuer et modifier les rôles</td><td class="text-center"><span class="check-ok"><i class="bi bi-check2"></i></span></td><td class="text-center"><span class="check-no">—</span></td><td class="text-center"><span class="check-no">—</span></td></tr>
+              <tr><td class="cell-title">Créer un projet</td><td class="text-center"><span class="check-ok"><i class="bi bi-check2"></i></span></td><td class="text-center"><span class="check-ok"><i class="bi bi-check2"></i></span></td><td class="text-center"><span class="check-no">—</span></td></tr>
+              <tr><td class="cell-title">Modifier tous les projets</td><td class="text-center"><span class="check-ok"><i class="bi bi-check2"></i></span></td><td class="text-center"><span class="check-no">—</span></td><td class="text-center"><span class="check-no">—</span></td></tr>
+              <tr><td class="cell-title">Affecter des employés aux tâches</td><td class="text-center"><span class="check-ok"><i class="bi bi-check2"></i></span></td><td class="text-center"><span class="check-ok"><i class="bi bi-check2"></i></span></td><td class="text-center"><span class="check-no">—</span></td></tr>
+              <tr><td class="cell-title">Approuver les feuilles de temps</td><td class="text-center"><span class="check-ok"><i class="bi bi-check2"></i></span></td><td class="text-center"><span class="check-ok"><i class="bi bi-check2"></i></span></td><td class="text-center"><span class="check-no">—</span></td></tr>
+              <tr><td class="cell-title">Saisir du temps</td><td class="text-center"><span class="check-ok"><i class="bi bi-check2"></i></span></td><td class="text-center"><span class="check-ok"><i class="bi bi-check2"></i></span></td><td class="text-center"><span class="check-ok"><i class="bi bi-check2"></i></span></td></tr>
+              <tr><td class="cell-title">Consulter tous les projets</td><td class="text-center"><span class="check-ok"><i class="bi bi-check2"></i></span></td><td class="text-center"><span class="check-ok"><i class="bi bi-check2"></i></span></td><td class="text-center"><span class="check-no">—</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head d-flex flex-wrap align-items-center justify-content-between gap-2">
+          <div><h2>Attribution des rôles</h2><p>20 utilisateurs · Les changements prennent effet immédiatement.</p></div>
+          <div class="search-field" style="min-width: 240px">
+            <i class="bi bi-search"></i>
+            <input type="search" class="form-control" placeholder="Rechercher..." data-search="#rolesTable">
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-lag" id="rolesTable">
+            <tbody>
+              <tr class="">
+                <td><div class="d-flex align-items-center gap-2"><span class="avatar avatar-sm avatar-0">ST</span><div><span class="cell-title d-block">Sophie Tremblay</span><small class="text-muted">sophie.tremblay@lag.ca</small></div></div></td>
+                <td class="text-end"><span class="badge badge-actif">Actif</span></td>
+                <td style="width: 200px"><select class="form-select form-select-sm" aria-label="Rôle de Sophie Tremblay"><option selected>Administrateur</option><option>Gestionnaire</option><option>Employé</option></select></td>
+              </tr>
+              <tr class="">
+                <td><div class="d-flex align-items-center gap-2"><span class="avatar avatar-sm avatar-1">MB</span><div><span class="cell-title d-block">Marc-André Bouchard</span><small class="text-muted">marc.bouchard@lag.ca</small></div></div></td>
+                <td class="text-end"><span class="badge badge-actif">Actif</span></td>
+                <td style="width: 200px"><select class="form-select form-select-sm" aria-label="Rôle de Marc-André Bouchard"><option>Administrateur</option><option selected>Gestionnaire</option><option>Employé</option></select></td>
+              </tr>
+              <tr class="">
+                <td><div class="d-flex align-items-center gap-2"><span class="avatar avatar-sm avatar-2">MG</span><div><span class="cell-title d-block">Marie-Claude Gagnon</span><small class="text-muted">mc.gagnon@lag.ca</small></div></div></td>
+                <td class="text-end"><span class="badge badge-actif">Actif</span></td>
+                <td style="width: 200px"><select class="form-select form-select-sm" aria-label="Rôle de Marie-Claude Gagnon"><option>Administrateur</option><option selected>Gestionnaire</option><option>Employé</option></select></td>
+              </tr>
+              <tr class="">
+                <td><div class="d-flex align-items-center gap-2"><span class="avatar avatar-sm avatar-3">JL</span><div><span class="cell-title d-block">Jean-François Lavoie</span><small class="text-muted">jf.lavoie@lag.ca</small></div></div></td>
+                <td class="text-end"><span class="badge badge-actif">Actif</span></td>
+                <td style="width: 200px"><select class="form-select form-select-sm" aria-label="Rôle de Jean-François Lavoie"><option>Administrateur</option><option>Gestionnaire</option><option selected>Employé</option></select></td>
+              </tr>
+              <tr class="">
+                <td><div class="d-flex align-items-center gap-2"><span class="avatar avatar-sm avatar-4">ÉR</span><div><span class="cell-title d-block">Émilie Roy</span><small class="text-muted">emilie.roy@lag.ca</small></div></div></td>
+                <td class="text-end"><span class="badge badge-actif">Actif</span></td>
+                <td style="width: 200px"><select class="form-select form-select-sm" aria-label="Rôle de Émilie Roy"><option>Administrateur</option><option>Gestionnaire</option><option selected>Employé</option></select></td>
+              </tr>
+              <tr class="">
+                <td><div class="d-flex align-items-center gap-2"><span class="avatar avatar-sm avatar-5">SB</span><div><span class="cell-title d-block">Samuel Bérubé</span><small class="text-muted">samuel.berube@lag.ca</small></div></div></td>
+                <td class="text-end"><span class="badge badge-actif">Actif</span></td>
+                <td style="width: 200px"><select class="form-select form-select-sm" aria-label="Rôle de Samuel Bérubé"><option>Administrateur</option><option>Gestionnaire</option><option selected>Employé</option></select></td>
+              </tr>
+              <tr class="row-disabled">
+                <td><div class="d-flex align-items-center gap-2"><span class="avatar avatar-sm avatar-1">CF</span><div><span class="cell-title d-block">Camille Fortin</span><small class="text-muted">camille.fortin@lag.ca</small></div></div></td>
+                <td class="text-end"><span class="badge badge-desactive">Désactivé</span></td>
+                <td style="width: 200px"><select class="form-select form-select-sm" aria-label="Rôle de Camille Fortin"><option>Administrateur</option><option>Gestionnaire</option><option selected>Employé</option></select></td>
+              </tr>
+              <tr class="">
+                <td><div class="d-flex align-items-center gap-2"><span class="avatar avatar-sm avatar-2">OC</span><div><span class="cell-title d-block">Olivier Côté</span><small class="text-muted">olivier.cote@lag.ca</small></div></div></td>
+                <td class="text-end"><span class="badge badge-actif">Actif</span></td>
+                <td style="width: 200px"><select class="form-select form-select-sm" aria-label="Rôle de Olivier Côté"><option>Administrateur</option><option>Gestionnaire</option><option selected>Employé</option></select></td>
+              </tr>
+              <tr class="">
+                <td><div class="d-flex align-items-center gap-2"><span class="avatar avatar-sm avatar-4">IP</span><div><span class="cell-title d-block">Isabelle Pelletier</span><small class="text-muted">isabelle.pelletier@lag.ca</small></div></div></td>
+                <td class="text-end"><span class="badge badge-actif">Actif</span></td>
+                <td style="width: 200px"><select class="form-select form-select-sm" aria-label="Rôle de Isabelle Pelletier"><option>Administrateur</option><option selected>Gestionnaire</option><option>Employé</option></select></td>
+              </tr>
+              <tr class="">
+                <td><div class="d-flex align-items-center gap-2"><span class="avatar avatar-sm avatar-0">AL</span><div><span class="cell-title d-block">Alexandre Lévesque</span><small class="text-muted">alex.levesque@lag.ca</small></div></div></td>
+                <td class="text-end"><span class="badge badge-actif">Actif</span></td>
+                <td style="width: 200px"><select class="form-select form-select-sm" aria-label="Rôle de Alexandre Lévesque"><option>Administrateur</option><option>Gestionnaire</option><option selected>Employé</option></select></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Message de confirmation (toast) -->
+  <div class="toast-container position-fixed bottom-0 start-50 translate-middle-x p-3">
+    <div id="appToast" class="toast align-items-center text-bg-dark border-0" role="status">
+      <div class="d-flex">
+        <div class="toast-body">Action effectuée.</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Fermer"></button>
+      </div>
+    </div>
+  </div>
+
+  <button class="help-btn" aria-label="Aide">?</button>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,1138 @@
+/* =========================================================
+   LAG Projets — Styles personnalisés
+   (complète Bootstrap 5.3)
+   ========================================================= */
+
+/* ---------- 1. Variables (valeurs reprises du code Figma) ---------- */
+:root {
+  --lag-primary: #2563eb;
+  --lag-primary-dark: #1d4ed8;
+  --lag-primary-light: #60a5fa;
+  --lag-primary-soft: #eaf2ff;
+  --lag-sidebar: #172237;
+  --lag-sidebar-hover: #202d44;
+  --lag-sidebar-active: #263a5b;
+  --lag-bg: #f5f7fa;
+  --lag-border: #e1e6ed;
+  --lag-text: #273248;
+  --lag-title: #1f293d;
+  --lag-muted: #697386;
+
+  /* Couleurs des statuts */
+  --lag-success: #168654;
+  --lag-success-bg: #eaf8f0;
+  --lag-warning: #a86a08;
+  --lag-warning-bg: #fff6dc;
+  --lag-danger: #cf3545;
+  --lag-danger-bg: #fff0f1;
+  --lag-violet: #7048c9;
+  --lag-violet-bg: #f2edfc;
+  --lag-gray: #687284;
+  --lag-gray-bg: #edf0f3;
+
+  /* On remplace quelques variables de Bootstrap */
+  --bs-body-font-family: 'Inter', system-ui, sans-serif;
+  --bs-body-color: var(--lag-text);
+  --bs-primary: var(--lag-primary);
+  --bs-primary-rgb: 37, 99, 235;
+  --bs-border-color: var(--lag-border);
+}
+
+body {
+  background: var(--lag-bg);
+  font-size: 0.9rem;
+}
+
+/* ---------- 2. Éléments communs ---------- */
+
+/* Petit titre en majuscules (ex. « CONNEXION SÉCURISÉE ») */
+.eyebrow {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--lag-primary);
+}
+
+/* Logo carré « L » */
+.logo-mark {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--lag-primary);
+  color: #fff;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Bouton primaire */
+.btn-primary {
+  --bs-btn-bg: var(--lag-primary);
+  --bs-btn-border-color: var(--lag-primary);
+  --bs-btn-hover-bg: var(--lag-primary-dark);
+  --bs-btn-hover-border-color: var(--lag-primary-dark);
+  font-weight: 600;
+}
+
+/* Champs de formulaire */
+.form-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--lag-primary-light);
+  box-shadow: 0 0 0 0.2rem rgba(37, 99, 235, 0.15);
+}
+
+/* Bouton d'aide « ? » en bas à droite */
+.help-btn {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid var(--lag-border);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+  font-weight: 600;
+}
+
+/* ---------- 3. Page de connexion ---------- */
+.login-hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(160deg, #111a33 0%, #1a2b55 100%);
+  color: #fff;
+  padding: 2.5rem 3rem;
+}
+
+/* Cercles décoratifs en bas à droite */
+.login-hero::before,
+.login-hero::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  border: 60px solid rgba(255, 255, 255, 0.04);
+  pointer-events: none;
+}
+.login-hero::before {
+  width: 640px;
+  height: 640px;
+  right: -260px;
+  bottom: -260px;
+}
+.login-hero::after {
+  width: 400px;
+  height: 400px;
+  right: -140px;
+  bottom: -140px;
+}
+
+.login-hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: rgba(37, 99, 235, 0.25);
+  border: 1px solid rgba(96, 165, 250, 0.35);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  color: var(--lag-primary-light);
+}
+
+.login-hero .eyebrow {
+  color: var(--lag-primary-light);
+}
+
+.hero-title {
+  font-size: 2.5rem;
+  font-weight: 400;
+  line-height: 1.15;
+}
+.hero-title span {
+  color: var(--lag-primary-light);
+}
+
+.hero-text {
+  color: rgba(255, 255, 255, 0.75);
+  max-width: 480px;
+}
+
+.hero-list li {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 0.6rem;
+}
+.hero-list i {
+  color: var(--lag-primary-light);
+  margin-right: 0.6rem;
+}
+
+.hero-footer {
+  font-size: 0.7rem;
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.login-form-wrapper {
+  width: 100%;
+  max-width: 420px;
+}
+
+.login-form-wrapper h1 {
+  font-size: 1.75rem;
+  font-weight: 500;
+}
+
+/* Champ mot de passe avec l'icône œil à l'intérieur */
+.password-field {
+  position: relative;
+}
+.password-field .form-control {
+  padding-right: 2.75rem;
+}
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 0.75rem;
+  transform: translateY(-50%);
+  border: 0;
+  background: none;
+  color: var(--lag-muted);
+  padding: 0;
+}
+
+.secure-note {
+  font-size: 0.7rem;
+  color: var(--lag-muted);
+}
+
+/* =========================================================
+   4. GABARIT COMMUN : barre latérale + en-tête
+   ========================================================= */
+.sidebar {
+  width: 250px;
+  background: var(--lag-sidebar);
+  color: #dce3ef;
+}
+
+/* Sur grand écran, la barre latérale est fixe à gauche */
+@media (min-width: 992px) {
+  .sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1030;
+    /* Bootstrap rend l'offcanvas transparent sur grand écran : on remet notre couleur */
+    background: var(--lag-sidebar) !important;
+  }
+  .workspace {
+    margin-left: 250px;
+  }
+}
+/* Sur mobile, c'est un offcanvas Bootstrap : on garde la même couleur */
+.sidebar.offcanvas-lg {
+  --bs-offcanvas-width: 250px;
+  --bs-offcanvas-bg: var(--lag-sidebar);
+  --bs-offcanvas-color: #dce3ef;
+}
+
+.sidebar-brand {
+  height: 74px;
+  border-bottom: 1px solid #2a3549;
+  color: #fff;
+  text-decoration: none;
+  font-size: 1.05rem;
+}
+.sidebar-brand .logo-mark {
+  width: 36px;
+  height: 36px;
+  font-size: 1.2rem;
+  box-shadow: 0 5px 14px rgba(37, 99, 235, 0.28);
+}
+.sidebar-brand small {
+  display: block;
+  font-size: 0.55rem;
+  letter-spacing: 0.15em;
+  color: #8995a9;
+}
+
+.nav-title {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: #6f7e94;
+  padding: 1.6rem 0.75rem 0.5rem;
+  text-transform: uppercase;
+}
+
+.sidebar .nav-link {
+  color: #aeb9ca;
+  font-weight: 500;
+  border-radius: 7px;
+  padding: 0.7rem 0.75rem;
+  margin: 3px 0;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.sidebar .nav-link i {
+  font-size: 1.05rem;
+}
+.sidebar .nav-link:hover {
+  background: var(--lag-sidebar-hover);
+  color: #fff;
+}
+.sidebar .nav-link.active {
+  background: var(--lag-sidebar-active);
+  color: #fff;
+  box-shadow: inset 3px 0 var(--lag-primary);
+}
+.nav-count {
+  margin-left: auto;
+  font-size: 0.65rem;
+  padding: 2px 8px;
+  background: #344763;
+  border-radius: 10px;
+}
+
+.sidebar-note {
+  background: #202d43;
+  border: 1px solid #2d3b53;
+  border-radius: 8px;
+  padding: 0.75rem;
+}
+.sidebar-note i {
+  color: #78a6ff;
+}
+.sidebar-note strong {
+  display: block;
+  font-size: 0.75rem;
+  color: #e7ebf2;
+}
+.sidebar-note span {
+  display: block;
+  font-size: 0.65rem;
+  color: #8390a4;
+}
+.sidebar-version {
+  font-size: 0.62rem;
+  color: #5f6d82;
+}
+
+/* En-tête */
+.topbar {
+  min-height: 74px;
+  background: #fff;
+  border-bottom: 1px solid var(--lag-border);
+  position: sticky;
+  top: 0;
+  z-index: 1020;
+}
+.topbar-label {
+  display: block;
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  color: #8993a2;
+  text-transform: uppercase;
+}
+.role-switch label {
+  font-size: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #8a94a4;
+  text-transform: uppercase;
+}
+.role-switch .form-select {
+  font-size: 0.75rem;
+  padding-top: 0.2rem;
+  padding-bottom: 0.2rem;
+}
+.btn-logout {
+  color: var(--lag-muted);
+  border-left: 1px solid var(--lag-border);
+  border-radius: 0;
+  padding-left: 1.1rem;
+  font-size: 0.85rem;
+}
+.btn-logout:hover {
+  color: var(--lag-text);
+}
+
+.page-content {
+  padding: 2rem 2.1rem 3.5rem;
+  max-width: 1500px;
+}
+@media (max-width: 575.98px) {
+  .page-content {
+    padding: 1.25rem 1rem 3rem;
+  }
+}
+
+/* =========================================================
+   5. COMPOSANTS RÉUTILISABLES
+   ========================================================= */
+
+/* Titre de page */
+.page-title h1 {
+  font-size: 1.75rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--lag-title);
+}
+
+/* Cartes */
+.card {
+  --bs-card-border-color: var(--lag-border);
+  --bs-card-border-radius: 8px;
+  box-shadow: 0 1px 2px rgba(20, 30, 50, 0.04);
+  overflow: hidden;
+}
+.card-head {
+  padding: 1rem 1.15rem;
+  border-bottom: 1px solid var(--lag-border);
+}
+.card-head h2 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin: 0;
+}
+.card-head p {
+  font-size: 0.72rem;
+  color: var(--lag-muted);
+  margin: 0.25rem 0 0;
+}
+
+/* Avatars à initiales */
+.avatar {
+  border-radius: 50%;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  font-size: 0.72rem;
+}
+.avatar-sm {
+  width: 30px;
+  height: 30px;
+  font-size: 0.62rem;
+}
+.avatar-0 { background: #dce9ff; color: #2455aa; }
+.avatar-1 { background: #f1e3fb; color: #754a98; }
+.avatar-2 { background: #ddf2e7; color: #26724f; }
+.avatar-3 { background: #ffe8da; color: #a55429; }
+.avatar-4 { background: #e5e7fb; color: #4e57a2; }
+.avatar-5 { background: #fce6ee; color: #a23c64; }
+
+/* Badges de statut (on garde .badge de Bootstrap pour la forme) */
+.badge {
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 0.35em 0.75em;
+  border-radius: 12px;
+}
+.badge-actif,
+.badge-approuvee { background: var(--lag-success-bg); color: var(--lag-success); }
+.badge-en-attente,
+.badge-soumise { background: var(--lag-warning-bg); color: var(--lag-warning); }
+.badge-en-retard,
+.badge-rejetee { background: var(--lag-danger-bg); color: var(--lag-danger); }
+.badge-en-revision,
+.badge-administrateur { background: var(--lag-violet-bg); color: var(--lag-violet); }
+.badge-gestionnaire { background: var(--lag-primary-soft); color: var(--lag-primary); }
+.badge-employe,
+.badge-complete,
+.badge-brouillon { background: var(--lag-gray-bg); color: var(--lag-gray); }
+
+/* Barre de progression fine */
+.progress {
+  --bs-progress-height: 6px;
+  --bs-progress-bg: #e7ebf0;
+  --bs-progress-bar-bg: var(--lag-primary);
+}
+.progress-value {
+  font-size: 0.68rem;
+  color: var(--lag-gray);
+  white-space: nowrap;
+}
+
+/* Code de projet (PRJ-0042) */
+.project-code {
+  display: block;
+  color: var(--lag-primary);
+  font-size: 0.65rem;
+  font-weight: 700;
+}
+
+/* Icônes colorées des cartes statistiques */
+.stat-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  flex: none;
+}
+.stat-icon.blue  { background: var(--lag-primary-soft); color: var(--lag-primary); }
+.stat-icon.green { background: var(--lag-success-bg); color: var(--lag-success); }
+.stat-icon.amber { background: var(--lag-warning-bg); color: var(--lag-warning); }
+.stat-icon.red   { background: var(--lag-danger-bg); color: var(--lag-danger); }
+.stat-icon.gray  { background: #eef1f4; color: var(--lag-muted); }
+
+.stat-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #818c9c;
+  text-transform: uppercase;
+}
+.stat-value {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--lag-title);
+}
+.stat-hint {
+  font-size: 0.68rem;
+  color: var(--lag-muted);
+}
+
+/* =========================================================
+   6. TABLEAU DE BORD GESTIONNAIRE
+   ========================================================= */
+.project-row {
+  padding: 1rem 1.15rem;
+  border-bottom: 1px solid #edf0f4;
+  color: inherit;
+  text-decoration: none;
+}
+.project-row:last-child {
+  border-bottom: 0;
+}
+.project-row:hover {
+  background: #fafcff;
+}
+.project-symbol {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.tone-0 { background: #e8f0ff; color: #285fb8; }
+.tone-1 { background: #e6f6ee; color: #267451; }
+.tone-2 { background: #fff1dc; color: #a76612; }
+
+/* Mini graphique Estimées / Réelles */
+.mini-bars {
+  border-left: 1px solid var(--lag-border);
+  height: 62px;
+  padding-left: 1.25rem;
+}
+.mini-bar {
+  width: 7px;
+  height: 56px;
+  display: flex;
+  align-items: flex-end;
+}
+.mini-bar i {
+  display: block;
+  width: 100%;
+  border-radius: 2px;
+  background: #b9c8e4;
+}
+.mini-bar i.actual {
+  background: var(--lag-primary);
+}
+.mini-bars small {
+  display: block;
+  font-size: 0.6rem;
+  color: var(--lag-muted);
+}
+.mini-bars b {
+  font-size: 0.72rem;
+}
+
+/* Liste des tâches en retard */
+.overdue-item {
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid #edf0f4;
+  color: inherit;
+  text-decoration: none;
+}
+.overdue-item:last-child {
+  border-bottom: 0;
+}
+.overdue-item:hover {
+  background: #fffafa;
+}
+.overdue-item strong {
+  display: block;
+  font-size: 0.78rem;
+}
+.overdue-item span.due {
+  font-size: 0.68rem;
+  color: var(--lag-danger);
+}
+.alert-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--lag-danger-bg);
+  color: var(--lag-danger);
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+/* Encadré « Feuilles à approuver » */
+.approval-callout {
+  background: linear-gradient(135deg, #fff, #f4f8ff);
+}
+.approval-number {
+  width: 52px;
+  height: 52px;
+  border-radius: 10px;
+  background: #e9f1ff;
+  color: var(--lag-primary);
+  font-size: 1.6rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.approval-callout h2 {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+.approval-callout p {
+  font-size: 0.72rem;
+  color: var(--lag-muted);
+}
+.link-arrow {
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.sidebar-brand:hover {
+  color: #fff;
+}
+
+/* =========================================================
+   7. TABLEAUX, FILTRES ET BOUTONS D'ACTION
+   ========================================================= */
+.filter-bar {
+  padding: 0.9rem 1.15rem;
+  border-bottom: 1px solid var(--lag-border);
+}
+.filter-bar .form-control,
+.filter-bar .form-select {
+  font-size: 0.8rem;
+}
+.search-field {
+  position: relative;
+}
+.search-field i {
+  position: absolute;
+  left: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--lag-muted);
+}
+.search-field .form-control {
+  padding-left: 2.2rem;
+}
+.result-count {
+  font-size: 0.75rem;
+  color: var(--lag-muted);
+}
+
+.table-lag {
+  margin: 0;
+  font-size: 0.8rem;
+  --bs-table-hover-bg: #fafcff;
+}
+.table-lag thead th {
+  background: #fafbfc;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #818c9c;
+  padding: 0.75rem 1rem;
+  white-space: nowrap;
+  border-bottom-color: var(--lag-border);
+}
+.table-lag td {
+  padding: 0.85rem 1rem;
+  vertical-align: middle;
+  border-color: #edf0f4;
+}
+.table-lag tbody tr:last-child td {
+  border-bottom: 0;
+}
+.table-lag .row-disabled td {
+  opacity: 0.45;
+}
+.cell-title {
+  font-weight: 600;
+  color: var(--lag-title);
+  text-decoration: none;
+}
+a.cell-title:hover {
+  color: var(--lag-primary);
+}
+.readonly-tag {
+  display: block;
+  font-size: 0.65rem;
+  color: var(--lag-muted);
+  margin-top: 2px;
+}
+
+.card-footer-note {
+  padding: 0.85rem 1.15rem;
+  border-top: 1px solid var(--lag-border);
+  font-size: 0.72rem;
+  color: var(--lag-muted);
+}
+
+/* Petits boutons carrés (modifier, supprimer, voir) */
+.btn-icon {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #d7dde6;
+  border-radius: 7px;
+  background: #fff;
+  color: #4b5568;
+  font-size: 0.85rem;
+}
+.btn-icon:hover {
+  background: #f4f6f9;
+  color: var(--lag-text);
+}
+.btn-icon.danger {
+  color: var(--lag-danger);
+}
+.btn-icon.danger:hover {
+  background: var(--lag-danger-bg);
+}
+.btn-icon:disabled {
+  opacity: 0.4;
+}
+
+.btn-outline-lag {
+  background: #fff;
+  border: 1px solid #d7dde6;
+  color: #3f4b60;
+  font-weight: 600;
+}
+.btn-outline-lag:hover {
+  background: #f8fafc;
+  border-color: #c5cdd8;
+}
+
+/* Badges supplémentaires */
+.badge-active { background: var(--lag-success-bg); color: var(--lag-success); }
+.badge-desactive { background: var(--lag-gray-bg); color: var(--lag-gray); }
+.badge-dot::before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  margin-right: 5px;
+  vertical-align: middle;
+}
+
+/* Pagination */
+.pagination {
+  --bs-pagination-font-size: 0.75rem;
+  --bs-pagination-padding-x: 0.65rem;
+  --bs-pagination-padding-y: 0.3rem;
+  --bs-pagination-active-bg: var(--lag-primary);
+  --bs-pagination-active-border-color: var(--lag-primary);
+  --bs-pagination-color: var(--lag-text);
+}
+
+/* Fenêtres modales */
+.modal-content {
+  border: 0;
+  border-radius: 10px;
+}
+.modal-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+/* =========================================================
+   8. KANBAN
+   ========================================================= */
+.kanban-column {
+  background: #edf0f4;
+  border-radius: 8px;
+  padding: 0.65rem;
+  min-height: 520px;
+}
+.kanban-column header {
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.3rem 0.15rem 0.75rem;
+}
+.kanban-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.kanban-count {
+  font-size: 0.65rem;
+  background: #dfe4ec;
+  border-radius: 10px;
+  padding: 1px 8px;
+  color: var(--lag-muted);
+}
+.kanban-card {
+  background: #fff;
+  border: 1px solid var(--lag-border);
+  border-radius: 7px;
+  padding: 0.8rem;
+  margin-bottom: 0.6rem;
+  box-shadow: 0 1px 2px rgba(20, 30, 50, 0.04);
+  cursor: grab;
+}
+.kanban-card h3 {
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin: 0;
+}
+.kanban-card .project-link {
+  font-size: 0.68rem;
+  color: var(--lag-primary);
+}
+.kanban-card .due {
+  font-size: 0.68rem;
+  color: var(--lag-muted);
+}
+.kanban-card footer {
+  border-top: 1px solid #edf0f4;
+  margin-top: 0.65rem;
+  padding-top: 0.6rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+.kanban-add {
+  font-size: 0.72rem;
+  color: var(--lag-muted);
+  background: none;
+  border: 0;
+  padding: 0.3rem 0.2rem;
+}
+.kanban-add:hover {
+  color: var(--lag-primary);
+}
+
+/* =========================================================
+   9. MODÈLES ET ÉQUIPES (cartes)
+   ========================================================= */
+.tile-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+}
+.tile h3 {
+  font-size: 0.95rem;
+  font-weight: 500;
+  margin: 1rem 0 0.25rem;
+}
+.tile p {
+  font-size: 0.72rem;
+  color: var(--lag-muted);
+}
+.tile-meta {
+  font-size: 0.68rem;
+  color: var(--lag-muted);
+  border-top: 1px solid var(--lag-border);
+  padding-top: 0.8rem;
+}
+.avatar-stack .avatar {
+  border: 2px solid #fff;
+  margin-left: -8px;
+}
+.avatar-stack .avatar:first-child {
+  margin-left: 0;
+}
+
+/* =========================================================
+   10. APPROBATION DES FEUILLES
+   ========================================================= */
+.sheet-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid #edf0f4;
+  border-left: 3px solid transparent;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+.sheet-item:hover {
+  background: #fafcff;
+}
+.sheet-item.active {
+  background: #f4f8ff;
+  border-left-color: var(--lag-primary);
+}
+.sheet-item strong {
+  display: block;
+  font-size: 0.78rem;
+}
+.sheet-item small {
+  display: block;
+  font-size: 0.68rem;
+  color: var(--lag-muted);
+  margin-bottom: 4px;
+}
+.detail-stats > div {
+  padding: 0.85rem 1.15rem;
+  border-right: 1px solid var(--lag-border);
+}
+.detail-stats > div:last-child {
+  border-right: 0;
+}
+.detail-stats strong {
+  font-size: 1.15rem;
+}
+
+/* =========================================================
+   11. ESPACE EMPLOYÉ
+   ========================================================= */
+.breadcrumb {
+  font-size: 0.72rem;
+  --bs-breadcrumb-divider: '›';
+}
+.breadcrumb a {
+  text-decoration: none;
+}
+.info-label {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #818c9c;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 0.4rem;
+}
+.description {
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+.side-section {
+  padding: 1rem 1.15rem;
+  border-bottom: 1px solid var(--lag-border);
+}
+.side-section:last-child {
+  border-bottom: 0;
+}
+.person strong {
+  display: block;
+  font-size: 0.78rem;
+}
+.person small {
+  font-size: 0.68rem;
+  color: var(--lag-muted);
+}
+
+/* Commentaires */
+.comment strong {
+  font-size: 0.78rem;
+}
+.comment time {
+  font-size: 0.68rem;
+  color: var(--lag-muted);
+  margin-left: 0.4rem;
+}
+.comment p {
+  font-size: 0.8rem;
+  margin: 0.25rem 0 0.35rem;
+}
+.comment .reply-link {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.comment-reply {
+  border-left: 2px solid var(--lag-border);
+  padding-left: 1rem;
+  margin: 0.75rem 0 0 2.6rem;
+}
+
+/* Feuille de temps hebdomadaire */
+.timesheet th,
+.timesheet td {
+  text-align: center;
+}
+.timesheet th:first-child,
+.timesheet td:first-child {
+  text-align: left;
+}
+.timesheet .hours {
+  width: 64px;
+  margin: 0 auto;
+  text-align: center;
+  font-size: 0.8rem;
+}
+.timesheet .day-date {
+  display: block;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.timesheet tfoot td {
+  background: #fafbfc;
+  font-weight: 700;
+}
+.week-nav {
+  border: 1px solid var(--lag-border);
+  border-radius: 7px;
+}
+.week-nav button {
+  border: 0;
+  background: none;
+  padding: 0.4rem 0.65rem;
+  color: var(--lag-muted);
+}
+.week-nav .week-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.3rem 0.75rem;
+  border-left: 1px solid var(--lag-border);
+  border-right: 1px solid var(--lag-border);
+  text-align: center;
+}
+.week-nav .week-label small {
+  display: block;
+  font-size: 0.55rem;
+  color: var(--lag-muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.sheet-total strong {
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+/* =========================================================
+   12. ADMINISTRATION
+   ========================================================= */
+.donut {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: conic-gradient(
+    var(--lag-violet) 0 10%,
+    var(--lag-primary) 10% 35%,
+    #9aa4b2 35% 100%
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+.donut-center {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.donut-center strong {
+  font-size: 1.6rem;
+  line-height: 1;
+}
+.donut-center small {
+  font-size: 0.68rem;
+  color: var(--lag-muted);
+}
+.legend-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.legend-table td {
+  padding: 0.35rem 0.5rem;
+  font-size: 0.78rem;
+}
+.activity-item {
+  padding: 0.75rem 1.15rem;
+  border-bottom: 1px solid #edf0f4;
+}
+.activity-item:last-child {
+  border-bottom: 0;
+}
+.activity-item strong {
+  display: block;
+  font-size: 0.78rem;
+}
+.activity-item small {
+  font-size: 0.68rem;
+  color: var(--lag-muted);
+}
+.watch-item {
+  padding: 1rem 1.15rem;
+}
+.watch-item strong {
+  display: block;
+  font-size: 0.8rem;
+}
+.watch-item small {
+  font-size: 0.7rem;
+  color: var(--lag-muted);
+}
+.check-ok {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--lag-success-bg);
+  color: var(--lag-success);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+}
+.check-no {
+  color: #c3cad5;
+}

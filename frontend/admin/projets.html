@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tous les projets — LAG Projets</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="../css/style.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ===================== GABARIT COMMUN ===================== -->
+  <aside class="sidebar offcanvas-lg offcanvas-start d-flex flex-column px-3" tabindex="-1" id="sidebar">
+    <a href="tableau-de-bord.html" class="sidebar-brand d-flex align-items-center gap-2 px-2">
+      <span class="logo-mark">L</span>
+      <div><strong>LAG</strong> Projets<small>Administration</small></div>
+    </a>
+
+    <p class="nav-title mb-0">Gestion</p>
+    <nav class="nav flex-column">
+      <a class="nav-link" href="tableau-de-bord.html"><i class="bi bi-grid"></i>Tableau de bord</a>
+      <a class="nav-link" href="utilisateurs.html"><i class="bi bi-person-plus"></i>Utilisateurs<span class="nav-count">20</span></a>
+      <a class="nav-link" href="roles.html"><i class="bi bi-shield-check"></i>Rôles</a>
+      <a class="nav-link active" href="projets.html"><i class="bi bi-briefcase"></i>Tous les projets</a>
+    </nav>
+
+    <div class="sidebar-note d-flex align-items-center gap-2 mt-auto">
+      <i class="bi bi-lock"></i>
+      <div>
+        <strong>Espace administrateur</strong>
+        <span>Accès complet et sécurisé</span>
+      </div>
+    </div>
+    <p class="sidebar-version text-center py-3 mb-0">LAG Projets · v1.4.0</p>
+  </aside>
+
+  <div class="workspace">
+    <header class="topbar d-flex align-items-center justify-content-between gap-3 px-3 px-md-4">
+      <div class="d-flex align-items-center gap-2">
+        <button class="btn btn-light d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebar" aria-label="Ouvrir le menu">
+          <i class="bi bi-list"></i>
+        </button>
+        <div>
+          <span class="topbar-label">Espace de travail</span>
+          <strong class="small">Administration générale</strong>
+        </div>
+      </div>
+
+      <div class="d-flex align-items-center gap-3">
+        <span class="avatar avatar-0">ST</span>
+        <div class="d-none d-sm-block">
+          <strong class="d-block small">Sophie Tremblay</strong>
+          <span class="badge badge-administrateur">Administrateur</span>
+        </div>
+        <a href="connexion.html" class="btn btn-logout"><i class="bi bi-box-arrow-right me-1"></i><span class="d-none d-md-inline">Déconnexion</span></a>
+      </div>
+    </header>
+
+    <!-- ===================== CONTENU DE LA PAGE ===================== -->
+    <main class="page-content mx-auto">
+
+      <div class="page-title d-flex flex-wrap align-items-end justify-content-between gap-3 mb-4">
+        <div>
+          <h1 class="mb-1">Tous les projets</h1>
+          <p class="text-muted mb-0">Consultez et administrez l'ensemble des projets de l'organisation.</p>
+        </div>
+        <div class="d-flex flex-wrap gap-2"><button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#projectModal"><i class="bi bi-plus-lg me-1"></i>Nouveau projet</button></div>
+      </div>
+      <div class="card">
+        <div class="filter-bar">
+          <div class="row g-2 align-items-center">
+            <div class="col-md-4">
+              <div class="search-field">
+                <i class="bi bi-search"></i>
+                <input type="search" class="form-control" placeholder="Rechercher un projet..." data-search="#projectsTable">
+              </div>
+            </div>
+            <div class="col-6 col-md-3"><select class="form-select"><option>Tous les gestionnaires</option><option>Marie-Claude Gagnon</option><option>Marc-André Bouchard</option><option>Isabelle Pelletier</option></select></div>
+            <div class="col-6 col-md-2"><select class="form-select"><option>Tous les statuts</option><option>Actif</option><option>En attente</option><option>Complété</option></select></div>
+            <div class="col-md-3 text-md-end result-count">6 projets</div>
+          </div>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-lag table-hover" id="projectsTable">
+            <thead>
+              <tr><th>Projet</th><th>Gestionnaire</th><th>Statut</th><th>Début</th><th>Échéance</th><th>Budget</th><th>Progression</th><th class="text-end">Actions</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="project-code">PRJ-0042</span><span class="cell-title">Migration ERP</span></td>
+                <td>Marie-Claude Gagnon</td>
+                <td><span class="badge badge-actif">Actif</span></td>
+                <td class="text-nowrap">3 févr. 2026</td>
+                <td class="text-nowrap">30 sept. 2026</td>
+                <td class="fw-semibold text-nowrap">1 850 h</td>
+                <td style="min-width: 150px"><div class="d-flex align-items-center gap-2"><div class="progress flex-grow-1" style="min-width: 80px"><div class="progress-bar" style="width: 68%"></div></div><span class="progress-value">68 %</span></div></td>
+                <td class="text-end text-nowrap"><button class="btn-icon" aria-label="Modifier" data-bs-toggle="modal" data-bs-target="#projectModal"><i class="bi bi-pencil"></i></button> <button class="btn-icon danger" aria-label="Supprimer" disabled data-toast="Projet supprimé."><i class="bi bi-trash"></i></button></td>
+              </tr>
+              <tr>
+                <td><span class="project-code">PRJ-0038</span><span class="cell-title">Refonte portail client</span></td>
+                <td>Marc-André Bouchard</td>
+                <td><span class="badge badge-actif">Actif</span></td>
+                <td class="text-nowrap">12 janv. 2026</td>
+                <td class="text-nowrap">18 juill. 2026</td>
+                <td class="fw-semibold text-nowrap">980 h</td>
+                <td style="min-width: 150px"><div class="d-flex align-items-center gap-2"><div class="progress flex-grow-1" style="min-width: 80px"><div class="progress-bar" style="width: 52%"></div></div><span class="progress-value">52 %</span></div></td>
+                <td class="text-end text-nowrap"><button class="btn-icon" aria-label="Modifier" data-bs-toggle="modal" data-bs-target="#projectModal"><i class="bi bi-pencil"></i></button> <button class="btn-icon danger" aria-label="Supprimer" disabled data-toast="Projet supprimé."><i class="bi bi-trash"></i></button></td>
+              </tr>
+              <tr>
+                <td><span class="project-code">PRJ-0051</span><span class="cell-title">Application de facturation</span></td>
+                <td>Isabelle Pelletier</td>
+                <td><span class="badge badge-en-attente">En attente</span></td>
+                <td class="text-nowrap">1 juin 2026</td>
+                <td class="text-nowrap">12 déc. 2026</td>
+                <td class="fw-semibold text-nowrap">1 240 h</td>
+                <td style="min-width: 150px"><div class="d-flex align-items-center gap-2"><div class="progress flex-grow-1" style="min-width: 80px"><div class="progress-bar" style="width: 17%"></div></div><span class="progress-value">17 %</span></div></td>
+                <td class="text-end text-nowrap"><button class="btn-icon" aria-label="Modifier" data-bs-toggle="modal" data-bs-target="#projectModal"><i class="bi bi-pencil"></i></button> <button class="btn-icon danger" aria-label="Supprimer"  data-toast="Projet supprimé."><i class="bi bi-trash"></i></button></td>
+              </tr>
+              <tr>
+                <td><span class="project-code">PRJ-0029</span><span class="cell-title">Modernisation intranet</span></td>
+                <td>Philippe Gauthier</td>
+                <td><span class="badge badge-complete">Complété</span></td>
+                <td class="text-nowrap">4 mars 2025</td>
+                <td class="text-nowrap">28 nov. 2025</td>
+                <td class="fw-semibold text-nowrap">720 h</td>
+                <td style="min-width: 150px"><div class="d-flex align-items-center gap-2"><div class="progress flex-grow-1" style="min-width: 80px"><div class="progress-bar" style="width: 100%"></div></div><span class="progress-value">100 %</span></div></td>
+                <td class="text-end text-nowrap"><button class="btn-icon" aria-label="Modifier" data-bs-toggle="modal" data-bs-target="#projectModal"><i class="bi bi-pencil"></i></button> <button class="btn-icon danger" aria-label="Supprimer"  data-toast="Projet supprimé."><i class="bi bi-trash"></i></button></td>
+              </tr>
+              <tr>
+                <td><span class="project-code">PRJ-0047</span><span class="cell-title">Consolidation des données RH</span></td>
+                <td>Geneviève Simard</td>
+                <td><span class="badge badge-actif">Actif</span></td>
+                <td class="text-nowrap">17 mars 2026</td>
+                <td class="text-nowrap">16 oct. 2026</td>
+                <td class="fw-semibold text-nowrap">860 h</td>
+                <td style="min-width: 150px"><div class="d-flex align-items-center gap-2"><div class="progress flex-grow-1" style="min-width: 80px"><div class="progress-bar" style="width: 35%"></div></div><span class="progress-value">35 %</span></div></td>
+                <td class="text-end text-nowrap"><button class="btn-icon" aria-label="Modifier" data-bs-toggle="modal" data-bs-target="#projectModal"><i class="bi bi-pencil"></i></button> <button class="btn-icon danger" aria-label="Supprimer" disabled data-toast="Projet supprimé."><i class="bi bi-trash"></i></button></td>
+              </tr>
+              <tr>
+                <td><span class="project-code">PRJ-0033</span><span class="cell-title">Portail fournisseurs</span></td>
+                <td>Marc-André Bouchard</td>
+                <td><span class="badge badge-en-attente">En attente</span></td>
+                <td class="text-nowrap">8 sept. 2026</td>
+                <td class="text-nowrap">26 févr. 2027</td>
+                <td class="fw-semibold text-nowrap">640 h</td>
+                <td style="min-width: 150px"><div class="d-flex align-items-center gap-2"><div class="progress flex-grow-1" style="min-width: 80px"><div class="progress-bar" style="width: 8%"></div></div><span class="progress-value">8 %</span></div></td>
+                <td class="text-end text-nowrap"><button class="btn-icon" aria-label="Modifier" data-bs-toggle="modal" data-bs-target="#projectModal"><i class="bi bi-pencil"></i></button> <button class="btn-icon danger" aria-label="Supprimer"  data-toast="Projet supprimé."><i class="bi bi-trash"></i></button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card-footer-note">Affichage de 1 à 6 sur 6 projets</div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Fenêtre : nouveau projet -->
+  <div class="modal fade" id="projectModal" tabindex="-1" aria-labelledby="projectModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <form class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title" id="projectModalTitle">Nouveau projet</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label class="form-label" for="pName">Nom du projet *</label>
+            <input class="form-control" id="pName" placeholder="Ex. : Migration CRM" required>
+          </div>
+          <div class="row g-3 mb-3">
+            <div class="col-6">
+              <label class="form-label" for="pStart">Début *</label>
+              <input type="date" class="form-control" id="pStart" required>
+            </div>
+            <div class="col-6">
+              <label class="form-label" for="pEnd">Échéance *</label>
+              <input type="date" class="form-control" id="pEnd" required>
+            </div>
+          </div>
+          <div class="row g-3 mb-3">
+            <div class="col-6">
+              <label class="form-label" for="pBudget">Budget (heures)</label>
+              <div class="input-group">
+                <input type="number" class="form-control" id="pBudget" min="0" placeholder="0">
+                <span class="input-group-text">h</span>
+              </div>
+            </div>
+            <div class="col-6">
+              <label class="form-label" for="pModel">Modèle</label>
+              <select class="form-select" id="pModel">
+                <option>Aucun</option>
+                <option>Déploiement d'un système</option>
+                <option>Développement d'une application</option>
+                <option>Refonte d'un portail Web</option>
+              </select>
+            </div>
+          </div>
+          <label class="form-label" for="pDesc">Description</label>
+          <textarea class="form-control" id="pDesc" rows="3"></textarea>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-lag" data-bs-dismiss="modal">Annuler</button>
+          <button type="button" class="btn btn-primary" data-bs-dismiss="modal" data-toast="Projet créé avec succès.">Créer le projet</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Message de confirmation (toast) -->
+  <div class="toast-container position-fixed bottom-0 start-50 translate-middle-x p-3">
+    <div id="appToast" class="toast align-items-center text-bg-dark border-0" role="status">
+      <div class="d-flex">
+        <div class="toast-body">Action effectuée.</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Fermer"></button>
+      </div>
+    </div>
+  </div>
+
+  <button class="help-btn" aria-label="Aide">?</button>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>
