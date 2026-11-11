@@ -1136,3 +1136,16 @@ a.cell-title:hover {
 .check-no {
   color: #c3cad5;
 }
+
+/* Lien « Changer d'espace » sur les pages de connexion */
+.back-link {
+  display: inline-block;
+  margin-bottom: 2rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--lag-muted);
+  text-decoration: none;
+}
+.back-link:hover {
+  color: var(--lag-primary);
+}
