@@ -1,0 +1,4 @@
+# Copier ce fichier sous le nom application-local.properties (même dossier)
+# et y mettre ses propres identifiants MySQL. Ce fichier n'est pas envoyé sur GitHub.
+spring.datasource.username=root
+spring.datasource.password=mon_mot_de_passe
