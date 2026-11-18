@@ -13,19 +13,33 @@
 </head>
 <body>
 
-  <!-- ===================== GABARIT COMMUN ===================== -->
-  <aside class="sidebar offcanvas-lg offcanvas-start d-flex flex-column px-3" tabindex="-1" id="sidebar">
-    <a href="tableau-de-bord.html" class="sidebar-brand d-flex align-items-center gap-2 px-2">
+  <aside class="sidebar offcanvas-lg offcanvas-start d-flex flex-column px-3"
+         tabindex="-1" id="sidebar">
+    <a href="tableau-de-bord.html"
+       class="sidebar-brand d-flex align-items-center gap-2 px-2">
       <span class="logo-mark">L</span>
-      <div><strong>LAG</strong> Projets<small>Administration</small></div>
+      <div>
+        <strong>LAG</strong> Projets
+        <small>Administration</small>
+      </div>
     </a>
 
     <p class="nav-title mb-0">Gestion</p>
+
     <nav class="nav flex-column">
-      <a class="nav-link active" href="tableau-de-bord.html"><i class="bi bi-grid"></i>Tableau de bord</a>
-      <a class="nav-link" href="utilisateurs.html"><i class="bi bi-person-plus"></i>Utilisateurs<span class="nav-count">20</span></a>
-      <a class="nav-link" href="roles.html"><i class="bi bi-shield-check"></i>Rôles</a>
-      <a class="nav-link" href="projets.html"><i class="bi bi-briefcase"></i>Tous les projets</a>
+      <a class="nav-link active" href="tableau-de-bord.html">
+        <i class="bi bi-grid"></i>Tableau de bord
+      </a>
+      <a class="nav-link" href="utilisateurs.html">
+        <i class="bi bi-person-plus"></i>Utilisateurs
+        <span class="nav-count" data-total-users>—</span>
+      </a>
+      <a class="nav-link" href="roles.html">
+        <i class="bi bi-shield-check"></i>Rôles
+      </a>
+      <a class="nav-link" href="projets.html">
+        <i class="bi bi-briefcase"></i>Tous les projets
+      </a>
     </nav>
 
     <div class="sidebar-note d-flex align-items-center gap-2 mt-auto">
@@ -35,182 +49,187 @@
         <span>Accès complet et sécurisé</span>
       </div>
     </div>
-    <p class="sidebar-version text-center py-3 mb-0">LAG Projets · v1.4.0</p>
+
+    <p class="sidebar-version text-center py-3 mb-0">
+      LAG Projets · v1.4.0
+    </p>
   </aside>
 
   <div class="workspace">
+    <header class="topbar d-flex align-items-center justify-content-between gap-3 px-3 px-md-4">
+      <div class="d-flex align-items-center gap-2">
+        <button class="btn btn-light d-lg-none" type="button"
+                data-bs-toggle="offcanvas" data-bs-target="#sidebar"
+                aria-label="Ouvrir le menu">
+          <i class="bi bi-list"></i>
+        </button>
 
-  <header class="topbar d-flex align-items-center justify-content-between gap-3 px-3 px-md-4">
-
-    <div class="d-flex align-items-center gap-2">
-      <button class="btn btn-light d-lg-none"
-              type="button"
-              data-bs-toggle="offcanvas"
-              data-bs-target="#sidebar"
-              aria-label="Ouvrir le menu">
-        <i class="bi bi-list"></i>
-      </button>
-
-      <div>
-        <span class="topbar-label">Espace de travail</span>
-        <strong class="small">Administration générale</strong>
-      </div>
-    </div>
-
-    <div class="d-flex align-items-center gap-3">
-      <span class="avatar avatar-1" id="profilInitiales">…</span>
-
-      <div class="d-none d-sm-block">
-        <strong class="d-block small" id="profilNom">
-          Chargement…
-        </strong>
-
-        <span class="badge badge-admin" id="profilRole">
-          Administrateur
-        </span>
+        <div>
+          <span class="topbar-label">Espace de travail</span>
+          <strong class="small">Administration générale</strong>
+        </div>
       </div>
 
-      <button type="button"
-              class="btn btn-logout"
-              id="logoutButton">
-        <i class="bi bi-box-arrow-right me-1"></i>
-        <span class="d-none d-md-inline">Déconnexion</span>
-      </button>
-    </div>
+      <div class="d-flex align-items-center gap-3">
+        <span class="avatar avatar-0" id="profilInitiales">…</span>
 
-  </header>
+        <div class="d-none d-sm-block">
+          <strong class="d-block small" id="profilNom">Chargement…</strong>
+          <span class="badge badge-administrateur" id="profilRole">
+            Administrateur
+          </span>
+        </div>
 
-    <!-- ===================== CONTENU DE LA PAGE ===================== -->
+        <button type="button" class="btn btn-logout" id="logoutButton">
+          <i class="bi bi-box-arrow-right me-1"></i>
+          <span class="d-none d-md-inline">Déconnexion</span>
+        </button>
+      </div>
+    </header>
+
     <main class="page-content mx-auto">
-
       <div class="page-title d-flex flex-wrap align-items-end justify-content-between gap-3 mb-4">
         <div>
           <h1 class="mb-1">Tableau de bord</h1>
-          <p class="text-muted mb-0">Vue d'ensemble de l'organisation et des activités à surveiller.</p>
+          <p class="text-muted mb-0">
+            Vue d'ensemble des comptes de l'organisation.
+          </p>
         </div>
-        <div class="d-flex flex-wrap gap-2">
-  <button type="button" class="btn btn-primary"
-          data-bs-toggle="modal" data-bs-target="#userModal">
-    <i class="bi bi-plus-lg me-1"></i>Nouvel utilisateur
-  </button>
-</div>
+
+        <div class="d-flex gap-2">
+          <button type="button" class="btn btn-outline-lag" id="adminRefresh">
+            <i class="bi bi-arrow-clockwise me-1"></i>Actualiser
+          </button>
+
+          <button type="button" class="btn btn-primary"
+                  data-bs-toggle="modal" data-bs-target="#userModal">
+            <i class="bi bi-plus-lg me-1"></i>Nouvel utilisateur
+          </button>
+        </div>
       </div>
+
+      <div id="adminError" class="alert alert-danger d-none" role="alert"></div>
+
       <div class="row row-cols-1 row-cols-sm-2 row-cols-xl-4 g-3 mb-3">
-        
         <div class="col">
           <div class="card h-100 p-3 d-flex flex-row align-items-center gap-3">
-            <span class="stat-icon blue"><i class="bi bi-person-plus"></i></span>
+            <span class="stat-icon blue">
+              <i class="bi bi-person-check"></i>
+            </span>
             <div>
               <div class="stat-label">Utilisateurs actifs</div>
-              <div class="stat-value">17</div>
-              <div class="stat-hint">+2 ce mois</div>
+              <div class="stat-value" id="adminActive">—</div>
+              <div class="stat-hint">Comptes actifs enregistrés</div>
             </div>
           </div>
         </div>
-        
+
         <div class="col">
           <div class="card h-100 p-3 d-flex flex-row align-items-center gap-3">
-            <span class="stat-icon gray"><i class="bi bi-slash-circle"></i></span>
+            <span class="stat-icon gray">
+              <i class="bi bi-slash-circle"></i>
+            </span>
             <div>
               <div class="stat-label">Comptes désactivés</div>
-              <div class="stat-value">3</div>
-              <div class="stat-hint">15 % des comptes</div>
+              <div class="stat-value" id="adminInactive">—</div>
+              <div class="stat-hint">Comptes actuellement désactivés</div>
             </div>
           </div>
         </div>
-        
+
         <div class="col">
           <div class="card h-100 p-3 d-flex flex-row align-items-center gap-3">
-            <span class="stat-icon green"><i class="bi bi-briefcase"></i></span>
+            <span class="stat-icon green">
+              <i class="bi bi-briefcase"></i>
+            </span>
             <div>
               <div class="stat-label">Projets actifs</div>
-              <div class="stat-value">3</div>
-              <div class="stat-hint">6 projets au total</div>
+              <div class="stat-value">—</div>
+              <div class="stat-hint">Statistique indisponible</div>
             </div>
           </div>
         </div>
-        
+
         <div class="col">
           <div class="card h-100 p-3 d-flex flex-row align-items-center gap-3">
-            <span class="stat-icon amber"><i class="bi bi-clock"></i></span>
+            <span class="stat-icon amber">
+              <i class="bi bi-clock"></i>
+            </span>
             <div>
               <div class="stat-label">Feuilles en attente</div>
-              <div class="stat-value">8</div>
-              <div class="stat-hint">Approbation requise</div>
+              <div class="stat-value">—</div>
+              <div class="stat-hint">Statistique indisponible</div>
             </div>
           </div>
         </div>
       </div>
 
-      <div class="row g-3 mb-3">
+      <div class="row g-3">
         <div class="col-lg-6">
           <div class="card h-100">
-            <div class="card-head d-flex align-items-center justify-content-between">
-              <div><h2>Répartition par rôle</h2><p>20 comptes au total</p></div>
-              <a href="roles.html" class="link-arrow text-nowrap">Gérer les rôles <i class="bi bi-chevron-right"></i></a>
-            </div>
-            <div class="d-flex flex-wrap align-items-center justify-content-center gap-4 p-4">
-              <div class="donut" role="img" aria-label="Administrateurs 10 %, gestionnaires 25 %, employés 65 %">
-                <div class="donut-center"><strong>20</strong><small>comptes</small></div>
+            <div class="card-head d-flex align-items-center justify-content-between gap-2">
+              <div>
+                <h2>Répartition par rôle</h2>
+                <p>
+                  <span data-total-users>—</span> comptes au total
+                </p>
               </div>
-              <table class="legend-table">
-                <tr><td><span class="legend-dot" style="background: var(--lag-violet)"></span></td><td>Administrateurs</td><td class="fw-bold">2</td><td class="text-muted">10 %</td></tr>
-                <tr><td><span class="legend-dot" style="background: var(--lag-primary)"></span></td><td>Gestionnaires</td><td class="fw-bold">5</td><td class="text-muted">25 %</td></tr>
-                <tr><td><span class="legend-dot" style="background: #9aa4b2"></span></td><td>Employés</td><td class="fw-bold">13</td><td class="text-muted">65 %</td></tr>
+              <a href="roles.html" class="link-arrow">Voir les rôles</a>
+            </div>
+
+            <div class="table-responsive">
+              <table class="table table-lag mb-0">
+                <thead>
+                  <tr>
+                    <th>Rôle</th>
+                    <th>Comptes</th>
+                    <th>Proportion</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <span class="badge badge-administrateur">
+                        Administrateur
+                      </span>
+                    </td>
+                    <td data-role-count="ADMIN">—</td>
+                    <td data-role-percent="ADMIN">—</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="badge badge-gestionnaire">
+                        Gestionnaire
+                      </span>
+                    </td>
+                    <td data-role-count="GESTIONNAIRE">—</td>
+                    <td data-role-percent="GESTIONNAIRE">—</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="badge badge-employe">Employé</span>
+                    </td>
+                    <td data-role-count="EMPLOYE">—</td>
+                    <td data-role-percent="EMPLOYE">—</td>
+                  </tr>
+                </tbody>
               </table>
             </div>
           </div>
         </div>
+
         <div class="col-lg-6">
           <div class="card h-100">
-            <div class="card-head d-flex align-items-center justify-content-between">
-              <div><h2>Derniers comptes modifiés</h2><p>Activité récente des utilisateurs</p></div>
-              <a href="utilisateurs.html" class="link-arrow text-nowrap">Voir tous <i class="bi bi-chevron-right"></i></a>
+            <div class="card-head d-flex align-items-center justify-content-between gap-2">
+              <div>
+                <h2>Derniers comptes enregistrés</h2>
+                <p>Les cinq comptes les plus récents</p>
+              </div>
+              <a href="utilisateurs.html" class="link-arrow">Voir tous</a>
             </div>
-            <div class="activity-item d-flex align-items-center gap-3">
-              <span class="avatar avatar-0">ST</span>
-              <div class="flex-grow-1"><strong>Sophie Tremblay</strong><small>Compte modifié · Administrateur</small></div>
-              <small class="text-nowrap">Il y a 12 min</small>
-            </div>
-            <div class="activity-item d-flex align-items-center gap-3">
-              <span class="avatar avatar-1">MB</span>
-              <div class="flex-grow-1"><strong>Marc-André Bouchard</strong><small>Compte modifié · Gestionnaire</small></div>
-              <small class="text-nowrap">Hier, 15:42</small>
-            </div>
-            <div class="activity-item d-flex align-items-center gap-3">
-              <span class="avatar avatar-2">MG</span>
-              <div class="flex-grow-1"><strong>Marie-Claude Gagnon</strong><small>Compte créé · Gestionnaire</small></div>
-              <small class="text-nowrap">Hier, 10:16</small>
-            </div>
-            <div class="activity-item d-flex align-items-center gap-3">
-              <span class="avatar avatar-3">JL</span>
-              <div class="flex-grow-1"><strong>Jean-François Lavoie</strong><small>Compte créé · Employé</small></div>
-              <small class="text-nowrap">12 mai 2026</small>
-            </div>
-            <div class="activity-item d-flex align-items-center gap-3">
-              <span class="avatar avatar-4">ÉR</span>
-              <div class="flex-grow-1"><strong>Émilie Roy</strong><small>Compte créé · Employé</small></div>
-              <small class="text-nowrap">10 mai 2026</small>
-            </div>
-          </div>
-        </div>
-      </div>
 
-      <div class="card">
-        <div class="card-head"><h2>À surveiller</h2><p>Éléments qui demandent votre attention</p></div>
-        <div class="row g-0">
-          <div class="col-md-6 border-end">
-            <div class="watch-item d-flex align-items-center gap-3">
-              <span class="stat-icon amber"><i class="bi bi-clock"></i></span>
-              <div class="flex-grow-1"><strong>8 feuilles de temps en attente</strong><small>Des approbations sont requises pour la semaine du 11 mai.</small></div>
-              <a href="../gestionnaire/approbation.html" class="btn btn-sm btn-outline-lag">Consulter</a>
-            </div>
-          </div>
-          <div class="col-md-6">
-            <div class="watch-item d-flex align-items-center gap-3">
-              <span class="stat-icon red"><i class="bi bi-exclamation-triangle"></i></span>
-              <div class="flex-grow-1"><strong>2 projets approchent de leur échéance</strong><small>Migration ERP et Refonte portail client se terminent dans moins de 30 jours.</small></div>
-              <a href="projets.html" class="btn btn-sm btn-outline-lag text-nowrap">Voir les projets</a>
+            <div id="adminRecent" aria-live="polite">
+              <p class="text-muted p-3 mb-0">Chargement des comptes…</p>
             </div>
           </div>
         </div>
@@ -218,211 +237,88 @@
     </main>
   </div>
 
- <!-- Fenêtre : nouvel utilisateur -->
-<div class="modal fade" id="userModal" tabindex="-1"
-     aria-labelledby="userModalTitle" aria-hidden="true">
-
-  <div class="modal-dialog modal-dialog-centered">
-    <form class="modal-content" id="userForm">
-
-      <div class="modal-header">
-        <h2 class="modal-title" id="userModalTitle">
-          Nouvel utilisateur
-        </h2>
-        <button type="button" class="btn-close"
-                data-bs-dismiss="modal" aria-label="Fermer"></button>
-      </div>
-
-      <div class="modal-body">
-
-        <div id="userError" class="alert d-none" role="alert"></div>
-
-        <div class="row g-3">
-
-          <div class="col-6">
-            <label class="form-label" for="uFirst">Prénom *</label>
-            <input type="text" class="form-control" id="uFirst"
-                   name="prenom" maxlength="50" required>
-          </div>
-
-          <div class="col-6">
-            <label class="form-label" for="uLast">Nom *</label>
-            <input type="text" class="form-control" id="uLast"
-                   name="nom" maxlength="50" required>
-          </div>
-
-          <div class="col-12">
-            <label class="form-label" for="uEmail">
-              Adresse courriel *
-            </label>
-            <input type="email" class="form-control" id="uEmail"
-                   name="courriel" maxlength="100"
-                   placeholder="prenom.nom@lag.ca" required>
-          </div>
-
-          <div class="col-6">
-            <label class="form-label" for="uRole">Rôle *</label>
-            <select class="form-select" id="uRole"
-                    name="codeRole" required>
-              <option value="EMPLOYE">Employé</option>
-              <option value="GESTIONNAIRE">Gestionnaire</option>
-              <option value="ADMIN">Administrateur</option>
-            </select>
-          </div>
-
-          <div class="col-6">
-            <label class="form-label" for="uStatus">Statut</label>
-            <select class="form-select" id="uStatus" name="estActif">
-              <option value="true">Actif</option>
-              <option value="false">Désactivé</option>
-            </select>
-          </div>
-
-          <div class="col-12">
-            <label class="form-label" for="uPassword">
-              Mot de passe initial *
-            </label>
-            <input type="password" class="form-control" id="uPassword"
-                   name="motDePasse" autocomplete="new-password" required>
-          </div>
-
+  <div class="modal fade" id="userModal" tabindex="-1"
+       aria-labelledby="userModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <form class="modal-content" id="userForm">
+        <div class="modal-header">
+          <h2 class="modal-title" id="userModalTitle">Nouvel utilisateur</h2>
+          <button type="button" class="btn-close"
+                  data-bs-dismiss="modal" aria-label="Fermer"></button>
         </div>
-      </div>
 
-      <div class="modal-footer">
-        <button type="button" class="btn btn-outline-lag"
-                data-bs-dismiss="modal">
-          Annuler
-        </button>
+        <div class="modal-body">
+          <div id="userError" class="alert alert-danger d-none" role="alert"></div>
 
-        <button type="submit" class="btn btn-primary"
-                id="createUserButton">
-          Créer l'utilisateur
-        </button>
-      </div>
+          <div class="row g-3">
+            <div class="col-sm-6">
+              <label class="form-label" for="uFirst">Prénom *</label>
+              <input class="form-control" id="uFirst" maxlength="50" required>
+            </div>
 
-    </form>
+            <div class="col-sm-6">
+              <label class="form-label" for="uLast">Nom *</label>
+              <input class="form-control" id="uLast" maxlength="50" required>
+            </div>
+
+            <div class="col-12">
+              <label class="form-label" for="uEmail">Adresse courriel *</label>
+              <input type="email" class="form-control" id="uEmail"
+                     maxlength="100" required>
+            </div>
+
+            <div class="col-sm-6">
+              <label class="form-label" for="uRole">Rôle *</label>
+              <select class="form-select" id="uRole" required>
+                <option value="EMPLOYE">Employé</option>
+                <option value="GESTIONNAIRE">Gestionnaire</option>
+                <option value="ADMIN">Administrateur</option>
+              </select>
+            </div>
+
+            <div class="col-sm-6">
+              <label class="form-label" for="uStatus">Statut *</label>
+              <select class="form-select" id="uStatus" required>
+                <option value="true">Actif</option>
+                <option value="false">Désactivé</option>
+              </select>
+            </div>
+
+            <div class="col-12">
+              <label class="form-label" for="uPassword">
+                Mot de passe initial *
+              </label>
+              <input type="password" class="form-control" id="uPassword"
+                     autocomplete="new-password" required>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline-lag"
+                  data-bs-dismiss="modal">Annuler</button>
+
+          <button type="submit" class="btn btn-primary" id="createUserButton">
+            Créer l'utilisateur
+          </button>
+        </div>
+      </form>
+    </div>
   </div>
-</div>
 
-<script>
-(() => {
-  const form = document.getElementById("userForm");
-  const button = document.getElementById("createUserButton");
-  const message = document.getElementById("userError");
-
-  function afficherMessage(texte, succes = false) {
-    message.textContent = texte;
-    message.classList.remove("d-none", "alert-danger", "alert-success");
-    message.classList.add(succes ? "alert-success" : "alert-danger");
-  }
-
-  form.addEventListener("submit", async (event) => {
-    event.preventDefault();
-
-    if (button.disabled) return;
-
-    message.classList.add("d-none");
-    button.disabled = true;
-    button.textContent = "Enregistrement…";
-
-    try {
-      const donnees = {
-        nom: document.getElementById("uLast").value.trim(),
-        prenom: document.getElementById("uFirst").value.trim(),
-        courriel: document.getElementById("uEmail").value.trim(),
-        motDePasse: document.getElementById("uPassword").value,
-        codeRole: document.getElementById("uRole").value,
-        estActif: document.getElementById("uStatus").value === "true"
-      };
-
-      const csrfResponse = await fetch("/api/csrf", {
-        credentials: "same-origin",
-        cache: "no-store"
-      });
-
-      if (!csrfResponse.ok || csrfResponse.redirected) {
-        throw new Error(
-          "Impossible de préparer l'enregistrement. Reconnectez-vous."
-        );
-      }
-
-      const csrf = await csrfResponse.json();
-
-      if (!csrf.token || !csrf.headerName) {
-        throw new Error(
-          "Jeton de sécurité indisponible. Rechargez la page."
-        );
-      }
-
-      const response = await fetch("/api/utilisateurs", {
-        method: "POST",
-        credentials: "same-origin",
-        headers: {
-          "Content-Type": "application/json",
-          "Accept": "application/json",
-          [csrf.headerName]: csrf.token
-        },
-        body: JSON.stringify(donnees)
-      });
-
-      if (response.redirected || response.status === 401) {
-        throw new Error(
-          "Votre session a expiré. Reconnectez-vous comme administrateur."
-        );
-      }
-
-      if (response.status === 403) {
-        throw new Error(
-          "Création refusée. Reconnectez-vous comme administrateur."
-        );
-      }
-
-      const resultat = await response.json().catch(() => null);
-
-      if (!response.ok) {
-        throw new Error(
-          resultat?.message ||
-          "Impossible de créer l'utilisateur. Vérifiez les informations."
-        );
-      }
-
-      form.reset();
-
-      afficherMessage(
-        "Utilisateur créé avec succès : " + donnees.courriel +
-        ". Si son compte est actif, il peut se connecter avec le mot de passe initial.",
-        true
-      );
-
-    } catch (erreur) {
-      afficherMessage(
-        erreur instanceof TypeError
-          ? "Impossible de joindre le serveur. Vérifiez qu'il fonctionne."
-          : erreur.message
-      );
-    } finally {
-      button.disabled = false;
-      button.textContent = "Créer l'utilisateur";
-    }
-  });
-})();
-</script>
-
-  <!-- Message de confirmation (toast) -->
   <div class="toast-container position-fixed bottom-0 start-50 translate-middle-x p-3">
-    <div id="appToast" class="toast align-items-center text-bg-dark border-0" role="status">
+    <div id="appToast" class="toast text-bg-dark border-0" role="status">
       <div class="d-flex">
-        <div class="toast-body">Action effectuée.</div>
-        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Fermer"></button>
+        <div class="toast-body"></div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto"
+                data-bs-dismiss="toast" aria-label="Fermer"></button>
       </div>
     </div>
   </div>
 
-  <button class="help-btn" aria-label="Aide">?</button>
-
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="../js/main.js"></script>
   <script src="../js/profil.js"></script>
+  <script src="../js/admin-vues.js"></script>
 </body>
 </html>
