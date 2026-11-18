@@ -185,48 +185,76 @@
   </div>
 
   <!-- Fenêtre : nouvel utilisateur -->
-  <div class="modal fade" id="userModal" tabindex="-1" aria-labelledby="userModalTitle" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-      <form class="modal-content">
-        <div class="modal-header">
-          <h2 class="modal-title" id="userModalTitle">Nouvel utilisateur</h2>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
-        </div>
-        <div class="modal-body">
-          <div class="row g-3">
-            <div class="col-6">
-              <label class="form-label" for="uFirst">Prénom *</label>
-              <input class="form-control" id="uFirst" required>
-            </div>
-            <div class="col-6">
-              <label class="form-label" for="uLast">Nom *</label>
-              <input class="form-control" id="uLast" required>
-            </div>
-            <div class="col-12">
-              <label class="form-label" for="uEmail">Adresse courriel *</label>
-              <input type="email" class="form-control" id="uEmail" placeholder="prenom.nom@lag.ca" required>
-            </div>
-            <div class="col-6">
-              <label class="form-label" for="uRole">Rôle *</label>
-              <select class="form-select" id="uRole"><option>Employé</option><option>Gestionnaire</option><option>Administrateur</option></select>
-            </div>
-            <div class="col-6">
-              <label class="form-label" for="uStatus">Statut</label>
-              <select class="form-select" id="uStatus"><option>Actif</option><option>Désactivé</option></select>
-            </div>
+<div class="modal fade" id="userModal" tabindex="-1"
+     aria-labelledby="userModalTitle" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <form class="modal-content" id="userForm">
+      <div class="modal-header">
+        <h2 class="modal-title" id="userModalTitle">Nouvel utilisateur</h2>
+        <button type="button" class="btn-close"
+                data-bs-dismiss="modal" aria-label="Fermer"></button>
+      </div>
+
+      <div class="modal-body">
+        <div id="userError" class="alert alert-danger d-none"
+             role="alert"></div>
+
+        <div class="row g-3">
+          <div class="col-6">
+            <label class="form-label" for="uFirst">Prénom *</label>
+            <input class="form-control" id="uFirst"
+                   maxlength="50" required>
           </div>
-          <div class="form-check mt-3">
-            <input class="form-check-input" type="checkbox" id="uInvite" checked>
-            <label class="form-check-label small" for="uInvite">Envoyer une invitation par courriel</label>
+
+          <div class="col-6">
+            <label class="form-label" for="uLast">Nom *</label>
+            <input class="form-control" id="uLast"
+                   maxlength="50" required>
+          </div>
+
+          <div class="col-12">
+            <label class="form-label" for="uEmail">Adresse courriel *</label>
+            <input type="email" class="form-control" id="uEmail"
+                   maxlength="100" placeholder="prenom.nom@lag.ca" required>
+          </div>
+
+          <div class="col-6">
+            <label class="form-label" for="uRole">Rôle *</label>
+            <select class="form-select" id="uRole" required>
+              <option value="EMPLOYE">Employé</option>
+              <option value="GESTIONNAIRE">Gestionnaire</option>
+              <option value="ADMIN">Administrateur</option>
+            </select>
+          </div>
+
+          <div class="col-6">
+            <label class="form-label" for="uStatus">Statut</label>
+            <select class="form-select" id="uStatus">
+              <option value="true">Actif</option>
+              <option value="false">Désactivé</option>
+            </select>
+          </div>
+
+          <div class="col-12">
+            <label class="form-label" for="uPassword">
+              Mot de passe initial *
+            </label>
+            <input type="password" class="form-control" id="uPassword"
+                   autocomplete="new-password" required>
           </div>
         </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-outline-lag" data-bs-dismiss="modal">Annuler</button>
-          <button type="button" class="btn btn-primary" data-bs-dismiss="modal" data-toast="Utilisateur créé.">Créer l'utilisateur</button>
-        </div>
-      </form>
-    </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-lag"
+                data-bs-dismiss="modal">Annuler</button>
+        <button type="submit" class="btn btn-primary" id="createUserButton">
+          Créer l'utilisateur
+        </button>
+      </div>
+    </form>
   </div>
+</div>
 
   <!-- Fenêtre : confirmation de suppression -->
   <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteTitle" aria-hidden="true">
@@ -259,5 +287,71 @@
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="../js/main.js"></script>
+  <script>
+  const userForm = document.getElementById("userForm");
+  const createButton = document.getElementById("createUserButton");
+  const userError = document.getElementById("userError");
+
+  userForm.addEventListener("submit", async function (event) {
+    event.preventDefault();
+
+    if (createButton.disabled) return;
+
+    userError.classList.add("d-none");
+    createButton.disabled = true;
+    createButton.textContent = "Enregistrement...";
+
+    const donnees = {
+      nom: document.getElementById("uLast").value.trim(),
+      prenom: document.getElementById("uFirst").value.trim(),
+      courriel: document.getElementById("uEmail").value.trim(),
+      motDePasse: document.getElementById("uPassword").value,
+      codeRole: document.getElementById("uRole").value,
+      estActif: document.getElementById("uStatus").value === "true"
+    };
+
+    try {
+      const reponse = await fetch("/api/utilisateurs", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(donnees)
+      });
+
+      const resultat = await reponse.json().catch(() => ({}));
+
+      if (!reponse.ok) {
+        throw new Error(
+          resultat.message ||
+          "Création refusée. Vérifie les champs du formulaire."
+        );
+      }
+
+      userForm.reset();
+
+      bootstrap.Modal.getOrCreateInstance(
+        document.getElementById("userModal")
+      ).hide();
+
+      const toastElement = document.getElementById("appToast");
+      toastElement.querySelector(".toast-body").textContent =
+        "Compte créé pour " + resultat.prenom + " " + resultat.nom + ".";
+
+      bootstrap.Toast.getOrCreateInstance(toastElement).show();
+
+    } catch (erreur) {
+      userError.textContent = erreur instanceof TypeError
+        ? "Impossible de joindre le serveur. Vérifie que Spring Boot fonctionne."
+        : erreur.message;
+
+      userError.classList.remove("d-none");
+
+    } finally {
+      createButton.disabled = false;
+      createButton.textContent = "Créer l'utilisateur";
+    }
+  });
+</script>
 </body>
 </html>

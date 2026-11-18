@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connexion employé — LAG Projets</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="../css/style.css" rel="stylesheet">
+</head>
+
+<body class="bg-white">
+  <div class="container-fluid">
+    <div class="row min-vh-100">
+
+      <div class="col-lg-6 login-hero d-none d-lg-flex flex-column">
+        <div class="d-flex align-items-center gap-2">
+          <span class="logo-mark">L</span>
+          <span><strong>LAG</strong> Projets</span>
+        </div>
+
+        <div class="my-auto">
+          <div class="hero-icon mb-3">
+            <i class="bi bi-shield-check"></i>
+          </div>
+
+          <p class="eyebrow mb-2">Gestion de projets et du temps</p>
+
+          <h2 class="hero-title mb-3">
+            Gardez le contrôle.<br><span>Simplement.</span>
+          </h2>
+
+          <p class="hero-text mb-4">
+            Planifiez les projets, coordonnez les équipes et suivez le temps
+            dans un espace centralisé.
+          </p>
+
+          <ul class="list-unstyled hero-list">
+            <li><i class="bi bi-check2"></i>Suivi clair des projets</li>
+            <li><i class="bi bi-check2"></i>Collaboration des équipes</li>
+            <li><i class="bi bi-check2"></i>Espaces adaptés à chaque rôle</li>
+          </ul>
+        </div>
+
+        <p class="hero-footer mb-0">
+          © 2026 LAG Inc. Tous droits réservés.
+        </p>
+      </div>
+
+      <div class="col-lg-6 d-flex align-items-center justify-content-center p-4">
+        <div class="login-form-wrapper">
+
+          <div class="d-flex d-lg-none align-items-center gap-2 mb-4">
+            <span class="logo-mark">L</span>
+            <span><strong>LAG</strong> Projets</span>
+          </div>
+
+          <a href="../index.html" class="back-link">
+            <i class="bi bi-arrow-left me-1"></i>Changer d'espace
+          </a>
+
+          <p class="eyebrow mb-2">Espace employé</p>
+          <h1 class="mb-1">Bienvenue</h1>
+          <p class="text-muted mb-4">
+            Connectez-vous pour accéder à votre espace de travail.
+          </p>
+
+          <form id="loginForm" action="/connexion" method="post">
+            <div id="loginError"
+                 class="alert alert-danger d-none"
+                 role="alert"></div>
+
+            <input type="hidden" name="espace" value="employe">
+
+            <div class="mb-3">
+              <label for="email" class="form-label">Adresse courriel</label>
+
+              <input type="email" class="form-control"
+                     id="email" name="courriel"
+                     autocomplete="username" maxlength="100" required>
+            </div>
+
+            <div class="mb-3">
+              <label for="password" class="form-label">Mot de passe</label>
+
+              <div class="password-field">
+                <input type="password" class="form-control"
+                       id="password" name="motDePasse"
+                       autocomplete="current-password" required>
+
+                <button type="button" class="password-toggle"
+                        id="togglePassword"
+                        aria-label="Afficher le mot de passe"
+                        aria-pressed="false">
+                  <i class="bi bi-eye"></i>
+                </button>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100 py-2">
+              Se connecter <i class="bi bi-chevron-right ms-1"></i>
+            </button>
+          </form>
+
+          <p class="secure-note text-center mt-3 mb-0">
+            <i class="bi bi-lock me-1"></i>
+            Accès réservé aux utilisateurs autorisés
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="../js/connexion.js"></script>
+</body>
+</html>

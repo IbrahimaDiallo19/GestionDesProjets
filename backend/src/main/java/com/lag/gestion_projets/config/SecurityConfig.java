@@ -1,0 +1,204 @@
+package com.lag.gestion_projets.config;
+
+import com.lag.gestion_projets.service.ConnexionService;
+import jakarta.servlet.http.HttpServletRequest;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import org.springframework.security.authentication.ProviderManager;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.core.AuthenticationException;
+import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.WebAuthenticationDetails;
+
+@Configuration
+public class SecurityConfig {
+
+    private static final Logger log =
+            LoggerFactory.getLogger(SecurityConfig.class);
+
+    @Bean
+    public SecurityFilterChain securityFilterChain(
+            HttpSecurity http,
+            ConnexionService connexionService,
+            PasswordEncoder passwordEncoder) throws Exception {
+
+        DaoAuthenticationProvider provider =
+                new DaoAuthenticationProvider(connexionService) {
+
+            @Override
+            protected void additionalAuthenticationChecks(
+                    UserDetails utilisateur,
+                    UsernamePasswordAuthenticationToken authentication)
+                    throws AuthenticationException {
+
+                // Vérification habituelle du mot de passe.
+                super.additionalAuthenticationChecks(
+                        utilisateur, authentication);
+
+                if (!(authentication.getDetails()
+                        instanceof DetailsConnexion details)) {
+                    throw new BadCredentialsException(
+                            "Espace de connexion manquant.");
+                }
+
+                String roleAttendu = switch (details.espace) {
+                    case "admin" -> "ROLE_ADMIN";
+                    case "gestionnaire" -> "ROLE_GESTIONNAIRE";
+                    case "employe" -> "ROLE_EMPLOYE";
+                    default -> "";
+                };
+
+                boolean roleAutorise =
+                        !roleAttendu.isEmpty()
+                        && utilisateur.getAuthorities().stream()
+                            .anyMatch(autorite ->
+                                roleAttendu.equals(
+                                    autorite.getAuthority()));
+
+                if (!roleAutorise) {
+                    throw new BadCredentialsException(
+                            "Ce compte ne correspond pas à cet espace.");
+                }
+            }
+        };
+
+        provider.setPasswordEncoder(passwordEncoder);
+
+        
+            http
+              .authenticationManager(new ProviderManager(provider))
+
+            .authorizeHttpRequests(acces -> acces
+                .requestMatchers(
+                    "/",
+                    "/index.html",
+                    "/css/**",
+                    "/js/**",
+                    "/images/**",
+                    "/favicon.ico",
+                    "/error",
+                    "/api/csrf",
+                    "/employe/connexion.html",
+                    "/gestionnaire/connexion.html",
+                    "/admin/connexion.html"
+                ).permitAll()
+
+                .requestMatchers("/admin/**")
+                    .hasRole("ADMIN")
+
+                .requestMatchers("/gestionnaire/**")
+                    .hasRole("GESTIONNAIRE")
+
+                .requestMatchers("/employe/**")
+                    .hasRole("EMPLOYE")
+
+                .requestMatchers(
+                    "/api/utilisateurs",
+                    "/api/utilisateurs/**"
+                ).hasRole("ADMIN")
+
+                .anyRequest().authenticated()
+            )
+
+            .formLogin(connexion -> connexion
+                .loginPage("/index.html")
+                .loginProcessingUrl("/connexion")
+                .usernameParameter("courriel")
+                .passwordParameter("motDePasse")
+
+                .authenticationDetailsSource(
+                    DetailsConnexion::new
+                )
+
+                .failureHandler((request, response, exception) -> {
+                    String espace = request.getParameter("espace");
+
+                    String page = switch (
+                            espace == null ? "" : espace) {
+                        case "admin" ->
+                            "/admin/connexion.html";
+                        case "gestionnaire" ->
+                            "/gestionnaire/connexion.html";
+                        default ->
+                            "/employe/connexion.html";
+                    };
+
+                    log.warn(
+                        "Connexion refusée : espace={}, cause={}",
+                        espace,
+                        exception.getClass().getSimpleName()
+                    );
+
+                    response.sendRedirect(page + "?error");
+                })
+
+                .successHandler((request, response, authentication) -> {
+                    boolean administrateur =
+                        authentication.getAuthorities().stream()
+                            .anyMatch(autorite ->
+                                "ROLE_ADMIN".equals(
+                                    autorite.getAuthority()));
+
+                    boolean gestionnaire =
+                        authentication.getAuthorities().stream()
+                            .anyMatch(autorite ->
+                                "ROLE_GESTIONNAIRE".equals(
+                                    autorite.getAuthority()));
+
+                    String destination;
+
+                    if (administrateur) {
+                        destination =
+                            "/admin/tableau-de-bord.html";
+                    } else if (gestionnaire) {
+                        destination =
+                            "/gestionnaire/tableau-de-bord.html";
+                    } else {
+                        destination =
+                            "/employe/mes-taches.html";
+                    }
+
+                    log.info(
+                        "Connexion réussie : compte={}, destination={}",
+                        authentication.getName(),
+                        destination
+                    );
+
+                    response.sendRedirect(destination);
+                })
+
+                .permitAll()
+            )
+
+            .logout(deconnexion -> deconnexion
+                .logoutSuccessUrl("/index.html")
+                .permitAll()
+            );
+
+        return http.build();
+    }
+
+    private static class DetailsConnexion
+            extends WebAuthenticationDetails {
+
+        private static final long serialVersionUID = 1L;
+
+        private final String espace;
+
+        DetailsConnexion(HttpServletRequest request) {
+            super(request);
+
+            String valeur = request.getParameter("espace");
+            this.espace = valeur == null ? "" : valeur;
+        }
+    }
+}
