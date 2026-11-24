@@ -11,10 +11,8 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link href="../css/style.css" rel="stylesheet">
 </head>
-
 <body>
 
-  <!-- Menu latéral -->
   <aside class="sidebar offcanvas-lg offcanvas-start d-flex flex-column px-3"
          tabindex="-1" id="sidebar">
 
@@ -31,24 +29,20 @@
 
     <nav class="nav flex-column">
       <a class="nav-link active" href="mes-taches.html">
-        <i class="bi bi-card-checklist"></i>
-        Mes tâches
-        <span class="nav-count">0</span>
+        <i class="bi bi-card-checklist"></i>Mes tâches
+        <span class="nav-count" id="myTasksNavCount">—</span>
       </a>
 
       <a class="nav-link" href="saisie-temps.html">
-        <i class="bi bi-clock"></i>
-        Saisie du temps
+        <i class="bi bi-clock"></i>Saisie du temps
       </a>
 
       <a class="nav-link" href="feuilles-temps.html">
-        <i class="bi bi-file-earmark-text"></i>
-        Mes feuilles de temps
+        <i class="bi bi-file-earmark-text"></i>Mes feuilles de temps
       </a>
 
       <a class="nav-link" href="historique.html">
-        <i class="bi bi-clock-history"></i>
-        Historique des feuilles
+        <i class="bi bi-clock-history"></i>Historique des feuilles
       </a>
     </nav>
 
@@ -67,9 +61,7 @@
 
   <div class="workspace">
 
-    <!-- En-tête et profil connecté -->
     <header class="topbar d-flex align-items-center justify-content-between gap-3 px-3 px-md-4">
-
       <div class="d-flex align-items-center gap-2">
         <button class="btn btn-light d-lg-none"
                 type="button"
@@ -92,7 +84,6 @@
           <strong class="d-block small" id="profilNom">
             Chargement…
           </strong>
-
           <span class="badge badge-employe" id="profilRole">
             Employé
           </span>
@@ -105,28 +96,30 @@
           <span class="d-none d-md-inline">Déconnexion</span>
         </button>
       </div>
-
     </header>
 
-    <!-- Contenu -->
     <main class="page-content mx-auto">
 
       <div class="page-title d-flex flex-wrap align-items-end justify-content-between gap-3 mb-4">
         <div>
           <h1 class="mb-1">Mes tâches</h1>
           <p class="text-muted mb-0">
-            Consultez et gérez les tâches qui vous sont affectées.
+            Consultez les tâches qui vous sont affectées.
           </p>
         </div>
 
-        <div class="d-flex flex-wrap gap-2">
-          <a href="saisie-temps.html" class="btn btn-primary">
-            <i class="bi bi-clock me-1"></i>Saisir du temps
-          </a>
-        </div>
+        <button type="button"
+                class="btn btn-outline-lag"
+                id="myTasksRefresh"
+                disabled>
+          <i class="bi bi-arrow-clockwise me-1"></i>Actualiser
+        </button>
       </div>
 
-      <!-- Compteurs initiaux -->
+      <div class="alert alert-danger d-none"
+           id="myTasksError"
+           role="alert"></div>
+
       <div class="row row-cols-1 row-cols-md-3 g-3 mb-3">
 
         <div class="col">
@@ -137,8 +130,10 @@
 
             <div>
               <div class="stat-label">Tâches actives</div>
-              <div class="stat-value">0</div>
-              <div class="stat-hint">Aucune tâche affectée</div>
+              <div class="stat-value" id="myActiveTasks">—</div>
+              <div class="stat-hint" id="myActiveHint">
+                Chargement…
+              </div>
             </div>
           </div>
         </div>
@@ -151,8 +146,10 @@
 
             <div>
               <div class="stat-label">Tâches en retard</div>
-              <div class="stat-value">0</div>
-              <div class="stat-hint">Aucune tâche en retard</div>
+              <div class="stat-value" id="myLateTasks">—</div>
+              <div class="stat-hint" id="myLateHint">
+                Chargement…
+              </div>
             </div>
           </div>
         </div>
@@ -165,25 +162,25 @@
 
             <div>
               <div class="stat-label">Heures cette semaine</div>
-              <div class="stat-value">0 h</div>
-              <div class="stat-hint">Aucune heure saisie</div>
+              <div class="stat-value">—</div>
+              <div class="stat-hint">Données indisponibles</div>
             </div>
           </div>
         </div>
 
       </div>
 
-      <!-- Liste des tâches -->
       <div class="card">
-
         <div class="filter-bar">
           <div class="row g-2 align-items-center">
 
             <div class="col-md-4">
               <div class="search-field">
                 <i class="bi bi-search"></i>
+
                 <input type="search"
                        class="form-control"
+                       id="myTasksSearch"
                        placeholder="Rechercher une tâche…"
                        aria-label="Rechercher une tâche"
                        disabled>
@@ -192,30 +189,38 @@
 
             <div class="col-6 col-md-3">
               <select class="form-select"
+                      id="myTasksProject"
                       aria-label="Filtrer par projet"
                       disabled>
-                <option>Aucun projet affecté</option>
+                <option value="">Tous les projets</option>
               </select>
             </div>
 
             <div class="col-6 col-md-2">
               <select class="form-select"
+                      id="myTasksStatus"
                       aria-label="Filtrer par statut"
                       disabled>
-                <option>Tous les statuts</option>
+                <option value="">Tous les statuts</option>
+                <option value="ACTIVE">Active</option>
+                <option value="EN_ATTENTE">En attente</option>
+                <option value="EN_REVISION">En révision</option>
+                <option value="TERMINEE">Terminée</option>
               </select>
             </div>
 
-            <div class="col-md-3 text-md-end result-count">
-              0 tâche
+            <div class="col-md-3 text-md-end result-count"
+                 id="myTasksCount"
+                 aria-live="polite">
+              Chargement…
             </div>
 
           </div>
         </div>
 
         <div class="table-responsive">
-          <table class="table table-lag table-hover" id="tasksTable">
-
+          <table class="table table-lag table-hover mb-0"
+                 id="tasksTable">
             <thead>
               <tr>
                 <th scope="col">Tâche</th>
@@ -230,46 +235,80 @@
               </tr>
             </thead>
 
-            <tbody>
+            <tbody id="myTasksBody">
               <tr>
-                <td colspan="7" class="text-center py-5">
-                  <div class="py-3">
-                    <i class="bi bi-clipboard-check display-5 text-muted"
-                       aria-hidden="true"></i>
-
-                    <h2 class="h5 mt-3 mb-2">
-                      Aucune tâche pour le moment
-                    </h2>
-
-                    <p class="text-muted mb-0">
-                      Les tâches apparaîtront ici lorsque votre
-                      gestionnaire vous les aura affectées.
-                    </p>
-                  </div>
+                <td colspan="7"
+                    class="text-center text-muted py-5">
+                  Chargement des tâches…
                 </td>
               </tr>
             </tbody>
-
           </table>
         </div>
 
-        <div class="card-footer-note">
-          Aucune tâche à afficher.
+        <div class="card-footer-note"
+             id="myTasksFooter"
+             aria-live="polite">
+          Chargement…
         </div>
-
       </div>
 
     </main>
   </div>
 
-  <!-- Message de confirmation -->
+  <!-- Consultation d'une tâche affectée -->
+  <div class="modal fade"
+       id="myTaskModal"
+       tabindex="-1"
+       aria-labelledby="myTaskTitle"
+       aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+      <div class="modal-content">
+
+        <div class="modal-header">
+          <h2 class="modal-title" id="myTaskTitle">
+            Détail de la tâche
+          </h2>
+
+          <button type="button"
+                  class="btn-close"
+                  data-bs-dismiss="modal"
+                  aria-label="Fermer"></button>
+        </div>
+
+        <div class="modal-body">
+          <div class="alert alert-danger d-none"
+               id="myTaskError"
+               role="alert"></div>
+
+          <p class="text-muted"
+             id="myTaskLoading"
+             role="status">
+            Chargement…
+          </p>
+
+          <div id="myTaskDetails"></div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button"
+                  class="btn btn-outline-lag"
+                  data-bs-dismiss="modal">
+            Fermer
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
   <div class="toast-container position-fixed bottom-0 start-50 translate-middle-x p-3">
     <div id="appToast"
          class="toast align-items-center text-bg-dark border-0"
          role="status">
       <div class="d-flex">
         <div class="toast-body">Action effectuée.</div>
-
         <button type="button"
                 class="btn-close btn-close-white me-2 m-auto"
                 data-bs-dismiss="toast"
@@ -283,6 +322,7 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="../js/main.js"></script>
   <script src="../js/profil.js"></script>
+  <script src="../js/mes-taches.js?v=1"></script>
 
 </body>
 </html>
