@@ -116,6 +116,12 @@ public class SecurityConfig {
                     "/api/mes-taches/**"
                 ).hasRole("EMPLOYE")
 
+                // Saisie des heures : réservée à l'employé (L1.2).
+                .requestMatchers(
+                    "/api/saisies",
+                    "/api/saisies/**"
+                ).hasRole("EMPLOYE")
+
                 .anyRequest().authenticated()
             )
 

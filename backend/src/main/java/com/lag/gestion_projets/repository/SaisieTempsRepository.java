@@ -44,6 +44,26 @@ public interface SaisieTempsRepository
     /** Empêche de supprimer une tâche ou un projet qui porte déjà des heures. */
     boolean existsByTache_IdTache(Integer idTache);
 
+    /** Nombre de lignes d'une feuille (une feuille brouillon vide est retirée). */
+    long countByFeuille_IdFeuille(Integer idFeuille);
+
+    /**
+     * Total déjà saisi par un employé pour une journée, tous projets,
+     * sans compter la saisie en cours de modification.
+     */
+    @Query("""
+        select coalesce(sum(s.heures), cast(0 as BigDecimal))
+        from SaisieTemps s
+        where s.feuille.employe.idUtilisateur = :idEmploye
+          and s.dateTravail = :dateTravail
+          and (:idExclu is null or s.idSaisie <> :idExclu)
+        """)
+    BigDecimal totaliserJournee(
+        @Param("idEmploye") Integer idEmploye,
+        @Param("dateTravail") LocalDate dateTravail,
+        @Param("idExclu") Integer idExclu
+    );
+
     /**
      * Heures réelles par tâche finale (L1.5) : toutes les saisies, approuvées
      * ou non, chacune comptée une seule fois ; les heures approuvées à part.
