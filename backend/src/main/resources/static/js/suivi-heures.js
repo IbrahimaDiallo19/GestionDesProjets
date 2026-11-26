@@ -153,8 +153,10 @@ window.LagSuivi = (() => {
 (() => {
   "use strict";
 
-  const lien = document.querySelector('.sidebar a[href="approbation.html"]');
-  const compteur = lien?.querySelector(".nav-count");
+  // Le lien du menu, pas le logo (qui peut pointer vers la même page).
+  const compteur = document.querySelector(
+    '.sidebar a.nav-link[href="approbation.html"] .nav-count'
+  );
 
   if (!compteur) return;
 
@@ -172,4 +174,36 @@ window.LagSuivi = (() => {
       }
     })
     .catch(() => {});
+})();
+
+// Compteur « Mes tâches » du menu employé, sur toutes les pages (L1.6).
+// La page Mes tâches met déjà à jour son propre compteur.
+(() => {
+  "use strict";
+
+  if (document.getElementById("myTasksNavCount")) return;
+
+  // Le lien du menu, pas le logo « LAG Projets » qui pointe aussi vers mes-taches.html.
+  const compteur = document.querySelector(
+    '.sidebar a.nav-link[href="mes-taches.html"] .nav-count'
+  );
+
+  if (!compteur) return;
+
+  compteur.textContent = "—";
+
+  fetch("/api/mes-taches", {
+    credentials: "same-origin",
+    cache: "no-store",
+    headers: { Accept: "application/json" }
+  })
+    .then(reponse => reponse.ok ? reponse.json() : null)
+    .then(taches => {
+      compteur.textContent = Array.isArray(taches)
+        ? String(taches.length)
+        : "—";
+    })
+    .catch(() => {
+      compteur.textContent = "—";
+    });
 })();
