@@ -130,6 +130,12 @@ public class SecurityConfig {
                     "/api/approbations/**"
                 ).hasRole("GESTIONNAIRE")
 
+                // Suivi des heures réelles et des écarts (L1.5).
+                .requestMatchers(
+                    "/api/suivi",
+                    "/api/suivi/**"
+                ).hasAnyRole("ADMIN", "GESTIONNAIRE")
+
                 .anyRequest().authenticated()
             )
 
