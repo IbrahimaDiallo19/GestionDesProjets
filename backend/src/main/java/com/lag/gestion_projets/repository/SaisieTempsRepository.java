@@ -44,6 +44,23 @@ public interface SaisieTempsRepository
     /** Empêche de supprimer une tâche ou un projet qui porte déjà des heures. */
     boolean existsByTache_IdTache(Integer idTache);
 
+    /** Total d'heures de chaque feuille d'un employé (historique, L1.3). */
+    interface TotalParFeuille {
+        Integer getIdFeuille();
+        BigDecimal getTotal();
+    }
+
+    @Query("""
+        select s.feuille.idFeuille as idFeuille,
+               sum(s.heures) as total
+        from SaisieTemps s
+        where s.feuille.employe.idUtilisateur = :idEmploye
+        group by s.feuille.idFeuille
+        """)
+    List<TotalParFeuille> totaliserParFeuille(
+        @Param("idEmploye") Integer idEmploye
+    );
+
     /** Nombre de lignes d'une feuille (une feuille brouillon vide est retirée). */
     long countByFeuille_IdFeuille(Integer idFeuille);
 

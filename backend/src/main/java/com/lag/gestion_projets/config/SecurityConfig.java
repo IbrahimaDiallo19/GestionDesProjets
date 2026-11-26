@@ -116,10 +116,12 @@ public class SecurityConfig {
                     "/api/mes-taches/**"
                 ).hasRole("EMPLOYE")
 
-                // Saisie des heures : réservée à l'employé (L1.2).
+                // Saisie des heures et feuilles de temps : réservées à l'employé (L1.2, L1.3).
                 .requestMatchers(
                     "/api/saisies",
-                    "/api/saisies/**"
+                    "/api/saisies/**",
+                    "/api/feuilles",
+                    "/api/feuilles/**"
                 ).hasRole("EMPLOYE")
 
                 .anyRequest().authenticated()
