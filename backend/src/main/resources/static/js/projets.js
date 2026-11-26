@@ -286,7 +286,7 @@
 
       const budget = projet.heuresEstimeesTotales;
 
-      ajouterCellule(
+      const celluleBudget = ajouterCellule(
         ligne,
         budget == null
           ? "—"
@@ -295,6 +295,9 @@
             }) + " h",
         "text-nowrap"
       );
+
+      // Heures réelles et reste du budget (L1.6).
+      window.LagSuivi?.avecProjet(celluleBudget, projet.idProjet);
 
       const actions = document.createElement("td");
       actions.className = "text-end";
@@ -346,6 +349,7 @@
   }
 
   async function chargerProjets() {
+    window.LagSuivi?.oublier();
     const numero = ++numeroChargement;
 
     erreurListe.classList.add("d-none");

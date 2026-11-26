@@ -15,6 +15,18 @@
 
   let taches = [];
   let versionListe = 0;
+
+  // Heures saisies par l'employé, par tâche (L1.6).
+  let mesHeures = null;
+
+  function heuresEffectuees(idTache) {
+    const ligne = mesHeures?.get(idTache);
+    if (!mesHeures) return null;
+    return ligne
+      ? heures(ligne.reelles) +
+        (Number(ligne.approuvees) ? " (" + heures(ligne.approuvees) + " approuvées)" : "")
+      : "0 h";
+  }
   let versionDetail = 0;
   let charge = false;
 
@@ -320,12 +332,14 @@
 
       const effectuees = element(
         "td",
-        "text-muted",
-        "—"
+        heuresEffectuees(tache.idTache) ? "text-nowrap" : "text-muted",
+        heuresEffectuees(tache.idTache) ?? "—"
       );
 
-      effectuees.title =
-        "Heures effectuées indisponibles";
+      if (!heuresEffectuees(tache.idTache)) {
+        effectuees.title =
+          "Heures effectuées indisponibles";
+      }
 
       const actions = element(
         "td",
@@ -403,6 +417,18 @@
         throw new Error(
           "Liste des tâches invalide."
         );
+      }
+
+      try {
+        mesHeures = window.LagSuivi
+          ? await window.LagSuivi.mesHeures()
+          : null;
+      } catch {
+        mesHeures = null;
+      }
+
+      if (version !== versionListe) {
+        return;
       }
 
       const ids = new Set();
@@ -638,7 +664,7 @@
         ],
         [
           "Heures effectuées",
-          "Données indisponibles"
+          heuresEffectuees(tache.idTache) ?? "Données indisponibles"
         ],
         [
           "Description",

@@ -143,7 +143,7 @@
 
       const budget = projet.heuresEstimeesTotales;
 
-      ajouterCellule(
+      const celluleBudget = ajouterCellule(
         ligne,
         budget == null
           ? "—"
@@ -152,6 +152,9 @@
             }) + " h",
         "fw-bold text-nowrap"
       );
+
+      // Heures réelles et reste du budget (L1.6).
+      window.LagSuivi?.avecProjet(celluleBudget, projet.idProjet);
 
       fragment.appendChild(ligne);
     });
@@ -164,6 +167,7 @@
 
     chargementEnCours = true;
     actualiser.disabled = true;
+    window.LagSuivi?.oublier();
 
     erreur.classList.add("d-none");
     resume.textContent = "Chargement…";

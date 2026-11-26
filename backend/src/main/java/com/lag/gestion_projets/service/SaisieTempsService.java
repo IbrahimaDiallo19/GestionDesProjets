@@ -142,6 +142,67 @@ public class SaisieTempsService {
             .toList();
     }
 
+    /**
+     * Heures saisies par l'employé connecté sur chacune de ses tâches
+     * affectées. Pour une tâche parente, ses heures de toute la branche (L1.6).
+     */
+    public List<SaisieTempsDto.MesHeures> mesHeures(
+            Authentication authentication) {
+
+        Utilisateur employe = employeConnecte(authentication);
+
+        List<Tache> affectees =
+            mesTachesRepository.trouverTachesAffectees(
+                employe.getIdUtilisateur()
+            );
+
+        if (affectees.isEmpty()) {
+            return List.of();
+        }
+
+        Set<Integer> projets = affectees.stream()
+            .map(tache -> tache.getProjet().getIdProjet())
+            .collect(Collectors.toSet());
+
+        List<CalculHeures.Noeud> noeuds = mesTachesRepository
+            .chargerStructure(projets)
+            .stream()
+            .map(ligne -> new CalculHeures.Noeud(
+                ligne.getIdTache(),
+                ligne.getIdTacheParente(),
+                ligne.getHeuresEstimees()
+            ))
+            .toList();
+
+        java.util.Map<Integer, CalculHeures.Saisies> saisies = saisieRepository
+            .totaliserParTachePourEmploye(employe.getIdUtilisateur())
+            .stream()
+            .collect(Collectors.toMap(
+                SaisieTempsRepository.HeuresParTache::getIdTache,
+                ligne -> new CalculHeures.Saisies(
+                    ligne.getHeuresReelles(),
+                    ligne.getHeuresApprouvees()
+                )
+            ));
+
+        java.util.Map<Integer, CalculHeures.Valeurs> valeurs;
+
+        try {
+            valeurs = CalculHeures.calculer(noeuds, saisies);
+        } catch (IllegalStateException exception) {
+            throw refus(HttpStatus.CONFLICT, exception.getMessage());
+        }
+
+        return affectees.stream()
+            .filter(tache -> valeurs.containsKey(tache.getIdTache()))
+            .map(tache -> new SaisieTempsDto.MesHeures(
+                tache.getIdTache(),
+                valeurs.get(tache.getIdTache()).reelles(),
+                valeurs.get(tache.getIdTache()).approuvees()
+            ))
+            .toList();
+    }
+
     // ------------------------------------------------------------------
     // Écriture
     // ------------------------------------------------------------------

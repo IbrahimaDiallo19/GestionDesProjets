@@ -651,6 +651,9 @@
     texte("taskLeaves", finales.length);
     texte("taskHours", heures(total / 100));
 
+    // Heures réelles du projet sous l'estimation totale (L1.6).
+    window.LagSuivi?.totalProjet($("taskHours").parentElement, courant.idProjet);
+
     texte(
       "taskProgress",
       finales.length
@@ -750,6 +753,9 @@
         );
       }
 
+      // Heures réelles et écart de la tâche (L1.6).
+      window.LagSuivi?.avecTache(estimation, courant.idProjet, tache.idTache);
+
       const actions = element(
         "td",
         "text-end"
@@ -823,6 +829,7 @@
   }
 
   async function chargerTaches() {
+    window.LagSuivi?.oublier();
     const numero = ++version;
 
     courant = projets.find(

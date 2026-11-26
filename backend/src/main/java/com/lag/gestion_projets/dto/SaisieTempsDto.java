@@ -45,4 +45,12 @@ public final class SaisieTempsDto {
         boolean enRetard
     ) {
     }
+
+    /** Heures de l'employé connecté sur une tâche affectée (branche comprise). */
+    public record MesHeures(
+        Integer idTache,
+        BigDecimal reelles,
+        BigDecimal approuvees
+    ) {
+    }
 }

@@ -41,6 +41,15 @@ public class SaisieTempsController {
             .body(service.tachesSaisissables(authentication));
     }
 
+    @GetMapping("/par-tache")
+    public ResponseEntity<List<SaisieTempsDto.MesHeures>> parTache(
+            Authentication authentication) {
+
+        return ResponseEntity.ok()
+            .cacheControl(CacheControl.noStore())
+            .body(service.mesHeures(authentication));
+    }
+
     @GetMapping
     public ResponseEntity<List<SaisieTempsDto.Reponse>> lister(
             Authentication authentication) {

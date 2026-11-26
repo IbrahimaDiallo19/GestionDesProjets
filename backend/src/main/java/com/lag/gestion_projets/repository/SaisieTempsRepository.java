@@ -132,6 +132,21 @@ public interface SaisieTempsRepository
         @Param("idsProjets") Set<Integer> idsProjets
     );
 
+    /** Heures d'un seul employé par tâche (colonne « Heures effectuées », L1.6). */
+    @Query("""
+        select s.tache.idTache as idTache,
+               sum(s.heures) as heuresReelles,
+               sum(case when f.statutFeuille = 'APPROUVEE'
+                        then s.heures else cast(0 as BigDecimal) end) as heuresApprouvees
+        from SaisieTemps s
+        join s.feuille f
+        where f.employe.idUtilisateur = :idEmploye
+        group by s.tache.idTache
+        """)
+    List<HeuresParTache> totaliserParTachePourEmploye(
+        @Param("idEmploye") Integer idEmploye
+    );
+
     /** Un projet contient-il des heures approuvées ? (protection US-04, lot 2) */
     @Query("""
         select case when count(s) > 0 then true else false end
