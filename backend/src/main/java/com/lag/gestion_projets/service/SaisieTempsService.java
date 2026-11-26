@@ -357,7 +357,9 @@ public class SaisieTempsService {
             Integer idSaisie,
             Utilisateur employe) {
 
-        SaisieTemps saisie = saisieRepository.findById(idSaisie)
+        // La feuille est verrouillée : elle ne peut pas être soumise
+        // ou approuvée pendant la modification.
+        SaisieTemps saisie = saisieRepository.verrouillerAvecFeuille(idSaisie)
             .filter(trouvee -> trouvee.getFeuille().getEmploye()
                 .getIdUtilisateur()
                 .equals(employe.getIdUtilisateur()))

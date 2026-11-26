@@ -124,6 +124,12 @@ public class SecurityConfig {
                     "/api/feuilles/**"
                 ).hasRole("EMPLOYE")
 
+                // Approbation des feuilles : réservée au gestionnaire (L1.4).
+                .requestMatchers(
+                    "/api/approbations",
+                    "/api/approbations/**"
+                ).hasRole("GESTIONNAIRE")
+
                 .anyRequest().authenticated()
             )
 

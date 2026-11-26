@@ -6,10 +6,13 @@ import java.util.List;
 import java.util.Set;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 import com.lag.gestion_projets.entity.SaisieTemps;
+
+import jakarta.persistence.LockModeType;
 
 public interface SaisieTempsRepository
         extends JpaRepository<SaisieTemps, Integer> {
@@ -41,6 +44,17 @@ public interface SaisieTempsRepository
         @Param("fin") LocalDate fin
     );
 
+    /** Lit une saisie et verrouille sa feuille (modification ou suppression, US-14). */
+    @Lock(LockModeType.PESSIMISTIC_WRITE)
+    @Query("""
+        select s from SaisieTemps s
+        join fetch s.feuille f
+        where s.idSaisie = :idSaisie
+        """)
+    java.util.Optional<SaisieTemps> verrouillerAvecFeuille(
+        @Param("idSaisie") Integer idSaisie
+    );
+
     /** Empêche de supprimer une tâche ou un projet qui porte déjà des heures. */
     boolean existsByTache_IdTache(Integer idTache);
 
@@ -59,6 +73,18 @@ public interface SaisieTempsRepository
         """)
     List<TotalParFeuille> totaliserParFeuille(
         @Param("idEmploye") Integer idEmploye
+    );
+
+    /** Total d'heures de plusieurs feuilles (liste d'approbation, L1.4). */
+    @Query("""
+        select s.feuille.idFeuille as idFeuille,
+               sum(s.heures) as total
+        from SaisieTemps s
+        where s.feuille.idFeuille in :idsFeuilles
+        group by s.feuille.idFeuille
+        """)
+    List<TotalParFeuille> totaliserFeuilles(
+        @Param("idsFeuilles") Set<Integer> idsFeuilles
     );
 
     /** Nombre de lignes d'une feuille (une feuille brouillon vide est retirée). */

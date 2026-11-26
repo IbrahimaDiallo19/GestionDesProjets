@@ -152,7 +152,7 @@ public class FeuilleTempsService {
 
         Utilisateur employe = employeConnecte(authentication);
 
-        FeuilleTemps feuille = feuilleRepository.findById(idFeuille)
+        FeuilleTemps feuille = feuilleRepository.verrouiller(idFeuille)
             .filter(trouvee -> trouvee.getEmploye().getIdUtilisateur()
                 .equals(employe.getIdUtilisateur()))
             .orElseThrow(() -> refus(
@@ -196,7 +196,8 @@ public class FeuilleTempsService {
     // Construction de la grille
     // ------------------------------------------------------------------
 
-    private FeuilleTempsDto.Feuille feuille(
+    /** Grille d'une feuille : réutilisée par l'approbation du gestionnaire (L1.4). */
+    public FeuilleTempsDto.Feuille feuille(
             FeuilleTemps feuille,
             List<SaisieTemps> saisies) {
 
