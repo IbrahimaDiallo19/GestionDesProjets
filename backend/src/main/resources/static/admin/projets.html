@@ -5,16 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tous les projets — LAG Projets</title>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link href="../css/style.css" rel="stylesheet">
 </head>
-<body>
 
+<body>
   <aside class="sidebar offcanvas-lg offcanvas-start d-flex flex-column px-3"
          tabindex="-1" id="sidebar">
+
     <a href="tableau-de-bord.html"
        class="sidebar-brand d-flex align-items-center gap-2 px-2">
       <span class="logo-mark">L</span>
@@ -30,13 +30,15 @@
       <a class="nav-link" href="tableau-de-bord.html">
         <i class="bi bi-grid"></i>Tableau de bord
       </a>
+
       <a class="nav-link" href="utilisateurs.html">
         <i class="bi bi-person-plus"></i>Utilisateurs
-        <span class="nav-count" data-total-users>—</span>
       </a>
+
       <a class="nav-link" href="roles.html">
         <i class="bi bi-shield-check"></i>Rôles
       </a>
+
       <a class="nav-link active" href="projets.html">
         <i class="bi bi-briefcase"></i>Tous les projets
       </a>
@@ -58,8 +60,10 @@
   <div class="workspace">
     <header class="topbar d-flex align-items-center justify-content-between gap-3 px-3 px-md-4">
       <div class="d-flex align-items-center gap-2">
-        <button class="btn btn-light d-lg-none" type="button"
-                data-bs-toggle="offcanvas" data-bs-target="#sidebar"
+        <button class="btn btn-light d-lg-none"
+                type="button"
+                data-bs-toggle="offcanvas"
+                data-bs-target="#sidebar"
                 aria-label="Ouvrir le menu">
           <i class="bi bi-list"></i>
         </button>
@@ -74,7 +78,10 @@
         <span class="avatar avatar-0" id="profilInitiales">…</span>
 
         <div class="d-none d-sm-block">
-          <strong class="d-block small" id="profilNom">Chargement…</strong>
+          <strong class="d-block small" id="profilNom">
+            Chargement…
+          </strong>
+
           <span class="badge badge-administrateur" id="profilRole">
             Administrateur
           </span>
@@ -92,40 +99,61 @@
         <div>
           <h1 class="mb-1">Tous les projets</h1>
           <p class="text-muted mb-0">
-            Consultez les projets de l'organisation.
+            Consultez et modifiez les projets de l'organisation.
           </p>
         </div>
 
-        <button type="button" class="btn btn-primary" disabled>
-          <i class="bi bi-plus-lg me-1"></i>Nouveau projet
-        </button>
+        <div class="d-flex gap-2">
+          <button type="button"
+                  class="btn btn-outline-lag"
+                  id="refreshProjects">
+            Actualiser
+          </button>
+
+          <button type="button"
+                  class="btn btn-primary"
+                  id="newProject"
+                  disabled>
+            <i class="bi bi-plus-lg me-1"></i>Nouveau projet
+          </button>
+        </div>
       </div>
 
-      <div id="adminError" class="alert alert-danger d-none" role="alert"></div>
+      <div id="adminError"
+           class="alert alert-danger d-none"
+           role="alert"></div>
+
+      <div id="projectSuccess"
+           class="alert alert-success d-none"
+           role="status"></div>
 
       <div class="card">
         <div class="filter-bar">
-          <div class="row g-2 align-items-center">
+          <div class="row g-2">
             <div class="col-md-5">
-              <div class="search-field">
-                <i class="bi bi-search"></i>
-                <input type="search" class="form-control"
-                       placeholder="Rechercher un projet…"
-                       aria-label="Rechercher un projet" disabled>
-              </div>
+              <input type="search"
+                     class="form-control"
+                     id="projectSearch"
+                     placeholder="Rechercher un projet…"
+                     aria-label="Rechercher un projet">
             </div>
 
-            <div class="col-6 col-md-4">
+            <div class="col-md-4">
               <select class="form-select"
-                      aria-label="Filtrer par gestionnaire" disabled>
-                <option>Tous les gestionnaires</option>
+                      id="managerFilter"
+                      aria-label="Filtrer par gestionnaire">
+                <option value="">Tous les gestionnaires</option>
               </select>
             </div>
 
-            <div class="col-6 col-md-3">
+            <div class="col-md-3">
               <select class="form-select"
-                      aria-label="Filtrer par statut" disabled>
-                <option>Tous les statuts</option>
+                      id="statusFilter"
+                      aria-label="Filtrer par statut">
+                <option value="">Tous les statuts</option>
+                <option value="ACTIF">Actif</option>
+                <option value="EN_ATTENTE">En attente</option>
+                <option value="COMPLETE">Complété</option>
               </select>
             </div>
           </div>
@@ -146,26 +174,151 @@
               </tr>
             </thead>
 
-            <tbody>
+            <tbody id="projectsBody">
               <tr>
-                <td colspan="8" class="text-center py-5">
-                  <i class="bi bi-briefcase fs-1 text-muted d-block mb-3"></i>
-                  <strong class="d-block mb-1">Aucun projet chargé</strong>
-                  <span class="text-muted">
-                    Vos projets apparaîtront ici lorsque ce module sera disponible.
-                  </span>
+                <td colspan="8" class="text-center py-4">
+                  Chargement…
                 </td>
               </tr>
             </tbody>
           </table>
         </div>
+
+        <div class="card-footer-note"
+             id="projectsCount"
+             aria-live="polite">
+          Chargement…
+        </div>
       </div>
     </main>
+  </div>
+
+  <!-- Création et modification -->
+  <div class="modal fade"
+       id="projectModal"
+       tabindex="-1"
+       aria-labelledby="projectModalTitle"
+       aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+      <form class="modal-content" id="projectForm">
+        <div class="modal-header">
+          <h2 class="modal-title" id="projectModalTitle">
+            Nouveau projet
+          </h2>
+
+          <button type="button"
+                  class="btn-close"
+                  data-bs-dismiss="modal"
+                  aria-label="Fermer"></button>
+        </div>
+
+        <div class="modal-body">
+          <div id="projectFormError"
+               class="alert alert-danger d-none"
+               role="alert"></div>
+
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label" for="pCode">Code du projet</label>
+              <input class="form-control"
+                     id="pCode"
+                     placeholder="Généré à l'enregistrement"
+                     readonly>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label" for="pManager">
+                Gestionnaire responsable *
+              </label>
+
+              <select class="form-select" id="pManager" required></select>
+
+              <small class="text-muted">
+                Le responsable est conservé lors d'une modification.
+              </small>
+            </div>
+
+            <div class="col-12">
+              <label class="form-label" for="pTitle">Nom du projet *</label>
+              <input class="form-control"
+                     id="pTitle"
+                     maxlength="100"
+                     required>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label" for="pHours">Budget d'heures *</label>
+              <input type="number"
+                     class="form-control"
+                     id="pHours"
+                     min="0"
+                     max="999999.99"
+                     step="0.01"
+                     required>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label" for="pStatus">Statut *</label>
+              <select class="form-select" id="pStatus" required>
+                <option value="ACTIF">Actif</option>
+                <option value="EN_ATTENTE">En attente</option>
+                <option value="COMPLETE">Complété</option>
+              </select>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label" for="pStart">Date de début *</label>
+              <input type="date"
+                     class="form-control"
+                     id="pStart"
+                     max="9999-12-30"
+                     required>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label" for="pEnd">Date de fin *</label>
+              <input type="date"
+                     class="form-control"
+                     id="pEnd"
+                     max="9999-12-31"
+                     aria-describedby="projectDateHelp"
+                     required>
+
+              <small class="text-muted" id="projectDateHelp">
+                Après la date de début.
+              </small>
+            </div>
+
+            <div class="col-12">
+              <label class="form-label" for="pDescription">Description</label>
+              <textarea class="form-control"
+                        id="pDescription"
+                        rows="3"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button"
+                  class="btn btn-outline-lag"
+                  data-bs-dismiss="modal">
+            Fermer
+          </button>
+
+          <button type="submit"
+                  class="btn btn-primary"
+                  id="saveProject">
+            Créer le projet
+          </button>
+        </div>
+      </form>
+    </div>
   </div>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="../js/main.js"></script>
   <script src="../js/profil.js"></script>
-  <script src="../js/admin-vues.js"></script>
+  <script src="../js/admin-projets.js?v=1"></script>
 </body>
 </html>

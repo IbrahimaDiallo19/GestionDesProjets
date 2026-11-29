@@ -106,6 +106,16 @@ public class SecurityConfig {
                     "/api/utilisateurs/**"
                 ).hasRole("ADMIN")
 
+                .requestMatchers(
+                    "/api/projets",
+                    "/api/projets/**"
+                ).hasAnyRole("ADMIN", "GESTIONNAIRE")
+
+                .requestMatchers(
+                    "/api/mes-taches",
+                    "/api/mes-taches/**"
+                ).hasRole("EMPLOYE")
+
                 .anyRequest().authenticated()
             )
 
