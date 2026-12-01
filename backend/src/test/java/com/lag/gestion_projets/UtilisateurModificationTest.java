@@ -61,4 +61,11 @@ class UtilisateurModificationTest {
             assertTrue(validator.validate(new ModificationUtilisateurRequest("Diallo","Ibrahima","i@lag.ca","ADMIN")).isEmpty());
         }
     }
+    @Test void changementCourrielInvalideAccesProvisoireDejaEnvoye() {
+        Utilisateur u=preparer();u.setChangementMotDePasseRequis(true);u.setVersionAcces(1);
+        u.setAccesProvisoireExpireLe(java.time.LocalDateTime.now().plusDays(1));u.setStatutCourriel("ENVOYE");
+        service.modifierUtilisateur(3,"Nom","Prenom","nouveau@lag.ca","GESTIONNAIRE");
+        assertEquals(2,u.getVersionAcces());assertNull(u.getAccesProvisoireExpireLe());
+        assertTrue(u.isAccesProvisoireConsomme());assertEquals("A_RENOUVELER",u.getStatutCourriel());
+    }
 }

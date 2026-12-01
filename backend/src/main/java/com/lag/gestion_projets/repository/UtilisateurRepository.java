@@ -33,4 +33,14 @@ public interface UtilisateurRepository
     List<Utilisateur> findByRole_CodeRoleAndEstActifTrueOrderByPrenomAscNomAsc(
     String codeRole
     );
+
+    @org.springframework.data.jpa.repository.Lock(jakarta.persistence.LockModeType.PESSIMISTIC_WRITE)
+    @org.springframework.data.jpa.repository.Query("select u from Utilisateur u where u.courriel = :courriel")
+    Optional<Utilisateur> verrouillerParCourriel(@org.springframework.data.repository.query.Param("courriel") String courriel);
+
+    @org.springframework.data.jpa.repository.Modifying
+    @org.springframework.data.jpa.repository.Query("update Utilisateur u set u.statutCourriel = :statut where u.idUtilisateur = :id and u.versionAcces = :version")
+    int marquerCourriel(@org.springframework.data.repository.query.Param("id") Integer id,
+        @org.springframework.data.repository.query.Param("version") long version,
+        @org.springframework.data.repository.query.Param("statut") String statut);
 }

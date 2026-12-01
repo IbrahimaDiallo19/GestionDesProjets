@@ -23,7 +23,7 @@
   let idEdition = null;
   let statutEnCours = false;
   const modalElement = document.getElementById("userModal");
-  const champMotDePasse = document.getElementById("uPassword");
+  const noticeAcces = document.getElementById("noticeAcces");
   const champStatut = document.getElementById("uStatus");
 
   function preparerCreation() {
@@ -32,9 +32,7 @@
     erreurCreation.classList.add("d-none");
     document.getElementById("userModalTitle").textContent = "Nouvel utilisateur";
     bouton.textContent = "Créer l'utilisateur";
-    champMotDePasse.required = true;
-    champMotDePasse.disabled = false;
-    champMotDePasse.closest(".col-12").classList.remove("d-none");
+    noticeAcces.classList.remove("d-none");
     champStatut.disabled = false;
     champStatut.closest(".col-6").classList.remove("d-none");
   }
@@ -57,9 +55,7 @@
     document.getElementById("uLast").value = utilisateur.nom;
     document.getElementById("uEmail").value = utilisateur.courriel;
     document.getElementById("uRole").value = utilisateur.codeRole;
-    champMotDePasse.required = false;
-    champMotDePasse.disabled = true;
-    champMotDePasse.closest(".col-12").classList.add("d-none");
+    noticeAcces.classList.add("d-none");
     champStatut.disabled = true;
     champStatut.closest(".col-6").classList.add("d-none");
     bootstrap.Modal.getOrCreateInstance(modalElement).show();
@@ -235,10 +231,49 @@
       supprimer.disabled = statutEnCours;
       supprimer.setAttribute("aria-label", "Supprimer le compte de " + u.prenom + " " + u.nom);
       actions.append(modifier, statutButton, supprimer);
+      {
+        const acces = document.createElement("button");
+        acces.type = "button"; acces.className = "btn btn-sm btn-outline-lag ms-2";
+        acces.dataset.acces = String(u.idUtilisateur); acces.textContent = u.changementMotDePasseRequis ? "Renvoyer les accès" : "Réinitialiser les accès";
+        acces.disabled = statutEnCours || !u.estActif;
+        actions.appendChild(acces);
+        const etat = document.createElement("div");
+        etat.className = "small text-muted mt-1";
+        etat.textContent = ({ENVOYE:"Courriel envoyé · mot de passe à modifier", ECHEC:"Échec d'envoi · accès à renvoyer",
+          ENVOI_EN_COURS:"Envoi en cours", A_RENOUVELER:"Courriel modifié · accès à renouveler"})[u.statutCourriel] || "Mot de passe à modifier";
+        if (u.changementMotDePasseRequis) actions.appendChild(etat);
+      }
+
       ligne.appendChild(actions);
       corps.appendChild(ligne);
     });
   }
+
+  corps.addEventListener("click", async event => {
+    const action = event.target.closest("button[data-acces]");
+    if (!action || action.disabled || statutEnCours || bouton.disabled) return;
+    const u = utilisateurs.find(v => v.idUtilisateur === Number(action.dataset.acces));
+    if (!u) return;
+    const confirmationCourriel = window.prompt("Réinitialiser le mot de passe de " + u.prenom + " " + u.nom
+      + " ? Son mot de passe actuel et toutes ses sessions seront invalidés. Recopiez le courriel pour confirmer : " + u.courriel);
+    if (confirmationCourriel === null) return;
+    if (confirmationCourriel.trim().toLowerCase() !== u.courriel.toLowerCase()) {
+      window.alert("Le courriel ne correspond pas. Aucune modification effectuée."); return;
+    }
+    statutEnCours = true; afficher();
+    try {
+      const csrf = await lireJson("/api/csrf");
+      const resultat = await lireJson("/api/utilisateurs/" + u.idUtilisateur + "/acces-provisoires", {
+        method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json", [csrf.headerName]: csrf.token },
+        body: JSON.stringify({confirmationCourriel})
+      });
+      window.alert(resultat.message);
+      const moi = await fetch("/api/moi", {credentials: "same-origin", cache: "no-store"});
+      if (moi.redirected || moi.status === 401) { window.location.assign("/index.html"); return; }
+      await charger();
+    } catch (e) { erreurListe.textContent = e.message; erreurListe.classList.remove("d-none"); }
+    finally { statutEnCours = false; afficher(); }
+  });
 
   async function charger() {
     erreurListe.classList.add("d-none");
@@ -375,14 +410,12 @@
         prenom: document.getElementById("uFirst").value.trim(),
         nom: document.getElementById("uLast").value.trim(),
         courriel: document.getElementById("uEmail").value.trim(),
-        motDePasse: document.getElementById("uPassword").value,
         codeRole: document.getElementById("uRole").value,
         estActif:
           document.getElementById("uStatus").value === "true"
       };
 
       if (edition !== null) {
-        delete donnees.motDePasse;
         delete donnees.estActif;
       }
       champs.forEach(c => { c.disabled = true; });
@@ -394,7 +427,7 @@
         );
       }
 
-      await lireJson(edition === null ? "/api/utilisateurs" : "/api/utilisateurs/" + edition, {
+      const resultatCreation = await lireJson(edition === null ? "/api/utilisateurs" : "/api/utilisateurs/" + edition, {
         method: edition === null ? "POST" : "PUT",
         headers: {
           "Content-Type": "application/json",
@@ -435,6 +468,9 @@
       }
 
       await charger();
+      if (edition === null) {
+        window.alert(resultatCreation.message);
+      }
 
     } catch (erreur) {
       erreurCreation.textContent = erreur instanceof TypeError

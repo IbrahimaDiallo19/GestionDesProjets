@@ -101,6 +101,12 @@ public class UtilisateurService {
         verifierDernierAdministrateur(utilisateur, roleRecherche, Boolean.TRUE.equals(utilisateur.getEstActif()));
         utilisateur.setNom(nom);
         utilisateur.setPrenom(prenom);
+        if (utilisateur.isChangementMotDePasseRequis() && !utilisateur.getCourriel().equalsIgnoreCase(courriel)) {
+            utilisateur.setVersionAcces(utilisateur.getVersionAcces()+1);
+            utilisateur.setAccesProvisoireConsomme(true);
+            utilisateur.setAccesProvisoireExpireLe(null);
+            utilisateur.setStatutCourriel("A_RENOUVELER");
+        }
         utilisateur.setCourriel(courriel);
         utilisateur.setRole(role);
         // Le statut et le mot de passe sont volontairement conservés.

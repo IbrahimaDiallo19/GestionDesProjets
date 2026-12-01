@@ -25,34 +25,25 @@ public class UtilisateurController {
 
     private final UtilisateurService utilisateurService;
 
-    public UtilisateurController(UtilisateurService utilisateurService) {
+    private final com.lag.gestion_projets.service.AccesProvisoireService acces;
+
+    public UtilisateurController(UtilisateurService utilisateurService, com.lag.gestion_projets.service.AccesProvisoireService acces) {
+        this.acces = acces;
         this.utilisateurService = utilisateurService;
     }
 
     @PostMapping
-    public ResponseEntity<UtilisateurResponse> creerUtilisateur(
+    public ResponseEntity<com.lag.gestion_projets.service.AccesProvisoireService.Resultat> creerUtilisateur(
             @Valid @RequestBody CreationUtilisateurRequest demande) {
-
-        Utilisateur utilisateur = utilisateurService.creerUtilisateur(
-                demande.nom(),
-                demande.prenom(),
-                demande.courriel(),
-                demande.motDePasse(),
-                demande.codeRole(),
-                demande.estActif()
-        );
-
-        UtilisateurResponse reponse = new UtilisateurResponse(
-                utilisateur.getIdUtilisateur(),
-                utilisateur.getNom(),
-                utilisateur.getPrenom(),
-                utilisateur.getCourriel(),
-                utilisateur.getRole().getCodeRole(),
-                utilisateur.getEstActif()
-        );
-
-        return ResponseEntity.status(HttpStatus.CREATED).body(reponse);
+        return ResponseEntity.status(HttpStatus.CREATED).body(acces.creer(demande));
     }
+
+    @PostMapping("/{id}/acces-provisoires")
+    public com.lag.gestion_projets.service.AccesProvisoireService.Resultat renouveler(@PathVariable Integer id, @Valid @RequestBody ReinitialisationAcces demande) {
+        return acces.renouveler(id, demande.confirmationCourriel());
+    }
+
+    public record ReinitialisationAcces(@jakarta.validation.constraints.NotBlank @jakarta.validation.constraints.Email String confirmationCourriel) {}
 
     @PutMapping("/{id}")
     public ModificationResponse modifierUtilisateur(@PathVariable Integer id,

@@ -32,7 +32,8 @@ public class SecurityConfig {
             HttpSecurity http,
             ConnexionService connexionService,
             PasswordEncoder passwordEncoder,
-            UtilisateurRepository utilisateurRepository) throws Exception {
+            UtilisateurRepository utilisateurRepository,
+            com.lag.gestion_projets.service.MotDePasseService motsDePasse, java.time.Clock horloge) throws Exception {
 
         DaoAuthenticationProvider provider =
                 new DaoAuthenticationProvider(connexionService) {
@@ -71,6 +72,9 @@ public class SecurityConfig {
                     throw new BadCredentialsException(
                             "Ce compte ne correspond pas à cet espace.");
                 }
+                details.connexion = motsDePasse.verifierEtConsommer(utilisateur.getUsername(),
+                    authentication.getCredentials().toString(), roleAttendu);
+
             }
         };
 
@@ -79,7 +83,7 @@ public class SecurityConfig {
         
             http
               .authenticationManager(new ProviderManager(provider))
-              .addFilterBefore(new VerificationCompteFilter(utilisateurRepository), AuthorizationFilter.class)
+              .addFilterBefore(new VerificationCompteFilter(utilisateurRepository, horloge), AuthorizationFilter.class)
 
             .authorizeHttpRequests(acces -> acces
                 .requestMatchers(
@@ -176,6 +180,14 @@ public class SecurityConfig {
                 })
 
                 .successHandler((request, response, authentication) -> {
+                    DetailsConnexion details = (DetailsConnexion) authentication.getDetails();
+                    request.getSession().setAttribute("LAG_ID_UTILISATEUR", details.connexion.id());
+                    request.getSession().setAttribute("LAG_VERSION_ACCES", details.connexion.version());
+                    if (details.connexion.changementRequis()) {
+                        response.sendRedirect("/changer-mot-de-passe.html");
+                        return;
+                    }
+
                     boolean administrateur =
                         authentication.getAuthorities().stream()
                             .anyMatch(autorite ->
@@ -227,6 +239,7 @@ public class SecurityConfig {
         private static final long serialVersionUID = 1L;
 
         private final String espace;
+        private com.lag.gestion_projets.service.MotDePasseService.Connexion connexion;
 
         DetailsConnexion(HttpServletRequest request) {
             super(request);
