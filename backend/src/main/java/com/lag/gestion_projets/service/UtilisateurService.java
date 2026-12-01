@@ -78,6 +78,34 @@ public class UtilisateurService {
         return utilisateurRepository.save(utilisateur);
     }
 
+    @Transactional
+    public Utilisateur modifierUtilisateur(Integer id, String nom, String prenom,
+            String courriel, String codeRole) {
+        Utilisateur utilisateur = utilisateurRepository.findById(id)
+            .orElseThrow(() -> new org.springframework.web.server.ResponseStatusException(
+                org.springframework.http.HttpStatus.NOT_FOUND, "Compte introuvable."));
+        nom = verifierTexte(nom, "Le nom", 50);
+        prenom = verifierTexte(prenom, "Le prénom", 50);
+        courriel = verifierTexte(courriel, "Le courriel", 100).toLowerCase(Locale.ROOT);
+        String roleRecherche = verifierTexte(codeRole, "Le rôle", 20).toUpperCase(Locale.ROOT);
+        if (!java.util.Set.of("ADMIN", "GESTIONNAIRE", "EMPLOYE").contains(roleRecherche)) {
+            throw new IllegalArgumentException("Le rôle est invalide.");
+        }
+        if (utilisateurRepository.existsByCourrielAndIdUtilisateurNot(courriel, id)) {
+            throw new org.springframework.web.server.ResponseStatusException(
+                org.springframework.http.HttpStatus.CONFLICT, "Ce courriel est déjà utilisé.");
+        }
+        Role role = roleRepository.findByCodeRole(roleRecherche)
+            .orElseThrow(() -> new IllegalArgumentException("Le rôle est introuvable."));
+        utilisateur.setNom(nom);
+        utilisateur.setPrenom(prenom);
+        utilisateur.setCourriel(courriel);
+        utilisateur.setRole(role);
+        // Le statut et le mot de passe sont volontairement conservés.
+        // flush permet de traduire aussi un conflit d'unicité concurrent en HTTP 409.
+        return utilisateurRepository.saveAndFlush(utilisateur);
+    }
+
     private String verifierTexte(
             String valeur, String champ, int longueurMax) {
 

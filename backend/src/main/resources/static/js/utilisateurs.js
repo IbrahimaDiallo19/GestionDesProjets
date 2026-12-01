@@ -20,6 +20,49 @@
   };
 
   let utilisateurs = [];
+  let idEdition = null;
+  const modalElement = document.getElementById("userModal");
+  const champMotDePasse = document.getElementById("uPassword");
+  const champStatut = document.getElementById("uStatus");
+
+  function preparerCreation() {
+    idEdition = null;
+    formulaire.reset();
+    erreurCreation.classList.add("d-none");
+    document.getElementById("userModalTitle").textContent = "Nouvel utilisateur";
+    bouton.textContent = "Créer l'utilisateur";
+    champMotDePasse.required = true;
+    champMotDePasse.disabled = false;
+    champMotDePasse.closest(".col-12").classList.remove("d-none");
+    champStatut.disabled = false;
+    champStatut.closest(".col-6").classList.remove("d-none");
+  }
+
+  modalElement.addEventListener("show.bs.modal", event => {
+    if (event.relatedTarget && !bouton.disabled) preparerCreation();
+  });
+  modalElement.addEventListener("hidden.bs.modal", preparerCreation);
+
+  corps.addEventListener("click", event => {
+    const action = event.target.closest("button[data-modifier]");
+    if (!action || bouton.disabled) return;
+    const utilisateur = utilisateurs.find(u => u.idUtilisateur === Number(action.dataset.modifier));
+    if (!utilisateur) return;
+    preparerCreation();
+    idEdition = utilisateur.idUtilisateur;
+    document.getElementById("userModalTitle").textContent = "Modifier l'utilisateur";
+    bouton.textContent = "Enregistrer les modifications";
+    document.getElementById("uFirst").value = utilisateur.prenom;
+    document.getElementById("uLast").value = utilisateur.nom;
+    document.getElementById("uEmail").value = utilisateur.courriel;
+    document.getElementById("uRole").value = utilisateur.codeRole;
+    champMotDePasse.required = false;
+    champMotDePasse.disabled = true;
+    champMotDePasse.closest(".col-12").classList.add("d-none");
+    champStatut.disabled = true;
+    champStatut.closest(".col-6").classList.add("d-none");
+    bootstrap.Modal.getOrCreateInstance(modalElement).show();
+  });
 
   function normaliser(texte) {
     return String(texte ?? "")
@@ -39,7 +82,7 @@
   function ligneMessage(texte) {
     const ligne = document.createElement("tr");
     const td = cellule(ligne, texte);
-    td.colSpan = 4;
+    td.colSpan = 5;
     td.className = "text-center text-muted py-4";
     corps.replaceChildren(ligne);
   }
@@ -165,6 +208,16 @@
       statutCellule.appendChild(badgeStatut);
       ligne.appendChild(statutCellule);
 
+      const actions = document.createElement("td");
+      actions.className = "text-end";
+      const modifier = document.createElement("button");
+      modifier.type = "button";
+      modifier.className = "btn btn-sm btn-outline-lag";
+      modifier.dataset.modifier = String(u.idUtilisateur);
+      modifier.textContent = "Modifier";
+      modifier.setAttribute("aria-label", "Modifier le compte de " + u.prenom + " " + u.nom);
+      actions.appendChild(modifier);
+      ligne.appendChild(actions);
       corps.appendChild(ligne);
     });
   }
@@ -210,8 +263,10 @@
   formulaire.addEventListener("submit", async (event) => {
     event.preventDefault();
 
-    if (bouton.disabled) return;
-
+    if (bouton.disabled || !formulaire.reportValidity()) return;
+    const edition = idEdition;
+    const champs = [...formulaire.querySelectorAll("input,select")];
+    const etats = champs.map(c => c.disabled);
     bouton.disabled = true;
     bouton.textContent = "Enregistrement…";
     erreurCreation.classList.add("d-none");
@@ -227,6 +282,11 @@
           document.getElementById("uStatus").value === "true"
       };
 
+      if (edition !== null) {
+        delete donnees.motDePasse;
+        delete donnees.estActif;
+      }
+      champs.forEach(c => { c.disabled = true; });
       const csrf = await lireJson("/api/csrf");
 
       if (!csrf.headerName || !csrf.token) {
@@ -235,8 +295,8 @@
         );
       }
 
-      await lireJson("/api/utilisateurs", {
-        method: "POST",
+      await lireJson(edition === null ? "/api/utilisateurs" : "/api/utilisateurs/" + edition, {
+        method: edition === null ? "POST" : "PUT",
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",
@@ -245,6 +305,20 @@
         body: JSON.stringify(donnees)
       });
 
+      // Un changement du courriel ou du rôle invalide les anciennes sessions.
+      if (edition !== null) {
+        const profil = await fetch("/api/moi", { credentials: "same-origin", cache: "no-store" });
+        if (profil.redirected || profil.status === 401 || profil.status === 403) {
+          window.alert("Compte modifié. Reconnectez-vous avec vos nouveaux identifiants et dans le bon espace.");
+          window.location.assign("/index.html");
+          return;
+        }
+        if (profil.ok) {
+          const moi = await profil.json();
+          if (document.getElementById("profilNom")) document.getElementById("profilNom").textContent = moi.prenom + " " + moi.nom;
+          if (document.getElementById("profilInitiales")) document.getElementById("profilInitiales").textContent = (moi.prenom.charAt(0) + moi.nom.charAt(0)).toUpperCase();
+        }
+      }
       formulaire.reset();
 
       if (window.bootstrap) {
@@ -255,7 +329,7 @@
         const toast = document.getElementById("appToast");
 
         toast.querySelector(".toast-body").textContent =
-          "Compte créé pour " +
+          (edition === null ? "Compte créé pour " : "Compte modifié pour ") +
           donnees.prenom + " " + donnees.nom + ".";
 
         bootstrap.Toast.getOrCreateInstance(toast).show();
@@ -271,8 +345,9 @@
       erreurCreation.classList.remove("d-none");
 
     } finally {
+      champs.forEach((c, i) => { c.disabled = etats[i]; });
       bouton.disabled = false;
-      bouton.textContent = "Créer l'utilisateur";
+      bouton.textContent = idEdition === null ? "Créer l'utilisateur" : "Enregistrer les modifications";
     }
   });
 

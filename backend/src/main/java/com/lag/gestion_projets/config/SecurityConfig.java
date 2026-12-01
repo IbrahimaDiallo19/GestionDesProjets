@@ -1,6 +1,8 @@
 package com.lag.gestion_projets.config;
 
 import com.lag.gestion_projets.service.ConnexionService;
+import com.lag.gestion_projets.repository.UtilisateurRepository;
+import org.springframework.security.web.access.intercept.AuthorizationFilter;
 import jakarta.servlet.http.HttpServletRequest;
 
 import org.slf4j.Logger;
@@ -29,7 +31,8 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(
             HttpSecurity http,
             ConnexionService connexionService,
-            PasswordEncoder passwordEncoder) throws Exception {
+            PasswordEncoder passwordEncoder,
+            UtilisateurRepository utilisateurRepository) throws Exception {
 
         DaoAuthenticationProvider provider =
                 new DaoAuthenticationProvider(connexionService) {
@@ -76,6 +79,7 @@ public class SecurityConfig {
         
             http
               .authenticationManager(new ProviderManager(provider))
+              .addFilterBefore(new VerificationCompteFilter(utilisateurRepository), AuthorizationFilter.class)
 
             .authorizeHttpRequests(acces -> acces
                 .requestMatchers(

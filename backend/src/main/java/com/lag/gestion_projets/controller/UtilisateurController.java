@@ -1,6 +1,9 @@
 package com.lag.gestion_projets.controller;
 
 import com.lag.gestion_projets.dto.CreationUtilisateurRequest;
+import com.lag.gestion_projets.dto.ModificationUtilisateurRequest;
+import org.springframework.web.server.ResponseStatusException;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import com.lag.gestion_projets.entity.Utilisateur;
 import com.lag.gestion_projets.service.UtilisateurService;
 
@@ -46,6 +49,30 @@ public class UtilisateurController {
         );
 
         return ResponseEntity.status(HttpStatus.CREATED).body(reponse);
+    }
+
+    @PutMapping("/{id}")
+    public ModificationResponse modifierUtilisateur(@PathVariable Integer id,
+            @Valid @RequestBody ModificationUtilisateurRequest demande) {
+        Utilisateur utilisateur = utilisateurService.modifierUtilisateur(id,
+            demande.nom(), demande.prenom(), demande.courriel(), demande.codeRole());
+        return new ModificationResponse(new UtilisateurResponse(
+            utilisateur.getIdUtilisateur(), utilisateur.getNom(), utilisateur.getPrenom(),
+            utilisateur.getCourriel(), utilisateur.getRole().getCodeRole(), utilisateur.getEstActif()));
+    }
+
+    public record ModificationResponse(UtilisateurResponse utilisateur) {}
+
+    @ExceptionHandler(ResponseStatusException.class)
+    public ResponseEntity<Map<String, String>> gererErreurMetier(ResponseStatusException erreur) {
+        return ResponseEntity.status(erreur.getStatusCode()).body(Map.of("message",
+            erreur.getReason() == null ? "Opération refusée." : erreur.getReason()));
+    }
+
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity<Map<String, String>> gererValidation(MethodArgumentNotValidException erreur) {
+        return ResponseEntity.badRequest().body(Map.of("message",
+            "Vérifiez le nom, le prénom, le courriel et le rôle. Les champs obligatoires doivent être valides."));
     }
 
     @ExceptionHandler(IllegalArgumentException.class)

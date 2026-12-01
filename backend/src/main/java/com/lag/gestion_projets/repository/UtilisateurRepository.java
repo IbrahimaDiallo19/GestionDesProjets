@@ -11,6 +11,8 @@ public interface UtilisateurRepository
 
     boolean existsByCourriel(String courriel);
 
+    boolean existsByCourrielAndIdUtilisateurNot(String courriel, Integer idUtilisateur);
+
     Optional<Utilisateur> findByCourriel(String courriel);
 
     List<Utilisateur> findByRole_CodeRoleAndEstActifTrueOrderByPrenomAscNomAsc(
