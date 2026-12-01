@@ -9,6 +9,12 @@ import java.util.List;
 public interface UtilisateurRepository
         extends JpaRepository<Utilisateur, Integer> {
 
+    @org.springframework.data.jpa.repository.Lock(jakarta.persistence.LockModeType.PESSIMISTIC_WRITE)
+    @org.springframework.data.jpa.repository.Query("select u from Utilisateur u where u.idUtilisateur = :id")
+    Optional<Utilisateur> findByIdPourModification(@org.springframework.data.repository.query.Param("id") Integer id);
+
+    long countByRole_CodeRoleAndEstActifTrue(String codeRole);
+
     boolean existsByCourriel(String courriel);
 
     boolean existsByCourrielAndIdUtilisateurNot(String courriel, Integer idUtilisateur);

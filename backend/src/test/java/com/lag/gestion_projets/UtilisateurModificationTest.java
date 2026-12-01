@@ -16,11 +16,13 @@ class UtilisateurModificationTest {
     final UtilisateurRepository utilisateurs = mock(UtilisateurRepository.class, withSettings().mockMaker("mock-maker-subclass"));
     final RoleRepository roles = mock(RoleRepository.class, withSettings().mockMaker("mock-maker-subclass"));
     final PasswordEncoder encoder = mock(PasswordEncoder.class, withSettings().mockMaker("mock-maker-subclass"));
+    { Role admin = new Role(); admin.setCodeRole("ADMIN"); when(roles.verrouillerAdministration()).thenReturn(Optional.of(admin)); }
     final UtilisateurService service = new UtilisateurService(utilisateurs, roles, encoder);
     Utilisateur preparer() {
         Utilisateur u = new Utilisateur(); u.setNom("Ancien"); u.setPrenom("Nom");
+        Role initial = new Role(); initial.setCodeRole("EMPLOYE"); u.setRole(initial);
         u.setCourriel("ancien@lag.ca"); u.setEstActif(false); u.setMotDePasseHash("hash-original");
-        when(utilisateurs.findById(3)).thenReturn(Optional.of(u));
+        when(utilisateurs.findByIdPourModification(3)).thenReturn(Optional.of(u));
         Role r = new Role(); r.setCodeRole("GESTIONNAIRE");
         when(roles.findByCodeRole("GESTIONNAIRE")).thenReturn(Optional.of(r));
         when(utilisateurs.saveAndFlush(u)).thenReturn(u); return u;
@@ -45,7 +47,7 @@ class UtilisateurModificationTest {
         verify(utilisateurs,never()).saveAndFlush(any());
     }
     @Test void refuseCompteInexistant() {
-        when(utilisateurs.findById(99)).thenReturn(Optional.empty());
+        when(utilisateurs.findByIdPourModification(99)).thenReturn(Optional.empty());
         assertEquals(404,assertThrows(ResponseStatusException.class,()->service.modifierUtilisateur(99,"N","P","n@lag.ca","ADMIN")).getStatusCode().value());
     }
     @Test void refuseRoleInconnuSansMutation() {

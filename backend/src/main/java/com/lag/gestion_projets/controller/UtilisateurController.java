@@ -2,6 +2,8 @@ package com.lag.gestion_projets.controller;
 
 import com.lag.gestion_projets.dto.CreationUtilisateurRequest;
 import com.lag.gestion_projets.dto.ModificationUtilisateurRequest;
+import com.lag.gestion_projets.dto.StatutUtilisateurRequest;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import com.lag.gestion_projets.entity.Utilisateur;
@@ -61,6 +63,16 @@ public class UtilisateurController {
             utilisateur.getCourriel(), utilisateur.getRole().getCodeRole(), utilisateur.getEstActif()));
     }
 
+    @PatchMapping("/{id}/statut")
+    public UtilisateurResponse changerStatut(@PathVariable Integer id,
+            @Valid @RequestBody StatutUtilisateurRequest demande, Authentication authentication) {
+        Utilisateur utilisateur = utilisateurService.changerStatut(id, demande.estActif(),
+            demande.statutActuel(), authentication.getName());
+        return new UtilisateurResponse(utilisateur.getIdUtilisateur(), utilisateur.getNom(),
+            utilisateur.getPrenom(), utilisateur.getCourriel(), utilisateur.getRole().getCodeRole(),
+            utilisateur.getEstActif());
+    }
+
     public record ModificationResponse(UtilisateurResponse utilisateur) {}
 
     @ExceptionHandler(ResponseStatusException.class)
@@ -72,7 +84,7 @@ public class UtilisateurController {
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<Map<String, String>> gererValidation(MethodArgumentNotValidException erreur) {
         return ResponseEntity.badRequest().body(Map.of("message",
-            "Vérifiez le nom, le prénom, le courriel et le rôle. Les champs obligatoires doivent être valides."));
+            "Les champs obligatoires sont manquants ou invalides. Vérifiez les informations et le statut demandés."));
     }
 
     @ExceptionHandler(IllegalArgumentException.class)

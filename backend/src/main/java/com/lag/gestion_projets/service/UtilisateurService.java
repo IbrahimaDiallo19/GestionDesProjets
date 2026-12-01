@@ -81,7 +81,8 @@ public class UtilisateurService {
     @Transactional
     public Utilisateur modifierUtilisateur(Integer id, String nom, String prenom,
             String courriel, String codeRole) {
-        Utilisateur utilisateur = utilisateurRepository.findById(id)
+        verrouillerAdministration();
+        Utilisateur utilisateur = utilisateurRepository.findByIdPourModification(id)
             .orElseThrow(() -> new org.springframework.web.server.ResponseStatusException(
                 org.springframework.http.HttpStatus.NOT_FOUND, "Compte introuvable."));
         nom = verifierTexte(nom, "Le nom", 50);
@@ -97,6 +98,7 @@ public class UtilisateurService {
         }
         Role role = roleRepository.findByCodeRole(roleRecherche)
             .orElseThrow(() -> new IllegalArgumentException("Le rôle est introuvable."));
+        verifierDernierAdministrateur(utilisateur, roleRecherche, Boolean.TRUE.equals(utilisateur.getEstActif()));
         utilisateur.setNom(nom);
         utilisateur.setPrenom(prenom);
         utilisateur.setCourriel(courriel);
@@ -104,6 +106,46 @@ public class UtilisateurService {
         // Le statut et le mot de passe sont volontairement conservés.
         // flush permet de traduire aussi un conflit d'unicité concurrent en HTTP 409.
         return utilisateurRepository.saveAndFlush(utilisateur);
+    }
+
+    @Transactional
+    public Utilisateur changerStatut(Integer id, Boolean estActif, Boolean statutActuel, String courrielActeur) {
+        if (estActif == null || statutActuel == null) {
+            throw new IllegalArgumentException("Le statut demandé et le statut actuel sont obligatoires.");
+        }
+        verrouillerAdministration();
+        Utilisateur utilisateur = utilisateurRepository.findByIdPourModification(id)
+            .orElseThrow(() -> new org.springframework.web.server.ResponseStatusException(
+                org.springframework.http.HttpStatus.NOT_FOUND, "Compte introuvable."));
+        if (Boolean.TRUE.equals(utilisateur.getEstActif()) != statutActuel) {
+            throw new org.springframework.web.server.ResponseStatusException(
+                org.springframework.http.HttpStatus.CONFLICT,
+                "Le statut a déjà changé. Actualisez la liste avant de recommencer.");
+        }
+        if (!estActif && utilisateur.getCourriel().equalsIgnoreCase(courrielActeur)) {
+            throw new org.springframework.web.server.ResponseStatusException(
+                org.springframework.http.HttpStatus.CONFLICT,
+                "Vous ne pouvez pas désactiver votre propre compte. Utilisez un autre administrateur.");
+        }
+        verifierDernierAdministrateur(utilisateur, utilisateur.getRole().getCodeRole(), estActif);
+        utilisateur.setEstActif(estActif);
+        return utilisateurRepository.saveAndFlush(utilisateur);
+    }
+
+    private void verrouillerAdministration() {
+        roleRepository.verrouillerAdministration().orElseThrow(() ->
+            new IllegalStateException("Le rôle ADMIN est introuvable."));
+    }
+
+    private void verifierDernierAdministrateur(Utilisateur utilisateur, String nouveauRole, boolean actif) {
+        if (Boolean.TRUE.equals(utilisateur.getEstActif())
+                && "ADMIN".equals(utilisateur.getRole().getCodeRole())
+                && (!actif || !"ADMIN".equals(nouveauRole))
+                && utilisateurRepository.countByRole_CodeRoleAndEstActifTrue("ADMIN") <= 1) {
+            throw new org.springframework.web.server.ResponseStatusException(
+                org.springframework.http.HttpStatus.CONFLICT,
+                "Le dernier administrateur actif doit être conservé. Activez d'abord un autre administrateur.");
+        }
     }
 
     private String verifierTexte(

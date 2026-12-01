@@ -21,6 +21,7 @@
 
   let utilisateurs = [];
   let idEdition = null;
+  let statutEnCours = false;
   const modalElement = document.getElementById("userModal");
   const champMotDePasse = document.getElementById("uPassword");
   const champStatut = document.getElementById("uStatus");
@@ -45,7 +46,7 @@
 
   corps.addEventListener("click", event => {
     const action = event.target.closest("button[data-modifier]");
-    if (!action || bouton.disabled) return;
+    if (!action || bouton.disabled || statutEnCours) return;
     const utilisateur = utilisateurs.find(u => u.idUtilisateur === Number(action.dataset.modifier));
     if (!utilisateur) return;
     preparerCreation();
@@ -210,13 +211,22 @@
 
       const actions = document.createElement("td");
       actions.className = "text-end";
+      actions.style.opacity = "1";
       const modifier = document.createElement("button");
       modifier.type = "button";
       modifier.className = "btn btn-sm btn-outline-lag";
       modifier.dataset.modifier = String(u.idUtilisateur);
       modifier.textContent = "Modifier";
       modifier.setAttribute("aria-label", "Modifier le compte de " + u.prenom + " " + u.nom);
-      actions.appendChild(modifier);
+      modifier.disabled = statutEnCours;
+      const statutButton = document.createElement("button");
+      statutButton.type = "button";
+      statutButton.className = "btn btn-sm ms-2 " + (u.estActif ? "btn-outline-danger" : "btn-outline-lag");
+      statutButton.dataset.statut = String(u.idUtilisateur);
+      statutButton.textContent = u.estActif ? "Désactiver" : "Activer";
+      statutButton.disabled = statutEnCours;
+      statutButton.setAttribute("aria-label", statutButton.textContent + " le compte de " + u.prenom + " " + u.nom);
+      actions.append(modifier, statutButton);
       ligne.appendChild(actions);
       corps.appendChild(ligne);
     });
@@ -255,6 +265,45 @@
       ligneMessage("La liste n'a pas pu être chargée.");
     }
   }
+
+  corps.addEventListener("click", async event => {
+    const action = event.target.closest("button[data-statut]");
+    if (!action || statutEnCours || bouton.disabled) return;
+    const utilisateur = utilisateurs.find(u => u.idUtilisateur === Number(action.dataset.statut));
+    if (!utilisateur) return;
+    const nouveauStatut = !utilisateur.estActif;
+    const confirme = window.confirm(
+      (nouveauStatut ? "Activer" : "Désactiver") + " le compte de " + utilisateur.prenom + " " + utilisateur.nom +
+      " (" + utilisateur.courriel + ") ?\n\n" +
+      (nouveauStatut ? "La personne pourra de nouveau se connecter avec son compte." :
+        "Les nouvelles connexions seront refusées et les sessions existantes seront bloquées à leur prochaine requête protégée. Les données seront conservées.")
+    );
+    if (!confirme) return;
+    statutEnCours = true;
+    bouton.disabled = true;
+    erreurListe.classList.add("d-none");
+    afficher();
+    try {
+      const csrf = await lireJson("/api/csrf");
+      if (!csrf.headerName || !csrf.token) throw new Error("Jeton de sécurité indisponible. Rechargez la page.");
+      const resultat = await lireJson("/api/utilisateurs/" + utilisateur.idUtilisateur + "/statut", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json", Accept: "application/json", [csrf.headerName]: csrf.token },
+        body: JSON.stringify({ estActif: nouveauStatut, statutActuel: utilisateur.estActif })
+      });
+      Object.assign(utilisateur, resultat);
+      const toast = document.getElementById("appToast");
+      toast.querySelector(".toast-body").textContent = "Compte " + (nouveauStatut ? "activé" : "désactivé") + " pour " + utilisateur.prenom + " " + utilisateur.nom + ".";
+      bootstrap.Toast.getOrCreateInstance(toast).show();
+    } catch (erreur) {
+      erreurListe.textContent = erreur instanceof TypeError ? "Impossible de joindre le serveur. Actualisez la liste pour vérifier le statut enregistré." : erreur.message;
+      erreurListe.classList.remove("d-none");
+    } finally {
+      statutEnCours = false;
+      bouton.disabled = false;
+      afficher();
+    }
+  });
 
   recherche.addEventListener("input", afficher);
   filtreRole.addEventListener("change", afficher);
