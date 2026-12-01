@@ -144,6 +144,9 @@ public class SecurityConfig {
                     "/api/suivi/**"
                 ).hasAnyRole("ADMIN", "GESTIONNAIRE")
 
+                .requestMatchers("/api/modeles", "/api/modeles/**")
+                    .hasAnyRole("ADMIN", "GESTIONNAIRE")
+
                 .anyRequest().authenticated()
             )
 
