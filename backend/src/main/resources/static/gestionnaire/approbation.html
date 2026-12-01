@@ -50,7 +50,7 @@
         <i class="bi bi-people"></i>Équipes
       </a>
 
-      <a class="nav-link active" href="approbation.html">
+      <a class="nav-link active" href="approbation.html" id="navApprobation">
         <i class="bi bi-clock"></i>Approbation des feuilles
         <span class="nav-count">0</span>
       </a>
@@ -121,43 +121,41 @@
         </p>
       </div>
 
+      <div class="alert alert-danger d-none" role="alert" id="approbationErreur"></div>
+      <div class="alert alert-success d-none" role="status" id="approbationSucces"></div>
+
       <!-- Filtres -->
       <div class="card p-3 mb-3">
         <div class="row g-3">
 
           <div class="col-6 col-lg-3">
-            <label class="form-label" for="filtreEmploye">
-              Employé
-            </label>
+            <label class="form-label" for="filtreEmploye">Employé</label>
             <select class="form-select" id="filtreEmploye" disabled>
-              <option>Tous les employés</option>
+              <option value="">Tous les employés</option>
             </select>
           </div>
 
           <div class="col-6 col-lg-3">
-            <label class="form-label" for="filtreSemaine">
-              Semaine
-            </label>
+            <label class="form-label" for="filtreSemaine">Semaine</label>
             <select class="form-select" id="filtreSemaine" disabled>
-              <option>Toutes les semaines</option>
+              <option value="">Toutes les semaines</option>
             </select>
           </div>
 
           <div class="col-6 col-lg-3">
-            <label class="form-label" for="filtreProjet">
-              Projet
-            </label>
+            <label class="form-label" for="filtreProjet">Projet</label>
             <select class="form-select" id="filtreProjet" disabled>
-              <option>Tous mes projets</option>
+              <option value="">Tous mes projets</option>
             </select>
           </div>
 
           <div class="col-6 col-lg-3">
-            <label class="form-label" for="filtreStatut">
-              Statut
-            </label>
+            <label class="form-label" for="filtreStatut">Statut</label>
             <select class="form-select" id="filtreStatut" disabled>
-              <option>Tous les statuts</option>
+              <option value="SOUMISE" selected>À approuver (soumises)</option>
+              <option value="APPROUVEE">Approuvées</option>
+              <option value="REJETEE">Rejetées</option>
+              <option value="">Tous les statuts</option>
             </select>
           </div>
 
@@ -169,26 +167,13 @@
         <!-- Liste des feuilles -->
         <div class="col-lg-4">
           <div class="card h-100">
-
             <div class="card-head">
-              <h2>Feuilles soumises</h2>
-              <p>0 résultat</p>
+              <h2>Feuilles</h2>
+              <p id="listeCompte">Chargement…</p>
             </div>
-
-            <div class="text-center px-3 py-5">
-              <i class="bi bi-inbox display-5 text-muted"
-                 aria-hidden="true"></i>
-
-              <h2 class="h5 mt-3 mb-2">
-                Aucune feuille à approuver
-              </h2>
-
-              <p class="text-muted small mb-0">
-                Les feuilles soumises par les employés de vos
-                projets apparaîtront ici.
-              </p>
+            <div id="listeFeuilles">
+              <p class="text-center text-muted px-3 py-5 mb-0">Chargement…</p>
             </div>
-
           </div>
         </div>
 
@@ -196,37 +181,65 @@
         <div class="col-lg-8">
           <div class="card h-100 d-flex flex-column">
 
-            <div class="card-head">
-              <h2>Détail de la feuille</h2>
-              <p>Aucune feuille sélectionnée</p>
+            <div class="card-head d-flex flex-wrap align-items-center justify-content-between gap-2">
+              <div>
+                <h2 id="detailTitre">Détail de la feuille</h2>
+                <p id="detailSousTitre">Aucune feuille sélectionnée</p>
+              </div>
+              <span class="badge d-none" id="detailStatut"></span>
             </div>
 
-            <div class="text-center px-4 py-5 flex-grow-1">
-              <i class="bi bi-file-earmark-text display-5 text-muted"
-                 aria-hidden="true"></i>
+            <div class="alert alert-danger rounded-0 mb-0 d-none" id="detailMotif"></div>
 
-              <h2 class="h5 mt-3 mb-2">
-                Aucun détail à afficher
-              </h2>
-
+            <div id="detailVide" class="text-center px-4 py-5 flex-grow-1">
+              <i class="bi bi-file-earmark-text display-5 text-muted" aria-hidden="true"></i>
+              <h2 class="h5 mt-3 mb-2">Aucun détail à afficher</h2>
               <p class="text-muted mb-0" id="approbationInfo">
-                Sélectionnez une feuille dans la liste pour
-                consulter ses heures et prendre une décision.
+                Sélectionnez une feuille dans la liste pour consulter ses heures et prendre une décision.
               </p>
             </div>
 
+            <div id="detailContenu" class="d-none flex-grow-1">
+              <div class="row g-0 detail-stats border-bottom">
+                <div class="col-4">
+                  <span class="info-label">Total déclaré</span>
+                  <strong id="detailTotal">—</strong>
+                </div>
+                <div class="col-4">
+                  <span class="info-label">Tâches</span>
+                  <strong id="detailTaches">—</strong>
+                </div>
+                <div class="col-4">
+                  <span class="info-label">Soumise le</span>
+                  <strong id="detailSoumission">—</strong>
+                </div>
+              </div>
+
+              <div class="table-responsive">
+                <table class="table table-lag text-center mb-0">
+                  <thead>
+                    <tr id="detailEntete"></tr>
+                  </thead>
+                  <tbody id="detailLignes"></tbody>
+                  <tfoot>
+                    <tr class="fw-bold" id="detailTotaux"></tr>
+                  </tfoot>
+                </table>
+              </div>
+
+              <div class="p-3 border-top">
+                <h3 class="h6 mb-2">Notes des saisies</h3>
+                <ul class="list-unstyled small mb-0" id="detailNotes"></ul>
+              </div>
+            </div>
+
             <div class="d-flex flex-wrap justify-content-end gap-2 p-3 border-top">
-              <button type="button"
-                      class="btn btn-danger"
-                      aria-describedby="approbationInfo"
-                      disabled>
+              <button type="button" class="btn btn-danger" id="boutonRejeter"
+                      aria-describedby="approbationInfo" disabled>
                 Rejeter
               </button>
-
-              <button type="button"
-                      class="btn btn-primary"
-                      aria-describedby="approbationInfo"
-                      disabled>
+              <button type="button" class="btn btn-primary" id="boutonApprouver"
+                      aria-describedby="approbationInfo" disabled>
                 <i class="bi bi-lock me-1"></i>
                 Approuver et verrouiller
               </button>
@@ -238,6 +251,29 @@
       </div>
 
     </main>
+
+    <!-- Fenêtre : motif du rejet -->
+    <div class="modal fade" id="rejetModal" tabindex="-1" aria-labelledby="rejetTitre" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <form class="modal-content" id="rejetForm" novalidate>
+          <div class="modal-header">
+            <h2 class="modal-title" id="rejetTitre">Rejeter la feuille de temps</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+          </div>
+          <div class="modal-body">
+            <p class="small text-muted" id="rejetResume"></p>
+            <label class="form-label" for="rejetMotif">Motif du rejet *</label>
+            <textarea class="form-control" id="rejetMotif" rows="3" maxlength="500" required
+                      placeholder="Expliquez ce que l'employé doit corriger…"></textarea>
+            <div class="alert alert-danger mt-3 mb-0 d-none" id="rejetErreur"></div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-lag" data-bs-dismiss="modal">Annuler</button>
+            <button type="submit" class="btn btn-danger" id="rejetConfirmer">Rejeter et renvoyer</button>
+          </div>
+        </form>
+      </div>
+    </div>
   </div>
 
   <button type="button" class="help-btn" aria-label="Aide">?</button>
@@ -245,6 +281,7 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="../js/main.js"></script>
   <script src="../js/profil.js"></script>
+  <script src="../js/approbation.js"></script>
 
 </body>
 </html>

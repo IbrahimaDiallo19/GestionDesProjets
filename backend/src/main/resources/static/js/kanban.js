@@ -852,6 +852,12 @@
       heures(donnees.heuresEstimees)
     );
 
+    // Heures réelles du projet sous l'estimation (L1.6).
+    window.LagSuivi?.totalProjet(
+      $("kanbanHeures").parentElement,
+      donnees.projet.idProjet
+    );
+
     $("kanbanProgressBar").replaceChildren(
       barre(
         donnees.progression,
@@ -926,6 +932,7 @@
   }
 
   async function chargerTableau() {
+    window.LagSuivi?.oublier();
     if (ecriture) return;
 
     const numero = ++version;

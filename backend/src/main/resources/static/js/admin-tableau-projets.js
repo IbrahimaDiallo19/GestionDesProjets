@@ -1,6 +1,10 @@
 (() => {
   "use strict";
 
+  // Heures réelles sous le budget des projets (L1.6).
+  const avecSuivi = (cellule, idProjet) =>
+    window.LagSuivi ? window.LagSuivi.avecProjet(cellule, idProjet) : cellule;
+
   const $ = id => document.getElementById(id);
 
   if (!$("adminProjectActiveCount")) return;
@@ -49,6 +53,7 @@
   }
 
   async function chargerProjetsActifs() {
+    window.LagSuivi?.oublier();
     if (chargement) return;
 
     chargement = true;
@@ -197,14 +202,14 @@
             projet.dateEcheance || "—"
           ),
 
-          element(
+          avecSuivi(element(
             "td",
             projet.heuresEstimeesTotales == null
               ? "—"
               : `${nombre.format(
                   projet.heuresEstimeesTotales
                 )} h`
-          ),
+          ), projet.idProjet),
 
           actions
         );

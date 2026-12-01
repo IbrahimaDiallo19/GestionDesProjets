@@ -116,6 +116,26 @@ public class SecurityConfig {
                     "/api/mes-taches/**"
                 ).hasRole("EMPLOYE")
 
+                // Saisie des heures et feuilles de temps : réservées à l'employé (L1.2, L1.3).
+                .requestMatchers(
+                    "/api/saisies",
+                    "/api/saisies/**",
+                    "/api/feuilles",
+                    "/api/feuilles/**"
+                ).hasRole("EMPLOYE")
+
+                // Approbation des feuilles : réservée au gestionnaire (L1.4).
+                .requestMatchers(
+                    "/api/approbations",
+                    "/api/approbations/**"
+                ).hasRole("GESTIONNAIRE")
+
+                // Suivi des heures réelles et des écarts (L1.5).
+                .requestMatchers(
+                    "/api/suivi",
+                    "/api/suivi/**"
+                ).hasAnyRole("ADMIN", "GESTIONNAIRE")
+
                 .anyRequest().authenticated()
             )
 

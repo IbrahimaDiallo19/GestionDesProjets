@@ -94,9 +94,11 @@
       <div class="page-title mb-4">
         <h1 class="mb-1">Historique des feuilles</h1>
         <p class="text-muted mb-0">
-          Retrouvez toutes vos feuilles de temps précédentes.
+          Retrouvez toutes vos feuilles de temps et leur statut.
         </p>
       </div>
+
+      <div class="alert alert-danger d-none" role="alert" id="historiqueErreur"></div>
 
       <div class="card">
 
@@ -107,6 +109,7 @@
                 <i class="bi bi-search"></i>
                 <input type="search"
                        class="form-control"
+                       id="historiqueRecherche"
                        placeholder="Rechercher par projet…"
                        aria-label="Rechercher par projet"
                        disabled>
@@ -114,56 +117,54 @@
             </div>
 
             <div class="col-6 col-md-3">
-              <select class="form-select"
+              <select class="form-select" id="historiquePeriode"
                       aria-label="Filtrer par période" disabled>
-                <option>Toutes les périodes</option>
+                <option value="">Toutes les périodes</option>
               </select>
             </div>
 
             <div class="col-6 col-md-2">
-              <select class="form-select"
+              <select class="form-select" id="historiqueStatut"
                       aria-label="Filtrer par statut" disabled>
-                <option>Tous les statuts</option>
+                <option value="">Tous les statuts</option>
+                <option value="BROUILLON">Brouillon</option>
+                <option value="SOUMISE">Soumise</option>
+                <option value="REJETEE">Rejetée</option>
+                <option value="APPROUVEE">Approuvée</option>
               </select>
             </div>
 
-            <div class="col-md-3 text-md-end result-count">
-              0 feuille
+            <div class="col-md-3 text-md-end result-count" id="historiqueCompte">
+              Chargement…
             </div>
           </div>
         </div>
 
         <div class="table-responsive">
-          <table class="table table-lag table-hover" id="historyTable">
+          <table class="table table-lag table-hover mb-0">
             <thead>
               <tr>
                 <th scope="col">Semaine</th>
                 <th scope="col">Projet</th>
                 <th scope="col">Total d'heures</th>
                 <th scope="col">Statut</th>
-                <th scope="col">Date d'approbation</th>
+                <th scope="col">Soumise le</th>
+                <th scope="col">Décision le</th>
                 <th scope="col">
                   <span class="visually-hidden">Actions</span>
                 </th>
               </tr>
             </thead>
-            <tbody>
+            <tbody id="historiqueLignes">
               <tr>
-                <td colspan="6" class="text-center py-5">
-                  <i class="bi bi-clock-history display-5 text-muted"
-                     aria-hidden="true"></i>
-                  <h2 class="h5 mt-3 mb-2">Aucun historique</h2>
-                  <p class="text-muted mb-0">
-                    Vos feuilles de temps précédentes apparaîtront ici.
-                  </p>
-                </td>
+                <td colspan="7" class="text-center py-5 text-muted">Chargement…</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <div class="card-footer-note">
-          Aucune feuille à afficher.
+        <div class="card-footer-note" id="historiquePied">
+          Chargement…
         </div>
       </div>
 
@@ -175,5 +176,7 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="../js/main.js"></script>
   <script src="../js/profil.js"></script>
+  <script src="../js/suivi-heures.js?v=3"></script>
+  <script src="../js/historique.js"></script>
 </body>
 </html>
