@@ -3,6 +3,7 @@ package com.lag.gestion_projets.controller;
 import com.lag.gestion_projets.dto.CreationUtilisateurRequest;
 import com.lag.gestion_projets.dto.ModificationUtilisateurRequest;
 import com.lag.gestion_projets.dto.StatutUtilisateurRequest;
+import com.lag.gestion_projets.dto.SuppressionUtilisateurRequest;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
@@ -73,6 +74,13 @@ public class UtilisateurController {
             utilisateur.getEstActif());
     }
 
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> supprimerUtilisateur(@PathVariable Integer id,
+            @Valid @RequestBody SuppressionUtilisateurRequest demande, Authentication authentication) {
+        utilisateurService.supprimerUtilisateur(id, demande.confirmationCourriel(), authentication.getName());
+        return ResponseEntity.noContent().build();
+    }
+
     public record ModificationResponse(UtilisateurResponse utilisateur) {}
 
     @ExceptionHandler(ResponseStatusException.class)
@@ -84,7 +92,7 @@ public class UtilisateurController {
     @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<Map<String, String>> gererValidation(MethodArgumentNotValidException erreur) {
         return ResponseEntity.badRequest().body(Map.of("message",
-            "Les champs obligatoires sont manquants ou invalides. Vérifiez les informations et le statut demandés."));
+            "Les champs obligatoires sont manquants ou invalides. Vérifiez les informations, le statut ou le courriel de confirmation."));
     }
 
     @ExceptionHandler(IllegalArgumentException.class)
@@ -96,7 +104,11 @@ public class UtilisateurController {
     }
 
     @ExceptionHandler(DataIntegrityViolationException.class)
-    public ResponseEntity<Map<String, String>> gererConflit() {
+    public ResponseEntity<Map<String, String>> gererConflit(jakarta.servlet.http.HttpServletRequest requete) {
+        if ("DELETE".equals(requete.getMethod())) {
+            return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of("message",
+                "Suppression refusée : des données liées empêchent la suppression. Utilisez Désactiver pour conserver l'historique."));
+        }
 
         return ResponseEntity.status(HttpStatus.CONFLICT).body(
                 Map.of("message",

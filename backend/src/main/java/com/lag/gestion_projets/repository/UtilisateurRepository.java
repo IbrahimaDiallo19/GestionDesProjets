@@ -15,6 +15,15 @@ public interface UtilisateurRepository
 
     long countByRole_CodeRoleAndEstActifTrue(String codeRole);
 
+    @org.springframework.data.jpa.repository.Query("select (count(p) > 0) from Projet p where p.gestionnaire.idUtilisateur = :id")
+    boolean possedeProjets(@org.springframework.data.repository.query.Param("id") Integer id);
+
+    @org.springframework.data.jpa.repository.Query("select (count(a) > 0) from AffectationTache a where a.idEmploye = :id")
+    boolean possedeAffectations(@org.springframework.data.repository.query.Param("id") Integer id);
+
+    @org.springframework.data.jpa.repository.Query("select (count(f) > 0) from FeuilleTemps f left join f.approbateur a where f.employe.idUtilisateur = :id or a.idUtilisateur = :id")
+    boolean possedeFeuillesOuApprobations(@org.springframework.data.repository.query.Param("id") Integer id);
+
     boolean existsByCourriel(String courriel);
 
     boolean existsByCourrielAndIdUtilisateurNot(String courriel, Integer idUtilisateur);

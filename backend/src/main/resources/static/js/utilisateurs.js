@@ -107,6 +107,7 @@
       );
     }
 
+    if (reponse.status === 204) return null;
     const resultat = await reponse.json().catch(() => null);
 
     if (!reponse.ok) {
@@ -226,7 +227,14 @@
       statutButton.textContent = u.estActif ? "Désactiver" : "Activer";
       statutButton.disabled = statutEnCours;
       statutButton.setAttribute("aria-label", statutButton.textContent + " le compte de " + u.prenom + " " + u.nom);
-      actions.append(modifier, statutButton);
+      const supprimer = document.createElement("button");
+      supprimer.type = "button";
+      supprimer.className = "btn btn-sm btn-outline-danger ms-2";
+      supprimer.dataset.supprimer = String(u.idUtilisateur);
+      supprimer.textContent = "Supprimer";
+      supprimer.disabled = statutEnCours;
+      supprimer.setAttribute("aria-label", "Supprimer le compte de " + u.prenom + " " + u.nom);
+      actions.append(modifier, statutButton, supprimer);
       ligne.appendChild(actions);
       corps.appendChild(ligne);
     });
@@ -297,6 +305,48 @@
       bootstrap.Toast.getOrCreateInstance(toast).show();
     } catch (erreur) {
       erreurListe.textContent = erreur instanceof TypeError ? "Impossible de joindre le serveur. Actualisez la liste pour vérifier le statut enregistré." : erreur.message;
+      erreurListe.classList.remove("d-none");
+    } finally {
+      statutEnCours = false;
+      bouton.disabled = false;
+      afficher();
+    }
+  });
+
+  corps.addEventListener("click", async event => {
+    const action = event.target.closest("button[data-supprimer]");
+    if (!action || statutEnCours || bouton.disabled) return;
+    const utilisateur = utilisateurs.find(u => u.idUtilisateur === Number(action.dataset.supprimer));
+    if (!utilisateur) return;
+    const confirmation = window.prompt(
+      "Supprimer définitivement le compte de " + utilisateur.prenom + " " + utilisateur.nom + " ?\n\n" +
+      "La suppression est possible uniquement sans données liées. Pour conserver le compte et son historique, choisissez plutôt Désactiver.\n\n" +
+      "Recopiez son courriel pour confirmer : " + utilisateur.courriel
+    );
+    if (confirmation === null) return;
+    erreurListe.classList.add("d-none");
+    if (confirmation.trim().toLowerCase() !== utilisateur.courriel.toLowerCase()) {
+      erreurListe.textContent = "Suppression annulée : le courriel de confirmation ne correspond pas.";
+      erreurListe.classList.remove("d-none");
+      return;
+    }
+    statutEnCours = true;
+    bouton.disabled = true;
+    afficher();
+    try {
+      const csrf = await lireJson("/api/csrf");
+      if (!csrf.headerName || !csrf.token) throw new Error("Jeton de sécurité indisponible. Rechargez la page.");
+      await lireJson("/api/utilisateurs/" + utilisateur.idUtilisateur, {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json", Accept: "application/json", [csrf.headerName]: csrf.token },
+        body: JSON.stringify({ confirmationCourriel: confirmation.trim() })
+      });
+      utilisateurs = utilisateurs.filter(u => u.idUtilisateur !== utilisateur.idUtilisateur);
+      const toast = document.getElementById("appToast");
+      toast.querySelector(".toast-body").textContent = "Compte supprimé pour " + utilisateur.prenom + " " + utilisateur.nom + ".";
+      bootstrap.Toast.getOrCreateInstance(toast).show();
+    } catch (erreur) {
+      erreurListe.textContent = erreur instanceof TypeError ? "Impossible de joindre le serveur. Rechargez la liste pour vérifier si la suppression a été enregistrée." : erreur.message;
       erreurListe.classList.remove("d-none");
     } finally {
       statutEnCours = false;

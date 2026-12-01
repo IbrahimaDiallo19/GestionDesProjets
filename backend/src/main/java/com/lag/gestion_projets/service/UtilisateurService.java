@@ -132,6 +132,30 @@ public class UtilisateurService {
         return utilisateurRepository.saveAndFlush(utilisateur);
     }
 
+    @Transactional
+    public void supprimerUtilisateur(Integer id, String confirmationCourriel, String courrielActeur) {
+        verrouillerAdministration();
+        Utilisateur utilisateur = utilisateurRepository.findByIdPourModification(id)
+            .orElseThrow(() -> new org.springframework.web.server.ResponseStatusException(
+                org.springframework.http.HttpStatus.NOT_FOUND, "Compte introuvable."));
+        if (confirmationCourriel == null || !utilisateur.getCourriel().equalsIgnoreCase(confirmationCourriel.trim())) {
+            throw new IllegalArgumentException("Recopiez le courriel exact du compte pour confirmer sa suppression.");
+        }
+        if (utilisateur.getCourriel().equalsIgnoreCase(courrielActeur)) {
+            throw new org.springframework.web.server.ResponseStatusException(
+                org.springframework.http.HttpStatus.CONFLICT, "Vous ne pouvez pas supprimer votre propre compte.");
+        }
+        verifierDernierAdministrateur(utilisateur, utilisateur.getRole().getCodeRole(), false);
+        if (utilisateurRepository.possedeProjets(id) || utilisateurRepository.possedeAffectations(id)
+                || utilisateurRepository.possedeFeuillesOuApprobations(id)) {
+            throw new org.springframework.web.server.ResponseStatusException(
+                org.springframework.http.HttpStatus.CONFLICT,
+                "Suppression refusée : ce compte possède des données liées. Utilisez Désactiver pour conserver son historique.");
+        }
+        utilisateurRepository.delete(utilisateur);
+        utilisateurRepository.flush();
+    }
+
     private void verrouillerAdministration() {
         roleRepository.verrouillerAdministration().orElseThrow(() ->
             new IllegalStateException("Le rôle ADMIN est introuvable."));
