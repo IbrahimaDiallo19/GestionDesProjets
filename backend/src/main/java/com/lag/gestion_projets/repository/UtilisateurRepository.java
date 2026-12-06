@@ -43,4 +43,6 @@ public interface UtilisateurRepository
     int marquerCourriel(@org.springframework.data.repository.query.Param("id") Integer id,
         @org.springframework.data.repository.query.Param("version") long version,
         @org.springframework.data.repository.query.Param("statut") String statut);
+    @org.springframework.data.jpa.repository.Query("select (count(m) > 0) from MembreEquipe m where m.idEmploye = :id")
+    boolean possedeEquipes(@org.springframework.data.repository.query.Param("id") Integer id);
 }

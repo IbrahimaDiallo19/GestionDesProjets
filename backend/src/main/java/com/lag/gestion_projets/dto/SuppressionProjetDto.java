@@ -9,5 +9,5 @@ public final class SuppressionProjetDto {
         @NotBlank @Pattern(regexp="[0-9a-f]{64}") String empreinte) {}
     public record Apercu(Integer idProjet,String codeProjet,String titre,String statutProjet,
         long nombreTaches,long nombreAffectations,long nombreFeuilles,long nombreSaisies,
-        BigDecimal heuresNonApprouvees,boolean possible,String motifRefus,String empreinte) {}
+        BigDecimal heuresNonApprouvees,long nombreEquipes,long nombreAppartenances,boolean possible,String motifRefus,String empreinte) {}
 }

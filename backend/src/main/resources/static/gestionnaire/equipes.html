@@ -1,175 +1,334 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Équipes — LAG Projets</title>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Équipes — LAG Projets</title>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-  <link href="../css/style.css" rel="stylesheet">
-</head>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+    <link href="../css/style.css" rel="stylesheet" />
+  </head>
 
-<body>
-
-  <!-- Menu latéral -->
-  <aside class="sidebar offcanvas-lg offcanvas-start d-flex flex-column px-3"
-         tabindex="-1" id="sidebar">
-
-    <a href="tableau-de-bord.html"
-       class="sidebar-brand d-flex align-items-center gap-2 px-2">
-      <span class="logo-mark">L</span>
-      <div>
-        <strong>LAG</strong> Projets
-        <small>Gestionnaire</small>
-      </div>
-    </a>
-
-    <p class="nav-title mb-0">Gestion de projets</p>
-
-    <nav class="nav flex-column">
-      <a class="nav-link" href="tableau-de-bord.html">
-        <i class="bi bi-grid"></i>Tableau de bord
-      </a>
-
-      <a class="nav-link" href="projets.html">
-        <i class="bi bi-briefcase"></i>Projets
-      </a>
-
-      <a class="nav-link" href="kanban.html">
-        <i class="bi bi-kanban"></i>Kanban
-      </a>
-
-      <a class="nav-link" href="modeles.html">
-        <i class="bi bi-folder"></i>Modèles
-      </a>
-
-      <a class="nav-link active" href="equipes.html">
-        <i class="bi bi-people"></i>Équipes
-      </a>
-
-      <a class="nav-link" href="approbation.html">
-        <i class="bi bi-clock"></i>Approbation des feuilles
-        <span class="nav-count">0</span>
-      </a>
-    </nav>
-
-    <div class="sidebar-note d-flex align-items-center gap-2 mt-auto">
-      <i class="bi bi-people"></i>
-      <div>
-        <strong>Espace gestionnaire</strong>
-        <span>Suivi des équipes et approbations</span>
-      </div>
-    </div>
-
-    <p class="sidebar-version text-center py-3 mb-0">
-      LAG Projets · v1.4.0
-    </p>
-  </aside>
-
-  <div class="workspace">
-
-    <!-- Profil connecté -->
-    <header class="topbar d-flex align-items-center justify-content-between gap-3 px-3 px-md-4">
-
-      <div class="d-flex align-items-center gap-2">
-        <button class="btn btn-light d-lg-none"
-                type="button"
-                data-bs-toggle="offcanvas"
-                data-bs-target="#sidebar"
-                aria-label="Ouvrir le menu">
-          <i class="bi bi-list"></i>
-        </button>
-
+  <body>
+    <!-- Menu latéral -->
+    <aside
+      class="sidebar offcanvas-lg offcanvas-start d-flex flex-column px-3"
+      tabindex="-1"
+      id="sidebar"
+    >
+      <a
+        href="tableau-de-bord.html"
+        class="sidebar-brand d-flex align-items-center gap-2 px-2"
+      >
+        <span class="logo-mark">L</span>
         <div>
-          <span class="topbar-label">Espace de travail</span>
-          <strong class="small">Portail gestionnaire</strong>
+          <strong>LAG</strong> Projets
+          <small>Gestionnaire</small>
         </div>
-      </div>
+      </a>
 
-      <div class="d-flex align-items-center gap-3">
-        <span class="avatar avatar-2" id="profilInitiales">…</span>
+      <p class="nav-title mb-0">Gestion de projets</p>
 
-        <div class="d-none d-sm-block">
-          <strong class="d-block small" id="profilNom">
-            Chargement…
-          </strong>
+      <nav class="nav flex-column">
+        <a class="nav-link" href="tableau-de-bord.html">
+          <i class="bi bi-grid"></i>Tableau de bord
+        </a>
 
-          <span class="badge badge-gestionnaire" id="profilRole">
-            Gestionnaire
-          </span>
-        </div>
+        <a class="nav-link" href="projets.html">
+          <i class="bi bi-briefcase"></i>Projets
+        </a>
 
-        <button type="button"
-                class="btn btn-logout"
-                id="logoutButton">
-          <i class="bi bi-box-arrow-right me-1"></i>
-          <span class="d-none d-md-inline">Déconnexion</span>
-        </button>
-      </div>
+        <a class="nav-link" href="kanban.html">
+          <i class="bi bi-kanban"></i>Kanban
+        </a>
 
-    </header>
+        <a class="nav-link" href="modeles.html">
+          <i class="bi bi-folder"></i>Modèles
+        </a>
 
-    <main class="page-content mx-auto">
+        <a class="nav-link active" href="equipes.html">
+          <i class="bi bi-people"></i>Équipes
+        </a>
 
-      <div class="page-title d-flex flex-wrap align-items-end justify-content-between gap-3 mb-4">
+        <a class="nav-link" href="approbation.html">
+          <i class="bi bi-clock"></i>Approbation des feuilles
+          <span class="nav-count">0</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-note d-flex align-items-center gap-2 mt-auto">
+        <i class="bi bi-people"></i>
         <div>
-          <h1 class="mb-1">Équipes</h1>
-          <p class="text-muted mb-0">
-            Organisez les membres affectés à vos projets.
-          </p>
+          <strong>Espace gestionnaire</strong>
+          <span>Suivi des équipes et approbations</span>
         </div>
-
-        <button type="button"
-                class="btn btn-primary"
-                disabled
-                aria-describedby="creationEquipeInfo">
-          <i class="bi bi-plus-lg me-1"></i>Créer une équipe
-        </button>
       </div>
 
-      <div class="card">
+      <p class="sidebar-version text-center py-3 mb-0">LAG Projets · v1.4.0</p>
+    </aside>
 
-        <div class="card-head d-flex align-items-center justify-content-between gap-3">
+    <div class="workspace">
+      <!-- Profil connecté -->
+      <header
+        class="topbar d-flex align-items-center justify-content-between gap-3 px-3 px-md-4"
+      >
+        <div class="d-flex align-items-center gap-2">
+          <button
+            class="btn btn-light d-lg-none"
+            type="button"
+            data-bs-toggle="offcanvas"
+            data-bs-target="#sidebar"
+            aria-label="Ouvrir le menu"
+          >
+            <i class="bi bi-list"></i>
+          </button>
+
           <div>
-            <h2>Mes équipes</h2>
-            <p>Équipes et membres associés à vos projets</p>
+            <span class="topbar-label">Espace de travail</span>
+            <strong class="small">Portail gestionnaire</strong>
+          </div>
+        </div>
+
+        <div class="d-flex align-items-center gap-3">
+          <span class="avatar avatar-2" id="profilInitiales">…</span>
+
+          <div class="d-none d-sm-block">
+            <strong class="d-block small" id="profilNom"> Chargement… </strong>
+
+            <span class="badge badge-gestionnaire" id="profilRole">
+              Gestionnaire
+            </span>
           </div>
 
-          <span class="text-muted text-nowrap">0 équipe</span>
+          <button type="button" class="btn btn-logout" id="logoutButton">
+            <i class="bi bi-box-arrow-right me-1"></i>
+            <span class="d-none d-md-inline">Déconnexion</span>
+          </button>
         </div>
+      </header>
 
-        <div class="text-center px-4 py-5">
-          <i class="bi bi-people display-5 text-muted"
-             aria-hidden="true"></i>
-
-          <h2 class="h5 mt-3 mb-2">
-            Aucune équipe pour le moment
-          </h2>
-
-          <p class="text-muted mb-0">
-            Vos équipes et leurs membres apparaîtront ici
-            après leur création.
-          </p>
+      <main class="page-content mx-auto">
+        <div
+          class="page-title d-flex flex-wrap align-items-end justify-content-between gap-3 mb-4"
+        >
+          <div>
+            <h1 class="mb-1">Équipes et sous-équipes</h1>
+            <p class="text-muted mb-0">
+              Organisez les groupes de chaque projet et leurs membres.
+            </p>
+          </div>
+          <div class="d-flex gap-2">
+            <button
+              class="btn btn-outline-lag"
+              id="actualiserEquipes"
+              type="button"
+            >
+              Actualiser</button
+            ><button
+              class="btn btn-primary"
+              id="nouvelleEquipe"
+              type="button"
+              disabled
+            >
+              Créer une équipe
+            </button>
+          </div>
         </div>
-
-        <div class="card-footer-note" id="creationEquipeInfo">
-          La création et la gestion des équipes seront disponibles prochainement.
+        <div
+          class="alert alert-danger d-none"
+          id="equipesErreur"
+          role="alert"
+        ></div>
+        <div
+          class="alert alert-success d-none"
+          id="equipesSucces"
+          role="status"
+        ></div>
+        <div class="card p-3 mb-3">
+          <label class="form-label" for="equipesProjet">Projet</label
+          ><select class="form-select" id="equipesProjet" disabled>
+            <option value="">Chargement des projets…</option>
+          </select>
+          <p class="small text-muted mt-2 mb-0" id="equipesDroits"></p>
         </div>
-
+        <div class="row g-3 mb-3">
+          <div class="col-md-4">
+            <div class="card p-3 h-100">
+              <div class="stat-label">Équipes et sous-équipes</div>
+              <div class="stat-value" id="nombreEquipes">—</div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card p-3 h-100">
+              <div class="stat-label">Employés distincts dans les groupes</div>
+              <div class="stat-value" id="nombreMembresEquipes">—</div>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="card p-3 h-100">
+              <div class="stat-label">Gestionnaire responsable</div>
+              <strong class="mt-2" id="responsableEquipes">—</strong>
+            </div>
+          </div>
+        </div>
+        <div class="row g-3">
+          <div class="col-xl-7">
+            <div class="card h-100">
+              <div class="card-head">
+                <h2>Structure des équipes</h2>
+                <p>Choisissez un groupe pour consulter ses membres.</p>
+              </div>
+              <div class="filter-bar">
+                <input
+                  class="form-control"
+                  id="rechercheEquipes"
+                  type="search"
+                  placeholder="Rechercher une équipe ou un membre…"
+                  aria-label="Rechercher une équipe ou un membre"
+                />
+              </div>
+              <div class="table-responsive">
+                <table class="table table-lag mb-0">
+                  <thead>
+                    <tr>
+                      <th scope="col">Équipe</th>
+                      <th scope="col">Membres</th>
+                      <th scope="col">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="listeEquipes">
+                    <tr>
+                      <td colspan="3" class="text-center py-4 text-muted">
+                        Sélectionnez un projet.
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          <div class="col-xl-5">
+            <div class="card h-100">
+              <div class="card-head">
+                <h2 id="equipeSelectionneeNom">Membres de l'équipe</h2>
+                <p id="equipeSelectionneeInfo">Sélectionnez une équipe.</p>
+              </div>
+              <div class="p-3 border-bottom d-none" id="ajoutMembreBloc">
+                <form id="ajoutMembreForm">
+                  <label class="form-label" for="equipeEmploye"
+                    >Ajouter un employé actif</label
+                  >
+                  <div class="d-flex gap-2">
+                    <select
+                      class="form-select"
+                      id="equipeEmploye"
+                      required
+                      disabled
+                    >
+                      <option value="">Choisir un employé</option></select
+                    ><button
+                      class="btn btn-primary"
+                      id="ajouterMembreEquipe"
+                      type="submit"
+                      disabled
+                    >
+                      Ajouter
+                    </button>
+                  </div>
+                </form>
+              </div>
+              <ul class="list-group list-group-flush" id="listeMembresEquipe">
+                <li class="list-group-item text-muted py-4">
+                  Aucune équipe sélectionnée.
+                </li>
+              </ul>
+              <div class="card-footer-note">
+                L'appartenance à une équipe ne crée aucune affectation aux
+                tâches. Un retrait conserve les affectations existantes. Les
+                membres de chaque sous-équipe sont gérés séparément.
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+    <div
+      class="modal fade"
+      id="equipeModal"
+      tabindex="-1"
+      aria-labelledby="equipeModalTitre"
+      aria-hidden="true"
+      data-bs-backdrop="static"
+      data-bs-keyboard="false"
+    >
+      <div class="modal-dialog modal-dialog-centered">
+        <form class="modal-content" id="equipeForm">
+          <div class="modal-header">
+            <h2 class="modal-title h5" id="equipeModalTitre">
+              Créer une équipe
+            </h2>
+            <button
+              class="btn-close"
+              type="button"
+              data-bs-dismiss="modal"
+              aria-label="Fermer"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <div
+              class="alert alert-danger d-none"
+              id="equipeFormErreur"
+              role="alert"
+            ></div>
+            <label class="form-label" for="equipeNom">Nom de l'équipe</label
+            ><input
+              class="form-control mb-3"
+              id="equipeNom"
+              required
+              maxlength="100"
+            />
+            <label class="form-label" for="equipeParente">Équipe parente</label
+            ><select class="form-select" id="equipeParente">
+              <option value="">Aucune — équipe principale</option>
+            </select>
+            <p class="small text-muted mt-3 mb-0">
+              Une sous-équipe reste dans le même projet. Le gestionnaire
+              responsable est celui du projet.
+            </p>
+          </div>
+          <div class="modal-footer">
+            <button
+              class="btn btn-outline-lag"
+              type="button"
+              data-bs-dismiss="modal"
+            >
+              Annuler</button
+            ><button
+              class="btn btn-primary"
+              id="enregistrerEquipe"
+              type="submit"
+            >
+              Enregistrer
+            </button>
+          </div>
+        </form>
       </div>
-
-    </main>
-  </div>
-
-  <button type="button" class="help-btn" aria-label="Aide">?</button>
-
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="../js/main.js"></script>
-  <script src="../js/profil.js"></script>
-  <script src="../js/suivi-heures.js?v=3"></script>
-
-</body>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../js/main.js"></script>
+    <script src="../js/profil.js"></script>
+    <script src="../js/equipes.js?v=1"></script>
+  </body>
 </html>
