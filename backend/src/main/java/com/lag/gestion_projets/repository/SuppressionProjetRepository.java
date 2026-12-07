@@ -61,4 +61,10 @@ public interface SuppressionProjetRepository extends Repository<Projet,Integer> 
     @Modifying
     @Query("delete from Equipe e where e.idEquipe = :equipe and e.projet.idProjet = :id")
     int supprimerEquipe(@Param("equipe") Integer equipe,@Param("id") Integer id);
+
+ @Lock(LockModeType.PESSIMISTIC_WRITE)
+ @Query("select c from Commentaire c left join c.parent parent left join parent.tache parentTache where c.tache.projet.idProjet=:id or parentTache.projet.idProjet=:id order by c.idCommentaire")
+ List<Commentaire> verrouillerCommentaires(@Param("id")Integer id);
+ @Modifying @Query("delete from Commentaire c where c.idCommentaire=:message and c.tache.projet.idProjet=:projet")
+ int supprimerCommentaire(@Param("message")Integer message,@Param("projet")Integer projet);
 }

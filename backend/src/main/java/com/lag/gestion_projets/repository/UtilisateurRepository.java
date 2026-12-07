@@ -45,4 +45,6 @@ public interface UtilisateurRepository
         @org.springframework.data.repository.query.Param("statut") String statut);
     @org.springframework.data.jpa.repository.Query("select (count(m) > 0) from MembreEquipe m where m.idEmploye = :id")
     boolean possedeEquipes(@org.springframework.data.repository.query.Param("id") Integer id);
+    @org.springframework.data.jpa.repository.Query("select (count(c) > 0) from Commentaire c where c.auteur.idUtilisateur = :id")
+    boolean possedeCommentaires(@org.springframework.data.repository.query.Param("id") Integer id);
 }

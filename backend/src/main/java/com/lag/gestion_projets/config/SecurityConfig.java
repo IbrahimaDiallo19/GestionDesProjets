@@ -147,6 +147,8 @@ public class SecurityConfig {
                 .requestMatchers("/api/modeles", "/api/modeles/**")
                     .hasAnyRole("ADMIN", "GESTIONNAIRE")
 
+                .requestMatchers("/api/commentaires/**").hasAnyRole("ADMIN", "GESTIONNAIRE", "EMPLOYE")
+
                 .anyRequest().authenticated()
             )
 

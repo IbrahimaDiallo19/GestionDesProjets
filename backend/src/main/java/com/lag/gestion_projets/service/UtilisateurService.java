@@ -153,7 +153,7 @@ public class UtilisateurService {
         }
         verifierDernierAdministrateur(utilisateur, utilisateur.getRole().getCodeRole(), false);
         if (utilisateurRepository.possedeProjets(id) || utilisateurRepository.possedeAffectations(id)
-                || utilisateurRepository.possedeFeuillesOuApprobations(id) || utilisateurRepository.possedeEquipes(id)) {
+                || utilisateurRepository.possedeFeuillesOuApprobations(id) || utilisateurRepository.possedeEquipes(id) || utilisateurRepository.possedeCommentaires(id)) {
             throw new org.springframework.web.server.ResponseStatusException(
                 org.springframework.http.HttpStatus.CONFLICT,
                 "Suppression refusée : ce compte possède des données liées. Utilisez Désactiver pour conserver son historique.");

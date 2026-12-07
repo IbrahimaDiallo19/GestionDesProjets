@@ -31,7 +31,7 @@
       apercu = donnees;
       $("suppressionProjetNom").textContent = donnees.titre;
       $("suppressionProjetCode").textContent = donnees.codeProjet;
-      for (const [champ, cle] of [["suppressionNombreEquipes", "nombreEquipes"], ["suppressionNombreAppartenances", "nombreAppartenances"], ["suppressionNombreTaches", "nombreTaches"], ["suppressionNombreAffectations", "nombreAffectations"], ["suppressionNombreFeuilles", "nombreFeuilles"], ["suppressionNombreSaisies", "nombreSaisies"]]) $(champ).textContent = donnees[cle];
+      for (const [champ, cle] of [["suppressionNombreCommentaires", "nombreCommentaires"], ["suppressionNombreEquipes", "nombreEquipes"], ["suppressionNombreAppartenances", "nombreAppartenances"], ["suppressionNombreTaches", "nombreTaches"], ["suppressionNombreAffectations", "nombreAffectations"], ["suppressionNombreFeuilles", "nombreFeuilles"], ["suppressionNombreSaisies", "nombreSaisies"]]) $(champ).textContent = donnees[cle];
       $("suppressionNombreHeures").textContent = Number(donnees.heuresNonApprouvees).toLocaleString("fr-CA", {maximumFractionDigits: 2});
       if (donnees.possible) { $("suppressionProjetDetails").classList.remove("d-none"); champs(false); }
       else afficherErreur(donnees.motifRefus || "Ce projet ne peut pas être supprimé.");
