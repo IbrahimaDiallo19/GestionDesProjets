@@ -1,7 +1,6 @@
 package com.lag.gestion_projets;
 
 import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.Mockito.*;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
@@ -17,7 +16,10 @@ import org.junit.jupiter.api.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.boot.test.context.TestConfiguration;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Import;
+import org.springframework.context.annotation.Primary;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
@@ -36,6 +38,7 @@ import org.springframework.test.web.servlet.MockMvc;
   }
 )
 @AutoConfigureMockMvc
+@Import(CommentaireApiTest.ConfigurationHorloge.class)
 class CommentaireApiTest {
 
   @Autowired
@@ -77,8 +80,42 @@ class CommentaireApiTest {
   @Autowired
   JdbcTemplate jdbc;
 
-  @MockBean
-  Clock horloge;
+  @Autowired
+  HorlogeTest horloge;
+
+  @TestConfiguration(proxyBeanMethods = false)
+  static class ConfigurationHorloge {
+
+    @Bean
+    @Primary
+    HorlogeTest horlogeCommentairesTest() {
+      return new HorlogeTest();
+    }
+  }
+
+  static final class HorlogeTest extends Clock {
+
+    private Instant instantCourant = Instant.EPOCH;
+
+    void regler(Instant instant) {
+      this.instantCourant = instant;
+    }
+
+    @Override
+    public ZoneId getZone() {
+      return ZoneOffset.UTC;
+    }
+
+    @Override
+    public Clock withZone(ZoneId zone) {
+      return Clock.fixed(instantCourant, zone);
+    }
+
+    @Override
+    public Instant instant() {
+      return instantCourant;
+    }
+  }
 
   Utilisateur employe, autreEmploye, manager, autreManager, admin;
   Projet projet;
@@ -87,7 +124,7 @@ class CommentaireApiTest {
 
   @BeforeEach
   void preparer() {
-    when(horloge.instant()).thenReturn(depart);
+    horloge.regler(depart);
     jdbc.update("update commentaire set id_parent=null");
     messages.deleteAllInBatch();
     jdbc.update("delete from membre_equipe");
@@ -261,7 +298,7 @@ class CommentaireApiTest {
   @Test
   void correctionAvantVingtMinutesPorteMentionModifie() {
     var c = publier(employe, null);
-    when(horloge.instant()).thenReturn(depart.plusSeconds(1199));
+    horloge.regler(depart.plusSeconds(1199));
     var m = service.modifier(
       tache.getIdTache(),
       c.idCommentaire(),
@@ -277,7 +314,7 @@ class CommentaireApiTest {
   @Test
   void exactementVingtMinutesRefuseCorrectionEtSuppression() {
     var c = publier(employe, null);
-    when(horloge.instant()).thenReturn(depart.plusSeconds(1200));
+    horloge.regler(depart.plusSeconds(1200));
     assertFalse(
       service
         .lister(tache.getIdTache(), auth(employe))
@@ -307,14 +344,14 @@ class CommentaireApiTest {
   @Test
   void modificationNeRelancePasDelai() {
     var c = publier(employe, null);
-    when(horloge.instant()).thenReturn(depart.plusSeconds(900));
+    horloge.regler(depart.plusSeconds(900));
     service.modifier(
       tache.getIdTache(),
       c.idCommentaire(),
       new CommentaireDto.Modification("Correction"),
       auth(employe)
     );
-    when(horloge.instant()).thenReturn(depart.plusSeconds(1201));
+    horloge.regler(depart.plusSeconds(1201));
     assertEquals(
       409,
       statut(() ->
