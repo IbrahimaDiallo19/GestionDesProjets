@@ -131,7 +131,9 @@ public class ProjetService {
             Authentication authentication) {
 
         Utilisateur acteur = utilisateurConnecte(authentication);
-        Projet projet = trouverProjet(idProjet);
+        Projet projet = projetRepository.verrouillerParIdProjet(idProjet)
+            .filter(p -> !Boolean.TRUE.equals(p.getEstTemplate()))
+            .orElseThrow(() -> erreur(HttpStatus.NOT_FOUND, "Projet introuvable."));
 
         if (!peutModifier(projet, acteur)) {
             throw erreur(

@@ -29,7 +29,8 @@ public class ListeUtilisateursController {
                         utilisateur.getNom(),
                         utilisateur.getCourriel(),
                         utilisateur.getRole().getCodeRole(),
-                        Boolean.TRUE.equals(utilisateur.getEstActif())
+                        Boolean.TRUE.equals(utilisateur.getEstActif()),
+                        utilisateur.isChangementMotDePasseRequis(), utilisateur.getStatutCourriel()
                 ))
                 .toList();
     }
@@ -40,6 +41,7 @@ public class ListeUtilisateursController {
             String nom,
             String courriel,
             String codeRole,
-            boolean estActif
+            boolean estActif,
+            boolean changementMotDePasseRequis, String statutCourriel
     ) {}
 }

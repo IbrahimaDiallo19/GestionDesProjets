@@ -45,6 +45,8 @@
       <a class="nav-link" href="projets.html">
         <i class="bi bi-briefcase"></i>Tous les projets
       </a>
+      <a class="nav-link" href="modeles.html"><i class="bi bi-folder"></i>Modèles</a>
+      <a class="nav-link" href="equipes.html"><i class="bi bi-people"></i>Équipes</a>
     </nav>
 
     <div class="sidebar-note d-flex align-items-center gap-2 mt-auto">
@@ -170,12 +172,13 @@
                 <th scope="col">Courriel</th>
                 <th scope="col">Rôle</th>
                 <th scope="col">Statut</th>
+                <th scope="col" class="text-end">Actions</th>
               </tr>
             </thead>
 
             <tbody id="listeUtilisateurs">
               <tr>
-                <td colspan="4" class="text-center text-muted py-4">
+                <td colspan="5" class="text-center text-muted py-4">
                   Chargement des utilisateurs…
                 </td>
               </tr>
@@ -250,12 +253,8 @@
               </select>
             </div>
 
-            <div class="col-12">
-              <label class="form-label" for="uPassword">
-                Mot de passe initial *
-              </label>
-              <input type="password" class="form-control" id="uPassword"
-                     name="motDePasse" autocomplete="new-password" required>
+            <div class="col-12" id="noticeAcces">
+              <p class="text-muted small mb-0">Un mot de passe provisoire sera généré et envoyé par courriel. L'utilisateur devra le modifier à sa première connexion.</p>
             </div>
           </div>
         </div>

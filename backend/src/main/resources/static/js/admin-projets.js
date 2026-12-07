@@ -236,6 +236,17 @@
         );
 
         groupe.append(bouton);
+        const supprimer = element("button", "Supprimer", "btn btn-sm btn-outline-danger");
+        supprimer.type = "button";
+        supprimer.addEventListener("click", () => {
+          if (chargement || ouverture || sauvegarde) return;
+          window.LagSuppressionProjet.ouvrir(projet.idProjet, id => {
+            projets = projets.filter(p => p.idProjet !== id);
+            progression.delete(id); cellules.delete(id); afficher();
+            message("projectSuccess", "Projet supprimé. Les autres projets et les modèles sont conservés.");
+          });
+        });
+        groupe.append(supprimer);
       }
 
       for (const [page, libelle] of [

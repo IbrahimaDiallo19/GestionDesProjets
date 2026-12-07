@@ -697,6 +697,7 @@
       }
 
       zone.replaceChildren(liste);
+      window.CommentairesTache.afficher(zone, idTache);
 
     } catch (faute) {
       if (version === versionDetail) {

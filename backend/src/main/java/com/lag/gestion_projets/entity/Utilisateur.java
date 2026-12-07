@@ -30,6 +30,28 @@ public class Utilisateur {
     @Column(name = "est_actif")
     private Boolean estActif = true;
 
+    @Column(name = "changement_mot_de_passe_requis", nullable = false)
+    private boolean changementMotDePasseRequis = false;
+    @Column(name = "acces_provisoire_consomme", nullable = false)
+    private boolean accesProvisoireConsomme = false;
+    @Column(name = "acces_provisoire_expire_le")
+    private java.time.LocalDateTime accesProvisoireExpireLe;
+    @Column(name = "version_acces", nullable = false)
+    private long versionAcces = 0;
+    @Column(name = "statut_courriel", nullable = false, length = 30)
+    private String statutCourriel = "NON_APPLICABLE";
+
+    public boolean isChangementMotDePasseRequis() { return changementMotDePasseRequis; }
+    public void setChangementMotDePasseRequis(boolean v) { changementMotDePasseRequis = v; }
+    public boolean isAccesProvisoireConsomme() { return accesProvisoireConsomme; }
+    public void setAccesProvisoireConsomme(boolean v) { accesProvisoireConsomme = v; }
+    public java.time.LocalDateTime getAccesProvisoireExpireLe() { return accesProvisoireExpireLe; }
+    public void setAccesProvisoireExpireLe(java.time.LocalDateTime v) { accesProvisoireExpireLe = v; }
+    public long getVersionAcces() { return versionAcces; }
+    public void setVersionAcces(long v) { versionAcces = v; }
+    public String getStatutCourriel() { return statutCourriel; }
+    public void setStatutCourriel(String v) { statutCourriel = v; }
+
     public Utilisateur() {
     }
 

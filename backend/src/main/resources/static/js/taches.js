@@ -766,6 +766,8 @@
         "d-flex flex-wrap justify-content-end gap-2"
       );
 
+      const discussion=element("button","btn btn-sm btn-outline-lag","Commentaires");
+      discussion.type="button";discussion.dataset.action="commentaires";discussion.dataset.id=String(tache.idTache);groupe.appendChild(discussion);
       if (
         courant.modifiable &&
         tache.modifiable
@@ -1351,6 +1353,10 @@
 
       if (!bouton) return;
 
+      if(bouton.dataset.action === "commentaires"){
+        const id=Number(bouton.dataset.id);const tache=taches.find(t=>t.idTache===id);
+        window.CommentairesTache.ouvrir(id,tache?.nomTache);return;
+      }
       ouvrirFormulaire(
         bouton.dataset.action,
         Number(bouton.dataset.id)

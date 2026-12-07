@@ -20,9 +20,6 @@ public record CreationUtilisateurRequest(
         String courriel,
 
         @NotBlank
-        String motDePasse,
-
-        @NotBlank
         @Size(max = 20)
         String codeRole,
 

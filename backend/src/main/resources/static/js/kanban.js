@@ -746,6 +746,8 @@
       liste
     );
 
+    window.CommentairesTache.afficher($("kanbanDetailContenu"), idTache);
+
     $("kanbanDetailHierarchie").href =
       "taches.html?projet=" +
       encodeURIComponent(donnees.projet.idProjet);

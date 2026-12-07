@@ -20,6 +20,46 @@
   };
 
   let utilisateurs = [];
+  let idEdition = null;
+  let statutEnCours = false;
+  const modalElement = document.getElementById("userModal");
+  const noticeAcces = document.getElementById("noticeAcces");
+  const champStatut = document.getElementById("uStatus");
+
+  function preparerCreation() {
+    idEdition = null;
+    formulaire.reset();
+    erreurCreation.classList.add("d-none");
+    document.getElementById("userModalTitle").textContent = "Nouvel utilisateur";
+    bouton.textContent = "Créer l'utilisateur";
+    noticeAcces.classList.remove("d-none");
+    champStatut.disabled = false;
+    champStatut.closest(".col-6").classList.remove("d-none");
+  }
+
+  modalElement.addEventListener("show.bs.modal", event => {
+    if (event.relatedTarget && !bouton.disabled) preparerCreation();
+  });
+  modalElement.addEventListener("hidden.bs.modal", preparerCreation);
+
+  corps.addEventListener("click", event => {
+    const action = event.target.closest("button[data-modifier]");
+    if (!action || bouton.disabled || statutEnCours) return;
+    const utilisateur = utilisateurs.find(u => u.idUtilisateur === Number(action.dataset.modifier));
+    if (!utilisateur) return;
+    preparerCreation();
+    idEdition = utilisateur.idUtilisateur;
+    document.getElementById("userModalTitle").textContent = "Modifier l'utilisateur";
+    bouton.textContent = "Enregistrer les modifications";
+    document.getElementById("uFirst").value = utilisateur.prenom;
+    document.getElementById("uLast").value = utilisateur.nom;
+    document.getElementById("uEmail").value = utilisateur.courriel;
+    document.getElementById("uRole").value = utilisateur.codeRole;
+    noticeAcces.classList.add("d-none");
+    champStatut.disabled = true;
+    champStatut.closest(".col-6").classList.add("d-none");
+    bootstrap.Modal.getOrCreateInstance(modalElement).show();
+  });
 
   function normaliser(texte) {
     return String(texte ?? "")
@@ -39,7 +79,7 @@
   function ligneMessage(texte) {
     const ligne = document.createElement("tr");
     const td = cellule(ligne, texte);
-    td.colSpan = 4;
+    td.colSpan = 5;
     td.className = "text-center text-muted py-4";
     corps.replaceChildren(ligne);
   }
@@ -63,6 +103,7 @@
       );
     }
 
+    if (reponse.status === 204) return null;
     const resultat = await reponse.json().catch(() => null);
 
     if (!reponse.ok) {
@@ -165,9 +206,74 @@
       statutCellule.appendChild(badgeStatut);
       ligne.appendChild(statutCellule);
 
+      const actions = document.createElement("td");
+      actions.className = "text-end";
+      actions.style.opacity = "1";
+      const modifier = document.createElement("button");
+      modifier.type = "button";
+      modifier.className = "btn btn-sm btn-outline-lag";
+      modifier.dataset.modifier = String(u.idUtilisateur);
+      modifier.textContent = "Modifier";
+      modifier.setAttribute("aria-label", "Modifier le compte de " + u.prenom + " " + u.nom);
+      modifier.disabled = statutEnCours;
+      const statutButton = document.createElement("button");
+      statutButton.type = "button";
+      statutButton.className = "btn btn-sm ms-2 " + (u.estActif ? "btn-outline-danger" : "btn-outline-lag");
+      statutButton.dataset.statut = String(u.idUtilisateur);
+      statutButton.textContent = u.estActif ? "Désactiver" : "Activer";
+      statutButton.disabled = statutEnCours;
+      statutButton.setAttribute("aria-label", statutButton.textContent + " le compte de " + u.prenom + " " + u.nom);
+      const supprimer = document.createElement("button");
+      supprimer.type = "button";
+      supprimer.className = "btn btn-sm btn-outline-danger ms-2";
+      supprimer.dataset.supprimer = String(u.idUtilisateur);
+      supprimer.textContent = "Supprimer";
+      supprimer.disabled = statutEnCours;
+      supprimer.setAttribute("aria-label", "Supprimer le compte de " + u.prenom + " " + u.nom);
+      actions.append(modifier, statutButton, supprimer);
+      {
+        const acces = document.createElement("button");
+        acces.type = "button"; acces.className = "btn btn-sm btn-outline-lag ms-2";
+        acces.dataset.acces = String(u.idUtilisateur); acces.textContent = u.changementMotDePasseRequis ? "Renvoyer les accès" : "Réinitialiser les accès";
+        acces.disabled = statutEnCours || !u.estActif;
+        actions.appendChild(acces);
+        const etat = document.createElement("div");
+        etat.className = "small text-muted mt-1";
+        etat.textContent = ({ENVOYE:"Courriel envoyé · mot de passe à modifier", ECHEC:"Échec d'envoi · accès à renvoyer",
+          ENVOI_EN_COURS:"Envoi en cours", A_RENOUVELER:"Courriel modifié · accès à renouveler"})[u.statutCourriel] || "Mot de passe à modifier";
+        if (u.changementMotDePasseRequis) actions.appendChild(etat);
+      }
+
+      ligne.appendChild(actions);
       corps.appendChild(ligne);
     });
   }
+
+  corps.addEventListener("click", async event => {
+    const action = event.target.closest("button[data-acces]");
+    if (!action || action.disabled || statutEnCours || bouton.disabled) return;
+    const u = utilisateurs.find(v => v.idUtilisateur === Number(action.dataset.acces));
+    if (!u) return;
+    const confirmationCourriel = window.prompt("Réinitialiser le mot de passe de " + u.prenom + " " + u.nom
+      + " ? Son mot de passe actuel et toutes ses sessions seront invalidés. Recopiez le courriel pour confirmer : " + u.courriel);
+    if (confirmationCourriel === null) return;
+    if (confirmationCourriel.trim().toLowerCase() !== u.courriel.toLowerCase()) {
+      window.alert("Le courriel ne correspond pas. Aucune modification effectuée."); return;
+    }
+    statutEnCours = true; afficher();
+    try {
+      const csrf = await lireJson("/api/csrf");
+      const resultat = await lireJson("/api/utilisateurs/" + u.idUtilisateur + "/acces-provisoires", {
+        method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json", [csrf.headerName]: csrf.token },
+        body: JSON.stringify({confirmationCourriel})
+      });
+      window.alert(resultat.message);
+      const moi = await fetch("/api/moi", {credentials: "same-origin", cache: "no-store"});
+      if (moi.redirected || moi.status === 401) { window.location.assign("/index.html"); return; }
+      await charger();
+    } catch (e) { erreurListe.textContent = e.message; erreurListe.classList.remove("d-none"); }
+    finally { statutEnCours = false; afficher(); }
+  });
 
   async function charger() {
     erreurListe.classList.add("d-none");
@@ -203,6 +309,87 @@
     }
   }
 
+  corps.addEventListener("click", async event => {
+    const action = event.target.closest("button[data-statut]");
+    if (!action || statutEnCours || bouton.disabled) return;
+    const utilisateur = utilisateurs.find(u => u.idUtilisateur === Number(action.dataset.statut));
+    if (!utilisateur) return;
+    const nouveauStatut = !utilisateur.estActif;
+    const confirme = window.confirm(
+      (nouveauStatut ? "Activer" : "Désactiver") + " le compte de " + utilisateur.prenom + " " + utilisateur.nom +
+      " (" + utilisateur.courriel + ") ?\n\n" +
+      (nouveauStatut ? "La personne pourra de nouveau se connecter avec son compte." :
+        "Les nouvelles connexions seront refusées et les sessions existantes seront bloquées à leur prochaine requête protégée. Les données seront conservées.")
+    );
+    if (!confirme) return;
+    statutEnCours = true;
+    bouton.disabled = true;
+    erreurListe.classList.add("d-none");
+    afficher();
+    try {
+      const csrf = await lireJson("/api/csrf");
+      if (!csrf.headerName || !csrf.token) throw new Error("Jeton de sécurité indisponible. Rechargez la page.");
+      const resultat = await lireJson("/api/utilisateurs/" + utilisateur.idUtilisateur + "/statut", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json", Accept: "application/json", [csrf.headerName]: csrf.token },
+        body: JSON.stringify({ estActif: nouveauStatut, statutActuel: utilisateur.estActif })
+      });
+      Object.assign(utilisateur, resultat);
+      const toast = document.getElementById("appToast");
+      toast.querySelector(".toast-body").textContent = "Compte " + (nouveauStatut ? "activé" : "désactivé") + " pour " + utilisateur.prenom + " " + utilisateur.nom + ".";
+      bootstrap.Toast.getOrCreateInstance(toast).show();
+    } catch (erreur) {
+      erreurListe.textContent = erreur instanceof TypeError ? "Impossible de joindre le serveur. Actualisez la liste pour vérifier le statut enregistré." : erreur.message;
+      erreurListe.classList.remove("d-none");
+    } finally {
+      statutEnCours = false;
+      bouton.disabled = false;
+      afficher();
+    }
+  });
+
+  corps.addEventListener("click", async event => {
+    const action = event.target.closest("button[data-supprimer]");
+    if (!action || statutEnCours || bouton.disabled) return;
+    const utilisateur = utilisateurs.find(u => u.idUtilisateur === Number(action.dataset.supprimer));
+    if (!utilisateur) return;
+    const confirmation = window.prompt(
+      "Supprimer définitivement le compte de " + utilisateur.prenom + " " + utilisateur.nom + " ?\n\n" +
+      "La suppression est possible uniquement sans données liées. Pour conserver le compte et son historique, choisissez plutôt Désactiver.\n\n" +
+      "Recopiez son courriel pour confirmer : " + utilisateur.courriel
+    );
+    if (confirmation === null) return;
+    erreurListe.classList.add("d-none");
+    if (confirmation.trim().toLowerCase() !== utilisateur.courriel.toLowerCase()) {
+      erreurListe.textContent = "Suppression annulée : le courriel de confirmation ne correspond pas.";
+      erreurListe.classList.remove("d-none");
+      return;
+    }
+    statutEnCours = true;
+    bouton.disabled = true;
+    afficher();
+    try {
+      const csrf = await lireJson("/api/csrf");
+      if (!csrf.headerName || !csrf.token) throw new Error("Jeton de sécurité indisponible. Rechargez la page.");
+      await lireJson("/api/utilisateurs/" + utilisateur.idUtilisateur, {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json", Accept: "application/json", [csrf.headerName]: csrf.token },
+        body: JSON.stringify({ confirmationCourriel: confirmation.trim() })
+      });
+      utilisateurs = utilisateurs.filter(u => u.idUtilisateur !== utilisateur.idUtilisateur);
+      const toast = document.getElementById("appToast");
+      toast.querySelector(".toast-body").textContent = "Compte supprimé pour " + utilisateur.prenom + " " + utilisateur.nom + ".";
+      bootstrap.Toast.getOrCreateInstance(toast).show();
+    } catch (erreur) {
+      erreurListe.textContent = erreur instanceof TypeError ? "Impossible de joindre le serveur. Rechargez la liste pour vérifier si la suppression a été enregistrée." : erreur.message;
+      erreurListe.classList.remove("d-none");
+    } finally {
+      statutEnCours = false;
+      bouton.disabled = false;
+      afficher();
+    }
+  });
+
   recherche.addEventListener("input", afficher);
   filtreRole.addEventListener("change", afficher);
   filtreStatut.addEventListener("change", afficher);
@@ -210,8 +397,10 @@
   formulaire.addEventListener("submit", async (event) => {
     event.preventDefault();
 
-    if (bouton.disabled) return;
-
+    if (bouton.disabled || !formulaire.reportValidity()) return;
+    const edition = idEdition;
+    const champs = [...formulaire.querySelectorAll("input,select")];
+    const etats = champs.map(c => c.disabled);
     bouton.disabled = true;
     bouton.textContent = "Enregistrement…";
     erreurCreation.classList.add("d-none");
@@ -221,12 +410,15 @@
         prenom: document.getElementById("uFirst").value.trim(),
         nom: document.getElementById("uLast").value.trim(),
         courriel: document.getElementById("uEmail").value.trim(),
-        motDePasse: document.getElementById("uPassword").value,
         codeRole: document.getElementById("uRole").value,
         estActif:
           document.getElementById("uStatus").value === "true"
       };
 
+      if (edition !== null) {
+        delete donnees.estActif;
+      }
+      champs.forEach(c => { c.disabled = true; });
       const csrf = await lireJson("/api/csrf");
 
       if (!csrf.headerName || !csrf.token) {
@@ -235,8 +427,8 @@
         );
       }
 
-      await lireJson("/api/utilisateurs", {
-        method: "POST",
+      const resultatCreation = await lireJson(edition === null ? "/api/utilisateurs" : "/api/utilisateurs/" + edition, {
+        method: edition === null ? "POST" : "PUT",
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",
@@ -245,6 +437,20 @@
         body: JSON.stringify(donnees)
       });
 
+      // Un changement du courriel ou du rôle invalide les anciennes sessions.
+      if (edition !== null) {
+        const profil = await fetch("/api/moi", { credentials: "same-origin", cache: "no-store" });
+        if (profil.redirected || profil.status === 401 || profil.status === 403) {
+          window.alert("Compte modifié. Reconnectez-vous avec vos nouveaux identifiants et dans le bon espace.");
+          window.location.assign("/index.html");
+          return;
+        }
+        if (profil.ok) {
+          const moi = await profil.json();
+          if (document.getElementById("profilNom")) document.getElementById("profilNom").textContent = moi.prenom + " " + moi.nom;
+          if (document.getElementById("profilInitiales")) document.getElementById("profilInitiales").textContent = (moi.prenom.charAt(0) + moi.nom.charAt(0)).toUpperCase();
+        }
+      }
       formulaire.reset();
 
       if (window.bootstrap) {
@@ -255,13 +461,16 @@
         const toast = document.getElementById("appToast");
 
         toast.querySelector(".toast-body").textContent =
-          "Compte créé pour " +
+          (edition === null ? "Compte créé pour " : "Compte modifié pour ") +
           donnees.prenom + " " + donnees.nom + ".";
 
         bootstrap.Toast.getOrCreateInstance(toast).show();
       }
 
       await charger();
+      if (edition === null) {
+        window.alert(resultatCreation.message);
+      }
 
     } catch (erreur) {
       erreurCreation.textContent = erreur instanceof TypeError
@@ -271,8 +480,9 @@
       erreurCreation.classList.remove("d-none");
 
     } finally {
+      champs.forEach((c, i) => { c.disabled = etats[i]; });
       bouton.disabled = false;
-      bouton.textContent = "Créer l'utilisateur";
+      bouton.textContent = idEdition === null ? "Créer l'utilisateur" : "Enregistrer les modifications";
     }
   });
 

@@ -331,6 +331,9 @@
           projet.idProjet,
           "btn btn-sm btn-primary"
         ));
+        groupe.appendChild(creerBouton(
+          "Supprimer", "supprimer-projet", projet.idProjet, "btn btn-sm btn-outline-danger"
+        ));
       } else {
         const lectureSeule = document.createElement("small");
         lectureSeule.className = "text-muted";
@@ -521,6 +524,15 @@ function actualiserDates() {
     const bouton = event.target.closest("button[data-action]");
 
     if (!bouton || enregistrementEnCours) return;
+    if (bouton.dataset.action === "supprimer-projet") {
+      await window.LagSuppressionProjet.ouvrir(Number(bouton.dataset.id), id => {
+        projets = projets.filter(p => p.idProjet !== id);
+        afficherProjets();
+        succes.textContent = "Projet supprimé. Les autres projets et les modèles sont conservés.";
+        succes.classList.remove("d-none");
+      });
+      return;
+    }
 
     bouton.disabled = true;
     erreurListe.classList.add("d-none");

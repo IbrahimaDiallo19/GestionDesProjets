@@ -1,6 +1,8 @@
 package com.lag.gestion_projets.config;
 
 import com.lag.gestion_projets.service.ConnexionService;
+import com.lag.gestion_projets.repository.UtilisateurRepository;
+import org.springframework.security.web.access.intercept.AuthorizationFilter;
 import jakarta.servlet.http.HttpServletRequest;
 
 import org.slf4j.Logger;
@@ -29,7 +31,9 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(
             HttpSecurity http,
             ConnexionService connexionService,
-            PasswordEncoder passwordEncoder) throws Exception {
+            PasswordEncoder passwordEncoder,
+            UtilisateurRepository utilisateurRepository,
+            com.lag.gestion_projets.service.MotDePasseService motsDePasse, java.time.Clock horloge) throws Exception {
 
         DaoAuthenticationProvider provider =
                 new DaoAuthenticationProvider(connexionService) {
@@ -68,6 +72,9 @@ public class SecurityConfig {
                     throw new BadCredentialsException(
                             "Ce compte ne correspond pas à cet espace.");
                 }
+                details.connexion = motsDePasse.verifierEtConsommer(utilisateur.getUsername(),
+                    authentication.getCredentials().toString(), roleAttendu);
+
             }
         };
 
@@ -76,6 +83,7 @@ public class SecurityConfig {
         
             http
               .authenticationManager(new ProviderManager(provider))
+              .addFilterBefore(new VerificationCompteFilter(utilisateurRepository, horloge), AuthorizationFilter.class)
 
             .authorizeHttpRequests(acces -> acces
                 .requestMatchers(
@@ -136,6 +144,11 @@ public class SecurityConfig {
                     "/api/suivi/**"
                 ).hasAnyRole("ADMIN", "GESTIONNAIRE")
 
+                .requestMatchers("/api/modeles", "/api/modeles/**")
+                    .hasAnyRole("ADMIN", "GESTIONNAIRE")
+
+                .requestMatchers("/api/commentaires/**").hasAnyRole("ADMIN", "GESTIONNAIRE", "EMPLOYE")
+
                 .anyRequest().authenticated()
             )
 
@@ -172,6 +185,14 @@ public class SecurityConfig {
                 })
 
                 .successHandler((request, response, authentication) -> {
+                    DetailsConnexion details = (DetailsConnexion) authentication.getDetails();
+                    request.getSession().setAttribute("LAG_ID_UTILISATEUR", details.connexion.id());
+                    request.getSession().setAttribute("LAG_VERSION_ACCES", details.connexion.version());
+                    if (details.connexion.changementRequis()) {
+                        response.sendRedirect("/changer-mot-de-passe.html");
+                        return;
+                    }
+
                     boolean administrateur =
                         authentication.getAuthorities().stream()
                             .anyMatch(autorite ->
@@ -223,6 +244,7 @@ public class SecurityConfig {
         private static final long serialVersionUID = 1L;
 
         private final String espace;
+        private com.lag.gestion_projets.service.MotDePasseService.Connexion connexion;
 
         DetailsConnexion(HttpServletRequest request) {
             super(request);
