@@ -40,7 +40,16 @@ Get-Service MySQL84
 
 Spring Boot se connecte par défaut à `uqac_gestion_projets_db` sur `localhost:3306`. Hibernate vérifie le schéma au démarrage (`ddl-auto=validate`).
 
-**Pour une installation neuve**, demander à l’équipe le schéma complet et un premier accès administrateur. Les scripts du dossier [database](database/) supposent que les tables de base existent déjà : `role`, `utilisateur`, `projet`, `tache` et `affectation_tache`. Si le schéma complet est déjà installé, passer directement à la vérification.
+**Installation neuve uniquement.** Depuis la racine du dépôt, dans PowerShell, utiliser le client MySQL 8.4 en mode batch. Adapter son chemin si nécessaire. Le mot de passe demandé est celui de MySQL.
+
+```powershell
+cmd.exe /d /c '""%ProgramFiles%\MySQL\MySQL Server 8.4\bin\mysql.exe" -u root -p --default-character-set=utf8mb4 < "database\installation.sql""'
+if ($LASTEXITCODE -ne 0) { throw "Import interrompu : vérifier l'erreur MySQL avant de continuer." }
+```
+
+Le [script complet](database/installation.sql) affiche dix tables et trois rôles. Il s'arrête si la base existe déjà. Ne pas utiliser `--force`. Sur une installation existante, passer à la vérification ci-dessous.
+
+**Scripts historiques :** ils sont déjà intégrés au schéma complet. Ne pas les rejouer après l’installation.
 
 | Script | Fonction |
 | --- | --- |
@@ -68,6 +77,20 @@ cd backend
 $env:SPRING_DATASOURCE_USERNAME = Read-Host "Utilisateur MySQL"
 $env:SPRING_DATASOURCE_PASSWORD = (Get-Credential -UserName $env:SPRING_DATASOURCE_USERNAME -Message "Connexion MySQL").GetNetworkCredential().Password
 ```
+
+### 4. Créer le premier administrateur (base neuve seulement)
+
+Avant de démarrer le serveur, dans le même terminal PowerShell ouvert dans `backend`, lancer [PremierAdmin.java](database/PremierAdmin.java) avec le JDK 21. L’outil utilise les identifiants MySQL définis à l’étape 3 et refuse la création si un utilisateur existe déjà.
+
+```powershell
+.\mvnw.cmd dependency:copy-dependencies "-DincludeScope=runtime" "-DoutputDirectory=target/admin-libs"
+if ($LASTEXITCODE -ne 0) { throw "Dépendances indisponibles." }
+java --class-path "target/admin-libs/*" ..\database\PremierAdmin.java
+```
+
+Indiquer son courriel et choisir un mot de passe LAG personnel distinct du mot de passe MySQL. Le mot de passe est saisi sans affichage et seul son hachage BCrypt est enregistré. Ce premier compte ne nécessite pas de courriel d’activation.
+
+### 5. Configurer les courriels et lancer LAG
 
 Pour envoyer les accès par courriel, définir aussi les variables suivantes avant le démarrage. Utiliser un mot de passe d’application Gmail et garder les identifiants hors du dépôt.
 
